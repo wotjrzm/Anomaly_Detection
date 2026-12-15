@@ -6,3 +6,5 @@ scikit-learn
 tqdm
 requests
 torch_geometric
+matplotlib
+seaborn

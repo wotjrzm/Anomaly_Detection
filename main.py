@@ -2,10 +2,13 @@ import torch
 import os
 import torch.optim as optim
 import numpy as np
-from sklearn.metrics import roc_auc_score, average_precision_score, precision_recall_curve, f1_score
 from tqdm import tqdm
 from dataset import get_dataloaders
 from model import TransformerVAE, LossFunction
+from scoring import (
+    fit_normal_distribution, compute_scores, ranking_metrics,
+    best_f1_threshold, threshold_metrics,
+)
 
 # ==========================================
 # 1. Configuration
@@ -14,10 +17,15 @@ CONFIG = {
     'PROJECT_NAME': 'Credit_Fraud_Hybrid_Score',
     'SEED': 42,
     'EPOCHS': 10,
+    'PATIENCE': 3,              # Val AUPRC가 개선되지 않으면 조기 종료
     'BATCH_SIZE': 64,
+    'EVAL_BATCH_SIZE': 1024,
     'LR': 1e-4,
     'LATENT_DIM': 16,
-    'CONTRASTIVE_WEIGHT': 0.1, # Step 2 설정 유지
+    'CONTRASTIVE_WEIGHT': 0.1,
+    'VAL_SIZE': 0.2,            # 전체 대비 비율
+    'TEST_SIZE': 0.2,           # 전체 대비 비율
+    'CHECKPOINT': 'model/best_model.pth',
     'DEVICE': 'cuda' if torch.cuda.is_available() else 'cpu'
 }
 
@@ -33,141 +41,97 @@ def seed_everything(seed):
 def train(model, dataloader, optimizer, criterion, device):
     model.train()
     total_loss = 0
-    
+
     pbar = tqdm(dataloader, desc="Training")
     for x, y in pbar:
         x = x.to(device)
         y = y.to(device)
 
         optimizer.zero_grad()
-        
-        # Forward
         recon_x, mu, logvar, z = model(x)
-        
-        # Loss Calculation
         loss, r_loss, k_loss, c_loss = criterion(recon_x, x, mu, logvar, z, y)
-        
-        # Backward
         loss.backward()
         optimizer.step()
-        
-        # Logging
+
         total_loss += loss.item()
         pbar.set_postfix({'Recon': r_loss.item(), 'CL': c_loss.item()})
-        
+
     return total_loss / len(dataloader)
 
-def get_normal_center(model, dataloader, device):
-    """
-    학습 데이터 중 '정상(Label=0)'인 데이터들의 잠재 벡터(z) 중심을 계산합니다.
-    """
-    model.eval()
-    vectors = []
-    
-    print("Calculating Normal Center...")
-    with torch.no_grad():
-        for x, y in tqdm(dataloader, desc="Extracting Vectors"):
-            x = x.to(device)
-            if (y == 0).sum() > 0:
-                mu, _ = model.encode(x[y==0].to(device))
-                vectors.append(mu.cpu())
-    
-    
-    # Calculate Mean and Covariance
-    center = torch.cat(vectors, dim=0).mean(dim=0)
-    cov = torch.cov(torch.cat(vectors, dim=0).T)
-    
-    # Inverse Covariance (add epsilon for stability)
-    cov_inv = torch.linalg.inv(cov + torch.eye(cov.size(0)).to(cov.device) * 1e-5)
-    
-    return center.to(device), cov_inv.to(device)
-
-def evaluate_hybrid(model, dataloader, normal_center, cov_inv, device):
-    """
-    Hybrid Scoring: Reconstruction Error + Mahalanobis Distance
-    """
-    model.eval()
-    all_scores = []
-    all_labels = []
-    
-    with torch.no_grad():
-        for x, y in tqdm(dataloader, desc="Evaluating"):
-            x = x.to(device)
-            y = y.to(device)
-            
-            # 1. Reconstruction Score (L1)
-            recon_x, mu, _, _ = model(x)
-            recon_score = torch.mean(torch.abs(x - recon_x), dim=1)
-            
-            # 2. Latent Distance Score (Mahalanobis)
-            # dist = sqrt( (z-mu)^T * S^-1 * (z-mu) )
-            diff = mu - normal_center
-            # Batch-wise Mahalanobis: diag(diff @ cov_inv @ diff.T)
-            # More efficient: sum((diff @ cov_inv) * diff, dim=1)
-            
-            left_term = torch.matmul(diff, cov_inv) # (B, D)
-            mahalanobis_sq = torch.sum(left_term * diff, dim=1) # (B,)
-            latent_dist = torch.sqrt(mahalanobis_sq)
-            
-            # 3. Final Hybrid Score
-            final_score = recon_score + latent_dist
-            
-            all_scores.extend(final_score.cpu().numpy())
-            all_labels.extend(y.cpu().numpy())
-            
-    return np.array(all_scores), np.array(all_labels)
+def print_threshold_metrics(name, m):
+    tn, fp, fn, tp = m['confusion_matrix'].ravel()
+    print(f"  {name}: Precision {m['precision']:.4f} | Recall {m['recall']:.4f} | F1 {m['f1']:.4f}"
+          f"  (TP {tp}, FP {fp}, FN {fn}, TN {tn})")
 
 # ==========================================
 # 3. Main Execution
 # ==========================================
 if __name__ == "__main__":
-    print(f"Project: {CONFIG['PROJECT_NAME']} | Device: {CONFIG['DEVICE']}")
+    device = CONFIG['DEVICE']
+    print(f"Project: {CONFIG['PROJECT_NAME']} | Device: {device}")
     seed_everything(CONFIG['SEED'])
 
     # 1. Data Load
-    train_loader, test_loader, input_dim = get_dataloaders(CONFIG)
-    
+    loaders, input_dim = get_dataloaders(CONFIG)
+
     # 2. Model Init
-    model = TransformerVAE(
-        input_dim=input_dim, 
-        latent_dim=CONFIG['LATENT_DIM']
-    ).to(CONFIG['DEVICE'])
-    
+    model = TransformerVAE(input_dim=input_dim, latent_dim=CONFIG['LATENT_DIM']).to(device)
     optimizer = optim.Adam(model.parameters(), lr=CONFIG['LR'])
-    
     criterion = LossFunction(contrastive_weight=CONFIG['CONTRASTIVE_WEIGHT'])
+    os.makedirs(os.path.dirname(CONFIG['CHECKPOINT']), exist_ok=True)
 
-    # 3. Training Loop
+    # 3. Training Loop (Val AUPRC 기준 모델 선택 + Early Stopping)
     print("\nStarting Training...")
+    best_val_auprc, best_epoch, bad_epochs = -1.0, 0, 0
     for epoch in range(1, CONFIG['EPOCHS'] + 1):
-        avg_loss = train(model, train_loader, optimizer, criterion, CONFIG['DEVICE'])
-        print(f"Epoch [{epoch}/{CONFIG['EPOCHS']}] Loss: {avg_loss:.4f}")
+        avg_loss = train(model, loaders['train'], optimizer, criterion, device)
 
-    # 4. Save Model
-    if not os.path.exists('model'):
-        os.makedirs('model')
-    
-    torch.save(model.state_dict(), "model/best_model.pth")
-    
-    normal_center, normal_cov_inv = get_normal_center(model, train_loader, CONFIG['DEVICE'])
-    print(f"Normal Center Calculated. Shape: {normal_center.shape}")
+        # 정상 분포는 Train 정상 데이터로만 추정
+        center, cov_inv = fit_normal_distribution(model, loaders['train_normal'], device)
+        val_scores, val_labels = compute_scores(model, loaders['val'], center, cov_inv, device)
+        val = ranking_metrics(val_labels, val_scores)
+        print(f"Epoch [{epoch}/{CONFIG['EPOCHS']}] Loss: {avg_loss:.4f} | "
+              f"Val AUROC: {val['auroc']:.4f} | Val AUPRC: {val['auprc']:.4f}")
 
-    # 5. Hybrid Evaluation
-    print("\nStarting Hybrid Evaluation...")
-    scores, labels = evaluate_hybrid(model, test_loader, normal_center, normal_cov_inv, CONFIG['DEVICE'])
+        if val['auprc'] > best_val_auprc:
+            best_val_auprc, best_epoch, bad_epochs = val['auprc'], epoch, 0
+            torch.save({
+                'model_state': model.state_dict(),
+                'config': {k: v for k, v in CONFIG.items() if k != 'DEVICE'},
+                'input_dim': input_dim,
+                'center': center,
+                'cov_inv': cov_inv,
+                'epoch': epoch,
+                'val_auprc': val['auprc'],
+            }, CONFIG['CHECKPOINT'])
+            print(f"  -> Best model saved (epoch {epoch})")
+        else:
+            bad_epochs += 1
+            if bad_epochs >= CONFIG['PATIENCE']:
+                print(f"Early stopping: {CONFIG['PATIENCE']} epoch 동안 Val AUPRC 개선 없음")
+                break
 
-    # 6. Metrics
-    auroc = roc_auc_score(labels, scores)
-    auprc = average_precision_score(labels, scores)
+    # 4. Best Model 로드
+    ckpt = torch.load(CONFIG['CHECKPOINT'], map_location=device)
+    model.load_state_dict(ckpt['model_state'])
+    center, cov_inv = ckpt['center'], ckpt['cov_inv']
+    print(f"\nBest epoch: {best_epoch} (Val AUPRC {best_val_auprc:.4f})")
 
-    print(f"\n[Final Result (Hybrid Score)]")
-    print(f"AUROC : {auroc:.4f}")
-    print(f"AUPRC : {auprc:.4f}")
+    # 5. 임계값은 Val에서 결정
+    val_scores, val_labels = compute_scores(model, loaders['val'], center, cov_inv, device)
+    threshold, val_f1 = best_f1_threshold(val_labels, val_scores)
+    ckpt['threshold'] = threshold
+    torch.save(ckpt, CONFIG['CHECKPOINT'])
+    print(f"Threshold (Val Best F1 {val_f1:.4f}): {threshold:.4f}")
 
-    # 7. Threshold
-    precisions, recalls, thresholds = precision_recall_curve(labels, scores)
-    f1_scores = 2 * (precisions * recalls) / (precisions + recalls + 1e-8)
-    best_f1_idx = np.argmax(f1_scores)
-    best_f1 = f1_scores[best_f1_idx]
-    
-    print(f"Best F1-Score: {best_f1:.4f}")
+    # 6. Test 최종 평가 (Test는 어떤 결정에도 사용하지 않음)
+    test_scores, test_labels = compute_scores(model, loaders['test'], center, cov_inv, device)
+    test = ranking_metrics(test_labels, test_scores)
+    test_at_thr = threshold_metrics(test_labels, test_scores, threshold)
+    _, oracle_f1 = best_f1_threshold(test_labels, test_scores)
+
+    print("\n[Final Test Result (Hybrid Score)]")
+    print(f"  AUROC : {test['auroc']:.4f}")
+    print(f"  AUPRC : {test['auprc']:.4f}")
+    print_threshold_metrics("@Val threshold", test_at_thr)
+    print(f"  (참고용) Test에서 직접 고른 최적 F1: {oracle_f1:.4f}  <- 보고용 수치로 사용하지 말 것")

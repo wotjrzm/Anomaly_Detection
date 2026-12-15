@@ -102,10 +102,11 @@ def load_dataset(name):
         data = fetch_openml(data_id=42175, as_frame=True, parser='auto')
         df = data.frame
         
-        # 2. 전처리: Amount 변수 스케일링 (값의 범위가 너무 큼)
-        scaler = StandardScaler()
-        df['scaled_amount'] = scaler.fit_transform(df['Amount'].values.reshape(-1, 1))
-        df.drop(columns=['Time', 'Amount'], inplace=True)
+        # 2. 전처리: Time 제거
+        # Amount 스케일링은 데이터 누수를 막기 위해 train/val/test 분할 이후
+        # train 데이터로만 fit 합니다 (dataset.py의 get_splits 참고).
+        df = df.drop(columns=['Time'])
+        df['Amount'] = df['Amount'].astype(float)
         
         print(f"Success! Shape: {df.shape}. Fraud Ratio: {df['Class'].mean():.4f}")
         return df
