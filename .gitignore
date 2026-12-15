@@ -16,3 +16,10 @@ data/
 # Model
 model/
 *.pth
+.venv/
+
+# Results of quick (environment check) runs
+results/quick.json
+
+# Outputs of quick runs
+image/*_quick.png

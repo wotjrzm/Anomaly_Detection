@@ -1,137 +1,122 @@
-import torch
+"""
+Transformer VAE 학습 + 평가.
+
+    python main.py                 # 전체 학습 (GPU 권장)
+    python main.py --quick         # 환경 점검용: Train 정상 2만 건, 1 epoch
+    python main.py --epochs 20 --lr 3e-4
+
+결과:
+    model/best_model.pth   모델 가중치 + 설정 + 정상 분포 + Val 임계값
+    results/main.json      설정, epoch별 기록, Recon/Mahal/Hybrid 점수별 Test 성능
+"""
+import argparse
 import os
+import torch
 import torch.optim as optim
-import numpy as np
 from tqdm import tqdm
+from config import get_config, get_device, seed_everything
 from dataset import get_dataloaders
-from model import TransformerVAE, LossFunction
+from model import build_model, LossFunction
 from scoring import (
-    fit_normal_distribution, compute_scores, ranking_metrics,
-    best_f1_threshold, threshold_metrics,
+    SCORE_TYPES, fit_score_stats, compute_scores, ranking_metrics, evaluate,
+    pack_stats, unpack_stats, print_results_table, save_json,
 )
 
-# ==========================================
-# 1. Configuration
-# ==========================================
-CONFIG = {
-    'PROJECT_NAME': 'Credit_Fraud_Hybrid_Score',
-    'SEED': 42,
-    'EPOCHS': 10,
-    'PATIENCE': 3,              # Val AUPRC가 개선되지 않으면 조기 종료
-    'BATCH_SIZE': 64,
-    'EVAL_BATCH_SIZE': 1024,
-    'LR': 1e-4,
-    'LATENT_DIM': 16,
-    'CONTRASTIVE_WEIGHT': 0.1,
-    'VAL_SIZE': 0.2,            # 전체 대비 비율
-    'TEST_SIZE': 0.2,           # 전체 대비 비율
-    'CHECKPOINT': 'model/best_model.pth',
-    'DEVICE': 'cuda' if torch.cuda.is_available() else 'cpu'
-}
+def parse_args():
+    p = argparse.ArgumentParser(description="Transformer VAE fraud detection")
+    p.add_argument('--epochs', type=int)
+    p.add_argument('--batch-size', type=int, dest='BATCH_SIZE')
+    p.add_argument('--lr', type=float, dest='LR')
+    p.add_argument('--latent-dim', type=int, dest='LATENT_DIM')
+    p.add_argument('--seed', type=int, dest='SEED')
+    p.add_argument('--quick', action='store_true',
+                   help="환경 점검용 빠른 실행 (Train 정상 2만 건, 1 epoch, 별도 파일로 저장)")
+    args = p.parse_args()
 
-# ==========================================
-# 2. Helper Functions
-# ==========================================
-def seed_everything(seed):
-    torch.manual_seed(seed)
-    np.random.seed(seed)
-    if torch.cuda.is_available():
-        torch.cuda.manual_seed_all(seed)
+    overrides = {k: v for k, v in vars(args).items() if k.isupper() and v is not None}
+    if args.epochs is not None:
+        overrides['EPOCHS'] = args.epochs
+    if args.quick:
+        overrides.update({'MAX_TRAIN_NORMAL': 20000, 'EPOCHS': overrides.get('EPOCHS', 1),
+                          'CHECKPOINT': 'model/quick_model.pth', 'RUN_NAME': 'quick'})
+    return get_config(**overrides)
 
-def train(model, dataloader, optimizer, criterion, device):
+def train_one_epoch(model, loader, optimizer, criterion, device):
     model.train()
-    total_loss = 0
-
-    pbar = tqdm(dataloader, desc="Training")
+    totals = {'loss': 0.0, 'recon': 0.0, 'kld': 0.0, 'contrast': 0.0}
+    pbar = tqdm(loader, desc="Training", leave=False)
     for x, y in pbar:
-        x = x.to(device)
-        y = y.to(device)
-
+        x, y = x.to(device), y.to(device)
         optimizer.zero_grad()
-        recon_x, mu, logvar, z = model(x)
-        loss, r_loss, k_loss, c_loss = criterion(recon_x, x, mu, logvar, z, y)
+        recon_x, mu, logvar = model(x)
+        loss, parts = criterion(recon_x, x, mu, logvar, y)
         loss.backward()
         optimizer.step()
 
-        total_loss += loss.item()
-        pbar.set_postfix({'Recon': r_loss.item(), 'CL': c_loss.item()})
+        totals['loss'] += loss.item()
+        for k, v in parts.items():
+            totals[k] += v
+        pbar.set_postfix({'Recon': f"{parts['recon']:.3f}", 'CL': f"{parts['contrast']:.3f}"})
+    return {k: v / len(loader) for k, v in totals.items()}
 
-    return total_loss / len(dataloader)
+def main():
+    cfg = parse_args()
+    device = get_device()
+    print(f"Project: {cfg['PROJECT_NAME']} | Run: {cfg['RUN_NAME']} | Device: {device}")
+    seed_everything(cfg['SEED'])
 
-def print_threshold_metrics(name, m):
-    tn, fp, fn, tp = m['confusion_matrix'].ravel()
-    print(f"  {name}: Precision {m['precision']:.4f} | Recall {m['recall']:.4f} | F1 {m['f1']:.4f}"
-          f"  (TP {tp}, FP {fp}, FN {fn}, TN {tn})")
+    loaders, input_dim = get_dataloaders(cfg)
+    model = build_model(input_dim, cfg).to(device)
+    optimizer = optim.Adam(model.parameters(), lr=cfg['LR'])
+    criterion = LossFunction(cfg['KLD_WEIGHT'], cfg['CONTRASTIVE_WEIGHT'], cfg['MARGIN'])
+    weights = dict(recon_weight=cfg['RECON_WEIGHT'], mahal_weight=cfg['MAHAL_WEIGHT'])
+    os.makedirs(os.path.dirname(cfg['CHECKPOINT']) or '.', exist_ok=True)
 
-# ==========================================
-# 3. Main Execution
-# ==========================================
-if __name__ == "__main__":
-    device = CONFIG['DEVICE']
-    print(f"Project: {CONFIG['PROJECT_NAME']} | Device: {device}")
-    seed_everything(CONFIG['SEED'])
-
-    # 1. Data Load
-    loaders, input_dim = get_dataloaders(CONFIG)
-
-    # 2. Model Init
-    model = TransformerVAE(input_dim=input_dim, latent_dim=CONFIG['LATENT_DIM']).to(device)
-    optimizer = optim.Adam(model.parameters(), lr=CONFIG['LR'])
-    criterion = LossFunction(contrastive_weight=CONFIG['CONTRASTIVE_WEIGHT'])
-    os.makedirs(os.path.dirname(CONFIG['CHECKPOINT']), exist_ok=True)
-
-    # 3. Training Loop (Val AUPRC 기준 모델 선택 + Early Stopping)
+    # ---------- Training: Val Hybrid AUPRC 기준 모델 선택 + Early Stopping ----------
     print("\nStarting Training...")
-    best_val_auprc, best_epoch, bad_epochs = -1.0, 0, 0
-    for epoch in range(1, CONFIG['EPOCHS'] + 1):
-        avg_loss = train(model, loaders['train'], optimizer, criterion, device)
+    history, best_val_auprc, best_epoch, bad_epochs = [], -1.0, 0, 0
+    for epoch in range(1, cfg['EPOCHS'] + 1):
+        losses = train_one_epoch(model, loaders['train'], optimizer, criterion, device)
 
-        # 정상 분포는 Train 정상 데이터로만 추정
-        center, cov_inv = fit_normal_distribution(model, loaders['train_normal'], device)
-        val_scores, val_labels = compute_scores(model, loaders['val'], center, cov_inv, device)
-        val = ranking_metrics(val_labels, val_scores)
-        print(f"Epoch [{epoch}/{CONFIG['EPOCHS']}] Loss: {avg_loss:.4f} | "
-              f"Val AUROC: {val['auroc']:.4f} | Val AUPRC: {val['auprc']:.4f}")
+        stats = fit_score_stats(model, loaders['train_normal'], device)  # Train 정상만 사용
+        val_scores, val_labels = compute_scores(model, loaders['val'], stats, device, **weights)
+        val = ranking_metrics(val_labels, val_scores['hybrid'])
+        history.append({'epoch': epoch, **losses, 'val_auroc': val['auroc'], 'val_auprc': val['auprc']})
+        print(f"Epoch [{epoch}/{cfg['EPOCHS']}] Loss {losses['loss']:.4f} "
+              f"(Recon {losses['recon']:.4f}, KLD {losses['kld']:.4f}, CL {losses['contrast']:.4f}) | "
+              f"Val AUROC {val['auroc']:.4f} | Val AUPRC {val['auprc']:.4f}")
 
         if val['auprc'] > best_val_auprc:
             best_val_auprc, best_epoch, bad_epochs = val['auprc'], epoch, 0
-            torch.save({
-                'model_state': model.state_dict(),
-                'config': {k: v for k, v in CONFIG.items() if k != 'DEVICE'},
-                'input_dim': input_dim,
-                'center': center,
-                'cov_inv': cov_inv,
-                'epoch': epoch,
-                'val_auprc': val['auprc'],
-            }, CONFIG['CHECKPOINT'])
+            torch.save({'model_state': model.state_dict(), 'config': cfg, 'input_dim': input_dim,
+                        'stats': pack_stats(stats), 'epoch': epoch, 'val_auprc': val['auprc']},
+                       cfg['CHECKPOINT'])
             print(f"  -> Best model saved (epoch {epoch})")
         else:
             bad_epochs += 1
-            if bad_epochs >= CONFIG['PATIENCE']:
-                print(f"Early stopping: {CONFIG['PATIENCE']} epoch 동안 Val AUPRC 개선 없음")
+            if bad_epochs >= cfg['PATIENCE']:
+                print(f"Early stopping: {cfg['PATIENCE']} epoch 동안 Val AUPRC 개선 없음")
                 break
 
-    # 4. Best Model 로드
-    ckpt = torch.load(CONFIG['CHECKPOINT'], map_location=device)
+    # ---------- Best model로 최종 평가 ----------
+    ckpt = torch.load(cfg['CHECKPOINT'], map_location=device)
     model.load_state_dict(ckpt['model_state'])
-    center, cov_inv = ckpt['center'], ckpt['cov_inv']
-    print(f"\nBest epoch: {best_epoch} (Val AUPRC {best_val_auprc:.4f})")
+    stats = unpack_stats(ckpt['stats'])
+    print(f"\nBest epoch: {best_epoch} (Val Hybrid AUPRC {best_val_auprc:.4f})")
 
-    # 5. 임계값은 Val에서 결정
-    val_scores, val_labels = compute_scores(model, loaders['val'], center, cov_inv, device)
-    threshold, val_f1 = best_f1_threshold(val_labels, val_scores)
-    ckpt['threshold'] = threshold
-    torch.save(ckpt, CONFIG['CHECKPOINT'])
-    print(f"Threshold (Val Best F1 {val_f1:.4f}): {threshold:.4f}")
+    val_scores, val_labels = compute_scores(model, loaders['val'], stats, device, **weights)
+    test_scores, test_labels = compute_scores(model, loaders['test'], stats, device, **weights)
 
-    # 6. Test 최종 평가 (Test는 어떤 결정에도 사용하지 않음)
-    test_scores, test_labels = compute_scores(model, loaders['test'], center, cov_inv, device)
-    test = ranking_metrics(test_labels, test_scores)
-    test_at_thr = threshold_metrics(test_labels, test_scores, threshold)
-    _, oracle_f1 = best_f1_threshold(test_labels, test_scores)
+    # Ablation: 같은 모델에서 점수 종류별로 따로 평가 (임계값은 각각 Val에서 결정)
+    results = {f"VAE ({name})": evaluate(val_labels, val_scores[name], test_labels, test_scores[name])
+               for name in SCORE_TYPES}
+    print_results_table(results)
 
-    print("\n[Final Test Result (Hybrid Score)]")
-    print(f"  AUROC : {test['auroc']:.4f}")
-    print(f"  AUPRC : {test['auprc']:.4f}")
-    print_threshold_metrics("@Val threshold", test_at_thr)
-    print(f"  (참고용) Test에서 직접 고른 최적 F1: {oracle_f1:.4f}  <- 보고용 수치로 사용하지 말 것")
+    ckpt['thresholds'] = {name: results[f"VAE ({name})"]['threshold'] for name in SCORE_TYPES}
+    torch.save(ckpt, cfg['CHECKPOINT'])
+
+    save_json({'config': cfg, 'best_epoch': best_epoch, 'history': history, 'results': results},
+              os.path.join(cfg['RESULTS_DIR'], f"{cfg['RUN_NAME']}.json"))
+
+if __name__ == "__main__":
+    main()

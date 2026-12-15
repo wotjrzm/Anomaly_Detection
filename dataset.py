@@ -1,32 +1,37 @@
+import numpy as np
 import torch
 from torch.utils.data import Dataset, DataLoader
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
-import numpy as np
-from DataLoader import load_dataset
+from fraud_data import load_fraud
 
 # ==========================================
-# 1. Custom Dataset Class
+# 1. Dataset
 # ==========================================
-class ContrastiveDataset(Dataset):
-    def __init__(self, X, y, mode='train', noise_level=0.01):
-        self.X = torch.FloatTensor(X)
-        self.y = torch.FloatTensor(y)
-        self.mode = mode
-        self.noise_level = noise_level
+class FraudDataset(Dataset):
+    """
+    augment=True이면 사기(label=1) 샘플에만 증강을 적용합니다.
+    - 마스킹: 피처의 mask_ratio 비율을 0으로 가림
+    - 노이즈: 표준편차 noise_std의 가우시안 노이즈 추가
+    오버샘플링으로 같은 사기 샘플이 여러 번 뽑혀도 매번 조금씩 다른 입력이 되도록 하기 위함입니다.
+    """
+    def __init__(self, X, y, augment=False, mask_ratio=0.0, noise_std=0.0):
+        self.X = torch.as_tensor(X, dtype=torch.float32)
+        self.y = torch.as_tensor(y, dtype=torch.float32)
+        self.augment = augment
+        self.mask_ratio = mask_ratio
+        self.noise_std = noise_std
 
     def __len__(self):
         return len(self.X)
 
     def __getitem__(self, idx):
-        x = self.X[idx]
-        y = self.y[idx]
-
-        if self.mode == 'train' and y == 1:
-            # Masking Augmentation
-            mask = torch.rand_like(x) > self.noise_level
-            x = x * mask.float()
-
+        x, y = self.X[idx], self.y[idx]
+        if self.augment and y == 1:
+            if self.mask_ratio > 0:
+                x = x * (torch.rand_like(x) >= self.mask_ratio).float()
+            if self.noise_std > 0:
+                x = x + torch.randn_like(x) * self.noise_std
         return x, y
 
 # ==========================================
@@ -34,38 +39,40 @@ class ContrastiveDataset(Dataset):
 # ==========================================
 def get_splits(config):
     """
-    데이터를 Train / Val / Test (기본 60/20/20, 층화 추출)로 나누고
-    Amount 스케일러를 Train 데이터로만 fit 하여 세 분할에 적용합니다.
+    Train / Val / Test로 층화 분할하고, Amount 스케일러를 Train으로만 fit 하여 적용합니다.
 
-    - Val  : 모델 선택(early stopping)과 임계값(threshold) 결정에만 사용
-    - Test : 최종 성능 보고에만 사용 (어떤 결정에도 사용하지 않음)
+    - Train : 학습, 스케일러 fit, 정상 분포 추정
+    - Val   : 모델 선택(early stopping)과 임계값 결정
+    - Test  : 최종 성능 보고 전용
     """
     seed = config['SEED']
-    test_size = config.get('TEST_SIZE', 0.2)
-    val_size = config.get('VAL_SIZE', 0.2)
+    test_size, val_size = config['TEST_SIZE'], config['VAL_SIZE']
 
-    df = load_dataset('fraud')
+    df = load_fraud()
     features = df.drop(columns=['Class'])
     X = features.values.astype(np.float32)
-    y = df['Class'].astype(int).values
+    y = df['Class'].values.astype(int)
     amount_idx = list(features.columns).index('Amount')
 
     X_trval, X_test, y_trval, y_test = train_test_split(
-        X, y, test_size=test_size, random_state=seed, stratify=y
-    )
-    # val_size는 전체 대비 비율 -> 남은 데이터 대비 비율로 변환
+        X, y, test_size=test_size, random_state=seed, stratify=y)
     X_train, X_val, y_train, y_val = train_test_split(
-        X_trval, y_trval, test_size=val_size / (1 - test_size),
-        random_state=seed, stratify=y_trval
-    )
+        X_trval, y_trval, test_size=val_size / (1 - test_size), random_state=seed, stratify=y_trval)
 
-    # Amount 스케일링: Train으로만 fit
+    # 빠른 점검용: Train 정상 샘플 수 제한 (사기 샘플은 모두 유지)
+    max_normal = config.get('MAX_TRAIN_NORMAL')
+    if max_normal is not None and (y_train == 0).sum() > max_normal:
+        rng = np.random.default_rng(seed)
+        normal_idx = rng.choice(np.where(y_train == 0)[0], max_normal, replace=False)
+        keep = np.sort(np.concatenate([normal_idx, np.where(y_train == 1)[0]]))
+        X_train, y_train = X_train[keep], y_train[keep]
+
     scaler = StandardScaler()
     X_train[:, amount_idx] = scaler.fit_transform(X_train[:, [amount_idx]]).ravel()
     X_val[:, amount_idx] = scaler.transform(X_val[:, [amount_idx]]).ravel()
     X_test[:, amount_idx] = scaler.transform(X_test[:, [amount_idx]]).ravel()
 
-    print(f"\n[Data Loaded] Input Dim: {X.shape[1]}")
+    print(f"\n[Data Split] Input Dim: {X.shape[1]}")
     for name, labels in [('Train', y_train), ('Val', y_val), ('Test', y_test)]:
         print(f"  {name:5s}: {len(labels):6d} samples, Fraud {int(labels.sum())}")
 
@@ -77,42 +84,44 @@ def get_splits(config):
 
 def make_eval_loader(X, y, batch_size):
     """증강 없이 순서를 유지하는 평가용 DataLoader"""
-    return DataLoader(ContrastiveDataset(X, y, mode='test'), batch_size=batch_size, shuffle=False)
+    return DataLoader(FraudDataset(X, y), batch_size=batch_size, shuffle=False)
 
 # ==========================================
-# 3. Data Loader Function
+# 3. DataLoaders
 # ==========================================
-def get_dataloaders(config):
+def get_dataloaders(config, splits=None):
     """
     Returns:
         loaders (dict):
-            'train'        : 사기 데이터 증강이 적용된 학습용 (shuffle)
+            'train'        : 사기 오버샘플링 + 증강이 적용된 학습용 (shuffle)
             'train_normal' : 증강 없는 Train 정상 데이터 (정상 분포 추정용)
             'val', 'test'  : 증강 없는 평가용
         input_dim (int)
     """
-    splits = get_splits(config)
+    splits = splits or get_splits(config)
     X_train, y_train = splits['X_train'], splits['y_train']
-    eval_bs = config.get('EVAL_BATCH_SIZE', 1024)
+    eval_bs = config['EVAL_BATCH_SIZE']
 
-    # Contrastive Learning을 위한 데이터 재구성 (증강)
-    X_train_normal = X_train[y_train == 0]
-    X_train_fraud = X_train[y_train == 1]
+    X_normal = X_train[y_train == 0]
+    X_fraud = X_train[y_train == 1]
 
-    target_fraud_count = int(len(X_train_normal) * 0.2)
+    # 사기 샘플 오버샘플링 (증강은 FraudDataset에서 매번 무작위로 적용)
+    n_fraud = max(len(X_fraud), int(len(X_normal) * config['FRAUD_OVERSAMPLE_RATIO']))
     rng = np.random.default_rng(config['SEED'])
-    indices = rng.choice(len(X_train_fraud), target_fraud_count, replace=True)
-    X_train_fraud_augmented = X_train_fraud[indices]
+    X_fraud_over = X_fraud[rng.choice(len(X_fraud), n_fraud, replace=True)]
 
-    X_train_final = np.concatenate([X_train_normal, X_train_fraud_augmented], axis=0)
-    y_train_final = np.concatenate([np.zeros(len(X_train_normal)), np.ones(target_fraud_count)], axis=0)
+    X_final = np.concatenate([X_normal, X_fraud_over], axis=0)
+    y_final = np.concatenate([np.zeros(len(X_normal)), np.ones(n_fraud)], axis=0)
+    print(f"Oversampled Train -> Normal: {len(X_normal)}, Fraud: {n_fraud} "
+          f"(unique {len(X_fraud)}, x{n_fraud / max(len(X_fraud), 1):.1f})")
 
-    print(f"Augmented Train Counts -> Normal: {len(X_train_normal)}, Fraud: {target_fraud_count}")
+    train_ds = FraudDataset(X_final, y_final, augment=True,
+                            mask_ratio=config['AUG_MASK_RATIO'], noise_std=config['AUG_NOISE_STD'])
+    generator = torch.Generator().manual_seed(config['SEED'])
 
     loaders = {
-        'train': DataLoader(ContrastiveDataset(X_train_final, y_train_final, mode='train'),
-                            batch_size=config['BATCH_SIZE'], shuffle=True),
-        'train_normal': make_eval_loader(X_train_normal, np.zeros(len(X_train_normal)), eval_bs),
+        'train': DataLoader(train_ds, batch_size=config['BATCH_SIZE'], shuffle=True, generator=generator),
+        'train_normal': make_eval_loader(X_normal, np.zeros(len(X_normal)), eval_bs),
         'val': make_eval_loader(splits['X_val'], splits['y_val'], eval_bs),
         'test': make_eval_loader(splits['X_test'], splits['y_test'], eval_bs),
     }

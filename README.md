@@ -1,86 +1,164 @@
-# 이상 탐지 프로젝트 (Anomaly Detection)
+# 신용카드 사기 탐지: Transformer VAE + 하이브리드 이상 점수
 
-본 프로젝트는 트랜스포머 기반의 VAE(Transformer VAE)와 대조 학습(Contrastive Learning)을 활용하여 신용카드 사기(Credit Fraud)를 탐지하는 모델을 구현합니다. 이상 점수 산출에는 복원 오차(Reconstruction Error)와 마할라노비스 거리(Mahalanobis Distance)를 결합한 하이브리드 점수(Hybrid Score) 방식을 사용합니다.
+Transformer 기반 VAE에 대조 학습(Contrastive Learning)을 더해 신용카드 사기 거래를 탐지합니다.
+이상 점수는 **복원 오차**와 **잠재 공간 마할라노비스 거리**를 각각 정규화해 더한 하이브리드 점수를 사용합니다.
+같은 데이터 분할과 평가 절차로 비지도·지도 학습 비교 기준(baseline)과 성능을 비교합니다.
 
-## 프로젝트 구조 (Project Structure)
+## 데이터
 
-- `main.py`: 모델 학습 및 하이브리드 점수 기반 평가를 수행하는 메인 스크립트입니다.
-- `dataset.py`: 데이터 로드 및 전처리를 담당합니다 (마스킹 증강 기법 적용).
-- `model.py`: Transformer VAE 모델 아키텍처 및 손실 함수가 정의되어 있습니다.
-- `scoring.py`: 하이브리드 점수 계산, 정상 분포 추정, 평가 지표(AUROC/AUPRC/F1)를 정의합니다. `main.py`, `visualize.py`가 공통으로 사용합니다.
-- `visualize.py`: 학습된 모델을 불러와 성능 지표를 시각화하고 결과를 저장합니다.
-- `iForest.py`: 베이스라인 모델인 Isolation Forest 구현체입니다.
-- `DataLoader.py`: 원본 데이터셋을 다운로드하고 기본 전처리를 수행합니다.
+- [Credit Card Fraud Detection](https://www.openml.org/d/42175) (OpenML 42175): 거래 284,807건, 사기 492건 (0.17%)
+- 피처: PCA 변환된 `V1`–`V28` + `Amount` (29차원). `Time`은 사용하지 않습니다.
+- 첫 실행 때 `data/`에 자동으로 내려받습니다.
 
-## 요구 사항 (Requirements)
+## 방법
 
-다음과 같은 Python 패키지가 필요합니다:
+### 모델 (`model.py`)
 
-- `torch`
-- `numpy`
-- `pandas`
-- `scikit-learn`
-- `tqdm`
-- `matplotlib`
-- `seaborn`
-- `torch_geometric`
-- `requests`
-- `torchvision`
+각 피처를 하나의 토큰으로 보고 Transformer 인코더로 피처 간 관계를 학습합니다.
 
-설치는 다음 명령어를 통해 가능합니다:
+```
+x (29) → 피처별 임베딩 + 위치 임베딩 (29×64) → Transformer Encoder → mu, logvar (16)
+       → z → Linear → Transformer → 복원 x̂ (29)
+```
+
+### 손실 함수
+
+| 항 | 적용 대상 | 목적 |
+|---|---|---|
+| 복원 손실 (L1) | **정상 샘플만** | 정상 패턴만 잘 복원하도록 학습 → 사기는 복원 오차가 커짐 |
+| KL Divergence (×0.01) | 전체 | 잠재 공간 정규화 |
+| 대조 손실 (×0.1) | 잠재 벡터 `mu` | 정상끼리는 가깝게, 정상–사기는 `MARGIN` 이상 멀게 |
+
+- 대조 손실의 거리는 차원당 RMS 거리라서 `LATENT_DIM`을 바꿔도 `MARGIN`의 의미가 유지됩니다.
+- 정상–정상 쌍과 정상–사기 쌍은 각각 따로 평균합니다. 수가 훨씬 많은 정상–정상 쌍이 손실을 독식하지 않게 하기 위해서입니다.
+- 사기끼리는 당기지 않습니다. 사기 유형은 서로 다를 수 있기 때문입니다.
+
+### 사기 샘플 오버샘플링과 증강 (`dataset.py`)
+
+사기 샘플은 Train 정상 수의 10%가 되도록 복원추출합니다(`FRAUD_OVERSAMPLE_RATIO`).
+같은 샘플이 반복되는 것을 막기 위해, 뽑힐 때마다 피처 10%를 0으로 가리고(`AUG_MASK_RATIO`) 가우시안 노이즈를 더합니다(`AUG_NOISE_STD`).
+
+### 이상 점수 (`scoring.py`)
+
+1. Train 정상 데이터의 `mu`로 중심과 공분산을 추정합니다.
+2. 두 점수를 계산합니다.
+   - 복원 오차: `mean(|x − x̂|)` (평가 시에는 샘플링 없이 `mu`로 복원)
+   - 마할라노비스 거리: `sqrt((mu − c)ᵀ Σ⁻¹ (mu − c))`
+3. 두 점수는 크기가 크게 다르므로, 각각 Train 정상 기준 평균·표준편차로 z-score 정규화한 뒤 더합니다.
+
+```
+hybrid = RECON_WEIGHT × z(복원 오차) + MAHAL_WEIGHT × z(마할라노비스)
+```
+
+## 평가 프로토콜
+
+| 분할 | 비율 | 용도 |
+|---|---|---|
+| Train | 60% | 학습, `Amount` 스케일러 fit, 정상 분포·정규화 통계 추정 |
+| Val | 20% | 모델 선택(early stopping), 임계값 결정 |
+| Test | 20% | 최종 성능 보고 전용 |
+
+- 층화 추출로 세 분할의 사기 비율을 같게 맞춥니다.
+- 모든 모델(VAE, baseline)에 같은 절차를 적용합니다: **Val에서 F1 최대 임계값 결정 → Test에 적용**.
+- 지표: AUROC, AUPRC(`average_precision_score`), Val 임계값에서의 Precision / Recall / F1.
+- 불균형이 심한 데이터라 AUROC보다 **AUPRC**가 주 지표입니다.
+
+## 비교 모델 (`baselines.py`)
+
+| 모델 | 종류 | 비고 |
+|---|---|---|
+| Isolation Forest | 비지도 | 라벨 없이 Train 전체로 학습 |
+| Logistic Regression | 지도 | `class_weight='balanced'` |
+| HistGradientBoosting | 지도 | XGBoost/LightGBM과 같은 트리 부스팅 계열 (scikit-learn 내장) |
+
+Transformer VAE는 대조 손실에서 사기 라벨을 쓰므로 지도 학습 모델과도 비교합니다.
+또 같은 VAE에서 **복원 오차만 / 마할라노비스만 / 하이브리드**를 따로 평가해 각 점수의 기여를 확인합니다(ablation).
+
+## 결과
+
+> Colab에서 전체 학습을 실행한 뒤 채울 예정입니다. 실행하면 아래 파일이 생성됩니다.
+>
+> - `results/main.json`, `results/baselines.json`: 설정, epoch별 기록, 모델별 Test 지표
+> - `image/vis_performance_metrics.png`: 점수 분포, PR 곡선, 혼동 행렬 (VAE 하이브리드)
+> - `image/vis_model_comparison.png`: 모든 모델의 Test AUPRC·F1 비교
+
+| 모델 | AUROC | AUPRC | Precision | Recall | F1 |
+|---|---|---|---|---|---|
+| Isolation Forest | | | | | |
+| Logistic Regression | | | | | |
+| HistGradientBoosting | | | | | |
+| VAE (복원 오차) | | | | | |
+| VAE (마할라노비스) | | | | | |
+| VAE (하이브리드) | | | | | |
+
+## 실행 방법
+
+### 설치
+
 ```bash
 pip install -r requirements.txt
 ```
 
-## 사용 방법 (Usage)
-
-### 1. 하이브리드 모델 학습 및 평가
-
-Transformer VAE 모델을 학습하고 평가하려면 다음 명령어를 실행하세요.
+### 순서
 
 ```bash
-python main.py
+python main.py --quick   # (선택) 환경 점검: Train 정상 2만 건, 1 epoch. model/quick_model.pth, results/quick.json
+python main.py           # Transformer VAE 학습 + 평가 (GPU 권장)
+python baselines.py      # 비교 모델 학습 + 평가 (CPU로 충분)
+python visualize.py      # 그래프 생성 (main.py 이후, baselines.py까지 끝났다면 비교 그래프도 생성)
 ```
 
-이 스크립트는 다음 과정을 수행합니다:
-1.  신용카드 사기 데이터셋 로드 및 Train / Val / Test (60/20/20, 층화) 분할. Amount 스케일러는 Train으로만 fit.
-2.  Transformer VAE 모델 학습 (Train에만 Masking Augmentation 적용).
-3.  매 epoch마다 Train 정상 데이터로 잠재 공간 중심·공분산을 계산하고 Val AUPRC를 측정.
-4.  Val AUPRC가 가장 높은 모델을 `model/best_model.pth`에 저장 (`PATIENCE` epoch 동안 개선 없으면 조기 종료).
-5.  Val에서 F1이 최대가 되는 임계값을 정하고, Test에서 최종 성능(AUROC, AUPRC, 해당 임계값의 Precision/Recall/F1)을 보고.
+`main.py` 명령행 옵션: `--epochs`, `--batch-size`, `--lr`, `--latent-dim`, `--seed`, `--quick`.
+그 밖의 설정은 `config.py`의 `DEFAULT_CONFIG`에서 바꿉니다.
 
-### 평가 프로토콜 (Evaluation Protocol)
+### Google Colab에서 실행
 
-| 분할 | 용도 |
+1. 런타임 → 런타임 유형 변경 → **T4 GPU**
+2. 셀에서 실행:
+
+```python
+!git clone https://github.com/wotjrzm/Anomaly_Detection.git
+%cd Anomaly_Detection
+!pip install -q -r requirements.txt
+
+!python main.py --quick   # 1~2분: 첫 줄에 "Device: cuda"가 나오는지 확인
+!python main.py
+!python baselines.py
+!python visualize.py
+```
+
+3. 결과 내려받기 (Colab 세션이 끝나면 파일이 사라집니다):
+
+```python
+!zip -r outputs.zip results image model
+from google.colab import files
+files.download('outputs.zip')
+```
+
+## 프로젝트 구조
+
+| 파일 | 역할 |
 |---|---|
-| Train | 모델 학습, Amount 스케일러 fit, 정상 분포(중심·공분산) 추정 |
-| Val | 모델 선택(early stopping), 임계값 결정 |
-| Test | 최종 성능 보고에만 사용 |
+| `config.py` | 모든 설정(`DEFAULT_CONFIG`), 시드 고정, 디바이스 선택 |
+| `fraud_data.py` | OpenML에서 데이터 로드 |
+| `dataset.py` | Train/Val/Test 분할, 스케일링, 오버샘플링·증강, DataLoader |
+| `model.py` | Transformer VAE, 손실 함수 |
+| `scoring.py` | 정상 분포 추정, 이상 점수, 평가 지표, 결과 저장 (모든 스크립트가 공유) |
+| `main.py` | VAE 학습, 모델 선택, 최종 평가 |
+| `baselines.py` | 비교 모델 학습·평가 |
+| `visualize.py` | 성능 그래프와 모델 비교 그래프 생성 |
 
-- AUPRC는 모든 스크립트에서 `average_precision_score`로 계산합니다.
-- 평가 시 잠재 벡터는 샘플링 없이 `mu`를 사용하므로 점수가 결정적입니다.
-- checkpoint에는 모델 가중치, 학습 설정, 정상 분포, Val 임계값이 함께 저장되어 `visualize.py`가 Test 데이터로 아무것도 다시 추정하지 않습니다.
-- `iForest.py`도 같은 분할을 사용합니다 (Train으로 fit, Val로 임계값, Test로 평가).
+## 주요 설정 (`config.py`)
 
-### 2. 시각화 및 결과 분석
+| 키 | 기본값 | 설명 |
+|---|---|---|
+| `EPOCHS` / `PATIENCE` | 10 / 3 | 최대 epoch, Val AUPRC가 개선되지 않을 때 조기 종료까지의 epoch |
+| `BATCH_SIZE` / `LR` | 64 / 1e-4 | |
+| `LATENT_DIM` | 16 | 잠재 공간 차원 |
+| `KLD_WEIGHT` / `CONTRASTIVE_WEIGHT` | 0.01 / 0.1 | 손실 가중치 |
+| `MARGIN` | 2.0 | 정상–사기 최소 거리 (차원당 RMS 거리) |
+| `FRAUD_OVERSAMPLE_RATIO` | 0.1 | 증강 후 사기 수 = Train 정상 수 × 비율 |
+| `AUG_MASK_RATIO` / `AUG_NOISE_STD` | 0.1 / 0.05 | 사기 샘플 증강 강도 |
+| `RECON_WEIGHT` / `MAHAL_WEIGHT` | 1.0 / 1.0 | 하이브리드 점수 가중치 |
 
-학습 완료 후, 다음 명령어로 성능 지표를 시각화할 수 있습니다.
-
-```bash
-python visualize.py
-```
-
-결과 이미지는 `image/` 디렉터리에 저장됩니다.
-
-## 성능 시각화 (Performance Visualization)
-
-`visualize.py` 실행 시 생성되는 주요 그래프입니다.
-
-![성능 지표](image/vis_performance_metrics.png)
-
-위 그래프는 다음 세 가지를 보여줍니다:
-1.  **이상 점수 분포 (Anomaly Score Distribution)**: 정상 데이터(파란색)와 사기 데이터(빨간색)의 점수 분포 차이를 보여줍니다. 두 분포가 잘 분리될수록 성능이 우수함을 의미합니다.
-2.  **PR 곡선 (Precision-Recall Curve)**: 불균형 데이터셋에서 중요한 AUPRC와 최적 F1 Score 지점을 나타냅니다.
-3.  **혼동 행렬 (Confusion Matrix)**: Val에서 정한 임계값(Threshold)을 Test에 적용했을 때의 정답 및 오답 개수를 보여줍니다.
-
-> 현재 이미지는 평가 방식 수정 전(Test 데이터로 정상 분포·임계값을 정하던 방식)에 생성된 것입니다. 수정된 코드로 다시 학습한 뒤 `visualize.py`를 실행하면 갱신됩니다.
+증강·손실 관련 기본값은 위 원리에 따라 정한 출발점이며, Val AUPRC를 보며 조정하는 것을 권장합니다.

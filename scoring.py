@@ -1,7 +1,9 @@
 """
-하이브리드 이상 점수 계산과 평가 지표를 한 곳에서 정의합니다.
-main.py / visualize.py가 같은 함수를 사용하므로 두 스크립트의 수치가 항상 일치합니다.
+이상 점수 계산과 평가 지표를 한 곳에서 정의합니다.
+main.py / visualize.py / baselines.py가 같은 함수를 사용하므로 수치가 항상 일치합니다.
 """
+import json
+import os
 import numpy as np
 import torch
 from sklearn.metrics import (
@@ -9,55 +11,84 @@ from sklearn.metrics import (
     precision_score, recall_score, f1_score, confusion_matrix,
 )
 
-@torch.no_grad()
-def fit_normal_distribution(model, normal_loader, device):
-    """
-    Train 정상 데이터의 잠재 벡터(mu) 평균과 공분산 역행렬을 계산합니다.
-    normal_loader에는 Train 정상 데이터만 있어야 합니다 (Val/Test 사용 금지).
-    """
-    model.eval()
-    mus = []
-    for x, _ in normal_loader:
-        mu, _ = model.encode(x.to(device))
-        mus.append(mu.double().cpu())
-    mus = torch.cat(mus, dim=0)
+SCORE_TYPES = ('recon', 'mahal', 'hybrid')
 
-    center = mus.mean(dim=0)
-    cov = torch.cov(mus.T)
-    cov_inv = torch.linalg.pinv(cov, hermitian=True)
-    return center.float(), cov_inv.float()
-
+# ==========================================
+# 1. 모델 출력 수집
+# ==========================================
 @torch.no_grad()
-def compute_scores(model, loader, center, cov_inv, device):
+def collect_outputs(model, loader, device):
     """
-    Hybrid Score = Reconstruction Error(L1) + Mahalanobis Distance
+    각 샘플의 잠재 벡터 mu와 복원 오차(L1)를 모읍니다.
     평가 시에는 샘플링 없이 mu로 복원하여 점수가 결정적(deterministic)이 되게 합니다.
     """
     model.eval()
-    center = center.to(device)
-    cov_inv = cov_inv.to(device)
-    all_scores, all_labels = [], []
-
+    mus, recons, labels = [], [], []
     for x, y in loader:
         x = x.to(device)
         mu, _ = model.encode(x)
         recon_x = model.decode(mu)
-        recon_score = torch.mean(torch.abs(x - recon_x), dim=1)
+        mus.append(mu.double().cpu().numpy())
+        recons.append(torch.mean(torch.abs(x - recon_x), dim=1).double().cpu().numpy())
+        labels.append(y.numpy())
+    return np.concatenate(mus), np.concatenate(recons), np.concatenate(labels).astype(int)
 
-        diff = mu - center
-        mahal_sq = torch.sum((diff @ cov_inv) * diff, dim=1).clamp_min(0)
-        latent_dist = torch.sqrt(mahal_sq)
+def mahalanobis(mus, center, cov_inv):
+    diff = mus - center
+    return np.sqrt(np.clip(np.sum((diff @ cov_inv) * diff, axis=1), 0, None))
 
-        all_scores.append((recon_score + latent_dist).cpu().numpy())
-        all_labels.append(y.numpy())
-
-    return np.concatenate(all_scores), np.concatenate(all_labels).astype(int)
-
-def ranking_metrics(labels, scores):
-    """임계값과 무관한 지표 (AUPRC는 average_precision_score로 통일)"""
+# ==========================================
+# 2. 정상 분포 추정 (Train 정상 데이터 전용)
+# ==========================================
+def fit_score_stats(model, normal_loader, device):
+    """
+    Train 정상 데이터로 다음을 추정합니다 (Val/Test는 절대 사용하지 않음).
+    - 잠재 공간 중심과 공분산 역행렬 (마할라노비스 거리용)
+    - 복원 오차와 마할라노비스 거리 각각의 평균/표준편차 (z-score 정규화용)
+    """
+    mus, recon, _ = collect_outputs(model, normal_loader, device)
+    center = mus.mean(axis=0)
+    cov_inv = np.linalg.pinv(np.cov(mus, rowvar=False), hermitian=True)
+    mahal = mahalanobis(mus, center, cov_inv)
     return {
-        'auroc': roc_auc_score(labels, scores),
-        'auprc': average_precision_score(labels, scores),
+        'center': center, 'cov_inv': cov_inv,
+        'recon_mean': float(recon.mean()), 'recon_std': float(max(recon.std(), 1e-12)),
+        'mahal_mean': float(mahal.mean()), 'mahal_std': float(max(mahal.std(), 1e-12)),
+    }
+
+def pack_stats(stats):
+    """checkpoint 저장용: numpy 배열을 tensor로 (torch.load의 weights_only 기본값과 호환)"""
+    return {k: torch.from_numpy(v) if isinstance(v, np.ndarray) else v for k, v in stats.items()}
+
+def unpack_stats(stats):
+    return {k: v.numpy() if isinstance(v, torch.Tensor) else v for k, v in stats.items()}
+
+def compute_scores(model, loader, stats, device, recon_weight=1.0, mahal_weight=1.0):
+    """
+    Returns:
+        scores (dict): 'recon', 'mahal', 'hybrid' -> (N,) 배열
+            두 점수는 크기(scale)가 크게 달라 그대로 더하면 한쪽이 무시되므로,
+            Train 정상 기준 z-score로 정규화한 뒤 가중합합니다.
+        labels (N,)
+    """
+    mus, recon, labels = collect_outputs(model, loader, device)
+    mahal = mahalanobis(mus, stats['center'], stats['cov_inv'])
+    z_recon = (recon - stats['recon_mean']) / stats['recon_std']
+    z_mahal = (mahal - stats['mahal_mean']) / stats['mahal_std']
+    return {
+        'recon': z_recon,
+        'mahal': z_mahal,
+        'hybrid': recon_weight * z_recon + mahal_weight * z_mahal,
+    }, labels
+
+# ==========================================
+# 3. 평가 지표
+# ==========================================
+def ranking_metrics(labels, scores):
+    """임계값과 무관한 지표 (AUPRC = average_precision_score)"""
+    return {
+        'auroc': float(roc_auc_score(labels, scores)),
+        'auprc': float(average_precision_score(labels, scores)),
     }
 
 def best_f1_threshold(labels, scores):
@@ -69,11 +100,40 @@ def best_f1_threshold(labels, scores):
     return float(thresholds[idx]), float(f1[idx])
 
 def threshold_metrics(labels, scores, threshold):
-    """주어진 임계값에서의 분류 지표"""
     preds = (scores >= threshold).astype(int)
     return {
-        'precision': precision_score(labels, preds, zero_division=0),
-        'recall': recall_score(labels, preds, zero_division=0),
-        'f1': f1_score(labels, preds, zero_division=0),
-        'confusion_matrix': confusion_matrix(labels, preds, labels=[0, 1]),
+        'precision': float(precision_score(labels, preds, zero_division=0)),
+        'recall': float(recall_score(labels, preds, zero_division=0)),
+        'f1': float(f1_score(labels, preds, zero_division=0)),
+        'confusion_matrix': confusion_matrix(labels, preds, labels=[0, 1]).tolist(),
     }
+
+def evaluate(val_labels, val_scores, test_labels, test_scores):
+    """
+    모든 모델에 같은 절차를 적용합니다:
+    Val에서 임계값 결정 -> Test에서 AUROC/AUPRC와 해당 임계값의 Precision/Recall/F1 보고.
+    """
+    threshold, val_f1 = best_f1_threshold(val_labels, val_scores)
+    return {
+        'val_auprc': ranking_metrics(val_labels, val_scores)['auprc'],
+        'val_f1': val_f1,
+        'threshold': threshold,
+        'test': {**ranking_metrics(test_labels, test_scores),
+                 **threshold_metrics(test_labels, test_scores, threshold)},
+    }
+
+# ==========================================
+# 4. 결과 출력/저장
+# ==========================================
+def print_results_table(results):
+    print(f"\n{'Model':<22s} {'AUROC':>7s} {'AUPRC':>7s} {'Prec':>7s} {'Recall':>7s} {'F1':>7s}   (Test, threshold from Val)")
+    print("-" * 64)
+    for name, r in results.items():
+        t = r['test']
+        print(f"{name:<22s} {t['auroc']:7.4f} {t['auprc']:7.4f} {t['precision']:7.4f} {t['recall']:7.4f} {t['f1']:7.4f}")
+
+def save_json(obj, path):
+    os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(obj, f, indent=2, ensure_ascii=False, default=float)
+    print(f"Results saved: {path}")
