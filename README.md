@@ -161,18 +161,12 @@ OUT = "/content/drive/MyDrive/anomaly_results"
 | A | E4 → E2 (E4 점수 재사용) → E5 | E4 5개, E5 3개 |
 | B | E3 → E1 | 3개 |
 
-세션이 끊긴 경우:
+세션이 끊긴 경우 (노트북을 닫은 경우 포함): Colab은 새 런타임으로 시작하므로 위 셀을 처음부터 다시 실행하되, quick 확인은 건너뛰고 본 실험 명령(`run_all.sh {OUT}`)을 그대로 다시 실행합니다. 결과는 Drive에 남아 있으므로 스크립트가 알아서 이어 갑니다.
 
-- E4와 E5는 같은 폴더로 이어서 실행합니다. 끝난 fold와 시드는 건너뜁니다.
-- E1과 E3은 처음부터 다시 돌립니다.
-
-```python
-!python experiments/e4_unseen_fraud.py --resume {OUT}/e4_unseen_fraud/<폴더명>
-!python experiments/e2_complementarity.py --from-e4 {OUT}/e4_unseen_fraud/<폴더명> --results-dir {OUT}
-!python experiments/e5_unseen_type.py --resume {OUT}/e5_unseen_type/<폴더명>
-!python experiments/e3_ablation.py --seeds 0 1 2 --results-dir {OUT}
-!python experiments/e1_recon_leak.py --seeds 0 1 2 --results-dir {OUT}
-```
+- 끝난 실험(`summary.md`가 있는 폴더)은 건너뜁니다.
+- E4와 E5는 끊긴 폴더에서 이어서, 끝난 fold와 시드는 건너뜁니다.
+- E1, E2, E3은 새 폴더에서 처음부터 다시 돌립니다.
+- 마지막에 실험별로 `done` 또는 `MISSING`이 출력됩니다.
 
 - 범위를 줄이는 옵션도 있습니다.
   - `--folds`, `--seeds`: 돌릴 fold와 시드를 고릅니다.
