@@ -1,6 +1,9 @@
 torch>=2.0
 numpy
 pandas
+scipy
 scikit-learn>=1.2
-tqdm
+lightgbm>=4.0
+pyod>=2.0
+pyyaml
 matplotlib

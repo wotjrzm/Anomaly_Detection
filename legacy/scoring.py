@@ -64,23 +64,37 @@ def unpack_stats(stats):
     # checkpoint를 map_location='cuda'로 불러오면 텐서가 GPU에 있으므로 CPU로 옮긴 뒤 변환
     return {k: v.cpu().numpy() if isinstance(v, torch.Tensor) else v for k, v in stats.items()}
 
-def compute_scores(model, loader, stats, device, recon_weight=1.0, mahal_weight=1.0):
+def compute_scores(model, loader, stats, device, recon_weight=None):
     """
     Returns:
-        scores (dict): 'recon', 'mahal', 'hybrid' -> (N,) 배열
+        scores (dict): 'recon', 'mahal' (그리고 recon_weight가 주어지면 'hybrid') -> (N,) 배열
             두 점수는 크기(scale)가 크게 달라 그대로 더하면 한쪽이 무시되므로,
-            Train 정상 기준 z-score로 정규화한 뒤 가중합합니다.
+            Train 정상 기준 z-score로 정규화합니다.
         labels (N,)
     """
     mus, recon, labels = collect_outputs(model, loader, device)
     mahal = mahalanobis(mus, stats['center'], stats['cov_inv'])
-    z_recon = (recon - stats['recon_mean']) / stats['recon_std']
-    z_mahal = (mahal - stats['mahal_mean']) / stats['mahal_std']
-    return {
-        'recon': z_recon,
-        'mahal': z_mahal,
-        'hybrid': recon_weight * z_recon + mahal_weight * z_mahal,
-    }, labels
+    scores = {
+        'recon': (recon - stats['recon_mean']) / stats['recon_std'],
+        'mahal': (mahal - stats['mahal_mean']) / stats['mahal_std'],
+    }
+    if recon_weight is not None:
+        scores['hybrid'] = hybrid_score(scores, recon_weight)
+    return scores, labels
+
+def hybrid_score(scores, recon_weight):
+    """hybrid = recon_weight x z(복원 오차) + z(마할라노비스)"""
+    return recon_weight * scores['recon'] + scores['mahal']
+
+def select_recon_weight(val_scores, val_labels, candidates):
+    """
+    복원 오차 가중치를 Val AUPRC가 가장 높은 후보로 고릅니다 (Val 전용).
+    Returns: (best_weight, {weight: val_auprc})
+    """
+    auprcs = {float(w): float(average_precision_score(val_labels, hybrid_score(val_scores, w)))
+              for w in candidates}
+    best = max(auprcs, key=auprcs.get)
+    return best, auprcs
 
 # ==========================================
 # 3. 평가 지표
