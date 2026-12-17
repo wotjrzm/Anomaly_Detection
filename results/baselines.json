@@ -1,0 +1,98 @@
+{
+  "config": {
+    "PROJECT_NAME": "Credit_Fraud_Hybrid_Score",
+    "SEED": 42,
+    "VAL_SIZE": 0.2,
+    "TEST_SIZE": 0.2,
+    "MAX_TRAIN_NORMAL": null,
+    "FRAUD_OVERSAMPLE_RATIO": 0.1,
+    "AUG_MASK_RATIO": 0.1,
+    "AUG_NOISE_STD": 0.05,
+    "EMBED_DIM": 64,
+    "FF_DIM": 64,
+    "NUM_HEADS": 4,
+    "NUM_LAYERS": 2,
+    "LATENT_DIM": 16,
+    "KLD_WEIGHT": 0.01,
+    "CONTRASTIVE_WEIGHT": 0.1,
+    "MARGIN": 2.0,
+    "EPOCHS": 10,
+    "PATIENCE": 3,
+    "BATCH_SIZE": 64,
+    "EVAL_BATCH_SIZE": 1024,
+    "LR": 0.0001,
+    "RECON_WEIGHT": 1.0,
+    "MAHAL_WEIGHT": 1.0,
+    "CHECKPOINT": "model/best_model.pth",
+    "RESULTS_DIR": "results",
+    "RUN_NAME": "main"
+  },
+  "results": {
+    "Isolation Forest": {
+      "val_auprc": 0.09782976146372566,
+      "val_f1": 0.21551724137882108,
+      "threshold": 0.6455996855753073,
+      "test": {
+        "auroc": 0.953919950788419,
+        "auprc": 0.15641536416358384,
+        "precision": 0.23703703703703705,
+        "recall": 0.32653061224489793,
+        "f1": 0.27467811158798283,
+        "confusion_matrix": [
+          [
+            56761,
+            103
+          ],
+          [
+            66,
+            32
+          ]
+        ]
+      }
+    },
+    "Logistic Regression": {
+      "val_auprc": 0.6752007136618342,
+      "val_f1": 0.7653061224484796,
+      "threshold": 0.999971579840279,
+      "test": {
+        "auroc": 0.9719740368713607,
+        "auprc": 0.7192347141828453,
+        "precision": 0.7256637168141593,
+        "recall": 0.8367346938775511,
+        "f1": 0.7772511848341233,
+        "confusion_matrix": [
+          [
+            56833,
+            31
+          ],
+          [
+            16,
+            82
+          ]
+        ]
+      }
+    },
+    "HistGradientBoosting": {
+      "val_auprc": 0.5889154823769317,
+      "val_f1": 0.7362637362632402,
+      "threshold": 0.999684806329005,
+      "test": {
+        "auroc": 0.7681060360272416,
+        "auprc": 0.578058772555174,
+        "precision": 0.7391304347826086,
+        "recall": 0.6938775510204082,
+        "f1": 0.7157894736842105,
+        "confusion_matrix": [
+          [
+            56840,
+            24
+          ],
+          [
+            30,
+            68
+          ]
+        ]
+      }
+    }
+  }
+}

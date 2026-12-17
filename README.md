@@ -76,20 +76,38 @@ Transformer VAE는 대조 손실에서 사기 라벨을 쓰므로 지도 학습 
 
 ## 결과
 
-> Colab에서 전체 학습을 실행한 뒤 채울 예정입니다. 실행하면 아래 파일이 생성됩니다.
->
-> - `results/main.json`, `results/baselines.json`: 설정, epoch별 기록, 모델별 Test 지표
-> - `image/vis_performance_metrics.png`: 점수 분포, PR 곡선, 혼동 행렬 (VAE 하이브리드)
-> - `image/vis_model_comparison.png`: 모든 모델의 Test AUPRC·F1 비교
+기본 설정(`config.py`), SEED 42, Colab T4 GPU에서 한 번 실행한 결과입니다.
+Test 세트는 거래 56,962건 중 사기 98건이며, Precision / Recall / F1은 Val에서 정한 임계값을 Test에 적용한 값입니다.
 
-| 모델 | AUROC | AUPRC | Precision | Recall | F1 |
-|---|---|---|---|---|---|
-| Isolation Forest | | | | | |
-| Logistic Regression | | | | | |
-| HistGradientBoosting | | | | | |
-| VAE (복원 오차) | | | | | |
-| VAE (마할라노비스) | | | | | |
-| VAE (하이브리드) | | | | | |
+| 모델 | 종류 | AUROC | **AUPRC** | Precision | Recall | F1 |
+|---|---|---|---|---|---|---|
+| Isolation Forest | 비지도 | 0.954 | 0.156 | 0.237 | 0.327 | 0.275 |
+| Logistic Regression | 지도 | 0.972 | **0.719** | 0.726 | 0.837 | 0.777 |
+| HistGradientBoosting | 지도 | 0.768 | 0.578 | 0.739 | 0.694 | 0.716 |
+| VAE (복원 오차) | 준지도 | 0.961 | 0.426 | 0.386 | 0.776 | 0.515 |
+| VAE (마할라노비스) | 준지도 | 0.965 | **0.717** | 0.782 | 0.806 | **0.794** |
+| VAE (하이브리드) | 준지도 | 0.966 | 0.586 | 0.682 | 0.765 | 0.721 |
+
+원본 수치: `results/main.json`, `results/baselines.json`
+
+![모델 비교](image/vis_model_comparison.png)
+
+![VAE 하이브리드 점수 성능](image/vis_performance_metrics.png)
+
+### 해석
+
+- **VAE의 마할라노비스 점수가 가장 좋은 지도 학습 모델(Logistic Regression)과 비슷한 수준입니다.** AUPRC는 0.717 대 0.719, F1은 0.794 대 0.777입니다. 다만 Test 사기가 98건뿐이라 사기 한두 건만 달라져도 이 정도 차이가 나므로, 어느 쪽이 낫다고 말할 수는 없습니다.
+- **하이브리드 점수가 마할라노비스 단독보다 낮습니다** (AUPRC 0.586). 복원 오차 단독 성능이 약한데(0.426) 같은 가중치로 더해져 오히려 성능을 깎았습니다. Val에서도 같은 경향(마할라노비스 0.700, 하이브리드 0.525)이라, Val 기준으로 점수 종류를 골랐다면 마할라노비스가 선택됐을 것입니다.
+- **학습이 수렴하지 않았습니다.** 모델 선택 기준인 Val 하이브리드 AUPRC가 10 epoch까지 계속 올랐습니다 (0.474 → 0.525). 최대 epoch을 늘리면 더 좋아질 여지가 있습니다.
+- **HistGradientBoosting은 조정되지 않은 결과로 봐야 합니다.** AUROC 0.768은 비지도인 Isolation Forest(0.954)보다도 낮아 비정상적입니다. 기본 설정의 조기 종료가 Train 내부 10%(사기 약 30건)로 판단하기 때문으로 추정되며, 아직 확인하지 않았습니다.
+- Isolation Forest는 라벨을 쓰지 않는 방법이라 AUPRC가 낮은 것이 예상된 결과입니다.
+
+### 한계와 다음 단계
+
+- SEED 하나로 한 번 실행한 결과입니다. 여러 시드로 반복해 평균과 편차를 봐야 모델 간 차이를 판단할 수 있습니다.
+- 하이브리드 가중치(`RECON_WEIGHT`, `MAHAL_WEIGHT`)를 Val AUPRC로 고르도록 바꾸고, 모델 선택 기준도 그 점수로 맞출 필요가 있습니다.
+- `EPOCHS`와 `PATIENCE`를 늘려 수렴할 때까지 학습해 봐야 합니다.
+- HistGradientBoosting의 조기 종료와 반복 횟수를 조정한 뒤 다시 비교해야 합니다.
 
 ## 실행 방법
 
