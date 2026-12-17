@@ -61,7 +61,8 @@ def pack_stats(stats):
     return {k: torch.from_numpy(v) if isinstance(v, np.ndarray) else v for k, v in stats.items()}
 
 def unpack_stats(stats):
-    return {k: v.numpy() if isinstance(v, torch.Tensor) else v for k, v in stats.items()}
+    # checkpoint를 map_location='cuda'로 불러오면 텐서가 GPU에 있으므로 CPU로 옮긴 뒤 변환
+    return {k: v.cpu().numpy() if isinstance(v, torch.Tensor) else v for k, v in stats.items()}
 
 def compute_scores(model, loader, stats, device, recon_weight=1.0, mahal_weight=1.0):
     """
