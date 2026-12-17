@@ -138,38 +138,47 @@ python experiments/e5_unseen_type.py --quick
 
 `--quick`은 1 fold, 시드 1개, train 정상 20,000건, 에폭 1+2로 돌리는 축소 실행이라 결과 수치에는 의미가 없습니다.
 
-### Colab (전체 실험, GPU)
+### Colab (전체 실험, GPU, 약 1.5~2시간)
 
-1. 런타임 유형을 GPU로 바꿉니다.
+1. 런타임 유형을 GPU로 바꿉니다. MLP 모델은 CPU로도 충분히 빠르지만, E3의 Transformer 변형은 GPU가 있어야 빨리 끝납니다.
 2. 결과가 세션 종료로 사라지지 않도록 Google Drive를 연결하고, 결과를 Drive에 저장합니다.
 
 ```python
 from google.colab import drive
 drive.mount('/content/drive')
-!git clone https://github.com/wotjrzm/Anomaly_Detection.git
-%cd Anomaly_Detection
+!git clone -b v2-redesign https://github.com/wotjrzm/Anomaly_Detection.git
+%cd /content/Anomaly_Detection
 !pip install -q -r requirements.txt
 OUT = "/content/drive/MyDrive/anomaly_results"
-!python experiments/e4_unseen_fraud.py --quick --results-dir {OUT}     # 1분: 환경 확인
+!bash scripts/run_all.sh /content/quick_check --quick     # 2~3분: 전체 흐름 확인
+!bash scripts/run_all.sh {OUT}                            # 본 실험
 ```
 
-3. 실험은 E4 → E5 → E2 → E1 → E3 순서로 돌립니다. 핵심인 E4와 E5를 먼저 하고, E2는 E4의 저장 점수를 재사용하므로 학습이 필요 없습니다.
+`scripts/run_all.sh`는 두 줄기를 병렬로 돌립니다. 진행 상황은 `{OUT}/logs/stream_a.log`와 `stream_b.log`에 기록됩니다.
+
+| 줄기 | 순서 | 시드 |
+|---|---|---|
+| A | E4 → E2 (E4 점수 재사용) → E5 | E4 5개, E5 3개 |
+| B | E3 → E1 | 3개 |
+
+세션이 끊긴 경우:
+
+- E4와 E5는 같은 폴더로 이어서 실행합니다. 끝난 fold와 시드는 건너뜁니다.
+- E1과 E3은 처음부터 다시 돌립니다.
 
 ```python
-!python experiments/e4_unseen_fraud.py --results-dir {OUT}
-# 끊기면 같은 폴더로 이어서 실행 (끝난 fold/시드는 건너뜀)
 !python experiments/e4_unseen_fraud.py --resume {OUT}/e4_unseen_fraud/<폴더명>
-!python experiments/e5_unseen_type.py --results-dir {OUT}          # 끊기면 마찬가지로 --resume
 !python experiments/e2_complementarity.py --from-e4 {OUT}/e4_unseen_fraud/<폴더명> --results-dir {OUT}
-!python experiments/e1_recon_leak.py --results-dir {OUT}
-!python experiments/e3_ablation.py --results-dir {OUT}
+!python experiments/e5_unseen_type.py --resume {OUT}/e5_unseen_type/<폴더명>
+!python experiments/e3_ablation.py --seeds 0 1 2 --results-dir {OUT}
+!python experiments/e1_recon_leak.py --seeds 0 1 2 --results-dir {OUT}
 ```
 
-- 시간이 부족하면 범위를 줄입니다.
-  - 공통: `--folds 0 1 2 --seeds 0 1 2`처럼 fold와 시드를 고릅니다.
-  - E3: `--variants full no_contrast transformer`처럼 일부 변형만 돌립니다.
-  - E5: `--skip-models lightgbm_combo iforest`처럼 일부 비교 모델을 뺍니다.
-- E4와 E5는 `--analyze <폴더>`로 분석만 다시 할 수 있습니다. GPU가 필요 없습니다.
+- 범위를 줄이는 옵션도 있습니다.
+  - `--folds`, `--seeds`: 돌릴 fold와 시드를 고릅니다.
+  - E3 `--variants`: 일부 변형만 돌립니다.
+  - E5 `--skip-models`: 일부 비교 모델을 뺍니다.
+- E4와 E5는 `--analyze <폴더>`로 분석만 다시 할 수 있습니다.
 
 ## 8. 폴더 구조
 
@@ -185,6 +194,7 @@ src/train.py                웜업 → 중심/margin → 본 학습 → 점수 �
 src/scoring.py              Ledoit-Wolf Mahalanobis, 표준화, 하이브리드 가중치 선택
 src/metrics.py              집합별 AUPRC, 시간당 Recall@K, 부트스트랩
 experiments/e1~e5_*.py      실험 스크립트 (common.py: 공통 설정/CLI, report.py: E4/E5 공통 표)
+scripts/run_all.sh          전체 실험 일괄 실행 (두 줄기 병렬, Colab용)
 reports/final_report.md     최종 보고서 틀
 legacy/                     v1 코드, 결과, README
 ```
