@@ -18,7 +18,8 @@ from config import get_config, get_device, seed_everything
 from dataset import get_dataloaders
 from model import build_model, LossFunction
 from scoring import (
-    SCORE_TYPES, fit_score_stats, compute_scores, ranking_metrics, evaluate,
+    SCORE_TYPES, fit_score_stats, compute_scores, hybrid_score, select_recon_weight,
+    ranking_metrics, evaluate,
     pack_stats, unpack_stats, print_results_table, save_json,
 )
 
@@ -69,27 +70,31 @@ def main():
     model = build_model(input_dim, cfg).to(device)
     optimizer = optim.Adam(model.parameters(), lr=cfg['LR'])
     criterion = LossFunction(cfg['KLD_WEIGHT'], cfg['CONTRASTIVE_WEIGHT'], cfg['MARGIN'])
-    weights = dict(recon_weight=cfg['RECON_WEIGHT'], mahal_weight=cfg['MAHAL_WEIGHT'])
     os.makedirs(os.path.dirname(cfg['CHECKPOINT']) or '.', exist_ok=True)
 
     # ---------- Training: Val Hybrid AUPRC 기준 모델 선택 + Early Stopping ----------
+    # 매 epoch 복원 오차 가중치 w도 Val AUPRC로 고르고, (epoch, w) 조합 중 최고를 저장합니다.
     print("\nStarting Training...")
     history, best_val_auprc, best_epoch, bad_epochs = [], -1.0, 0, 0
     for epoch in range(1, cfg['EPOCHS'] + 1):
         losses = train_one_epoch(model, loaders['train'], optimizer, criterion, device)
 
         stats = fit_score_stats(model, loaders['train_normal'], device)  # Train 정상만 사용
-        val_scores, val_labels = compute_scores(model, loaders['val'], stats, device, **weights)
-        val = ranking_metrics(val_labels, val_scores['hybrid'])
-        history.append({'epoch': epoch, **losses, 'val_auroc': val['auroc'], 'val_auprc': val['auprc']})
+        val_scores, val_labels = compute_scores(model, loaders['val'], stats, device)
+        w, auprc_by_w = select_recon_weight(val_scores, val_labels, cfg['RECON_WEIGHT_CANDIDATES'])
+        val = ranking_metrics(val_labels, hybrid_score(val_scores, w))
+        history.append({'epoch': epoch, **losses, 'recon_weight': w,
+                        'val_auroc': val['auroc'], 'val_auprc': val['auprc'],
+                        'val_auprc_by_weight': auprc_by_w})
         print(f"Epoch [{epoch}/{cfg['EPOCHS']}] Loss {losses['loss']:.4f} "
               f"(Recon {losses['recon']:.4f}, KLD {losses['kld']:.4f}, CL {losses['contrast']:.4f}) | "
-              f"Val AUROC {val['auroc']:.4f} | Val AUPRC {val['auprc']:.4f}")
+              f"w {w:g} | Val AUROC {val['auroc']:.4f} | Val AUPRC {val['auprc']:.4f}")
 
         if val['auprc'] > best_val_auprc:
             best_val_auprc, best_epoch, bad_epochs = val['auprc'], epoch, 0
             torch.save({'model_state': model.state_dict(), 'config': cfg, 'input_dim': input_dim,
-                        'stats': pack_stats(stats), 'epoch': epoch, 'val_auprc': val['auprc']},
+                        'stats': pack_stats(stats), 'recon_weight': w,
+                        'epoch': epoch, 'val_auprc': val['auprc']},
                        cfg['CHECKPOINT'])
             print(f"  -> Best model saved (epoch {epoch})")
         else:
@@ -102,10 +107,11 @@ def main():
     ckpt = torch.load(cfg['CHECKPOINT'], map_location=device)
     model.load_state_dict(ckpt['model_state'])
     stats = unpack_stats(ckpt['stats'])
-    print(f"\nBest epoch: {best_epoch} (Val Hybrid AUPRC {best_val_auprc:.4f})")
+    w = ckpt['recon_weight']
+    print(f"\nBest epoch: {best_epoch}, recon weight w={w:g} (Val Hybrid AUPRC {best_val_auprc:.4f})")
 
-    val_scores, val_labels = compute_scores(model, loaders['val'], stats, device, **weights)
-    test_scores, test_labels = compute_scores(model, loaders['test'], stats, device, **weights)
+    val_scores, val_labels = compute_scores(model, loaders['val'], stats, device, recon_weight=w)
+    test_scores, test_labels = compute_scores(model, loaders['test'], stats, device, recon_weight=w)
 
     # Ablation: 같은 모델에서 점수 종류별로 따로 평가 (임계값은 각각 Val에서 결정)
     results = {f"VAE ({name})": evaluate(val_labels, val_scores[name], test_labels, test_scores[name])
@@ -115,7 +121,9 @@ def main():
     ckpt['thresholds'] = {name: results[f"VAE ({name})"]['threshold'] for name in SCORE_TYPES}
     torch.save(ckpt, cfg['CHECKPOINT'])
 
-    save_json({'config': cfg, 'best_epoch': best_epoch, 'history': history, 'results': results},
+    results['VAE (hybrid)']['recon_weight'] = w
+    save_json({'config': cfg, 'best_epoch': best_epoch, 'recon_weight': w,
+               'history': history, 'results': results},
               os.path.join(cfg['RESULTS_DIR'], f"{cfg['RUN_NAME']}.json"))
 
 if __name__ == "__main__":

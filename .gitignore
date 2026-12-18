@@ -23,3 +23,7 @@ results/quick.json
 
 # Outputs of quick runs
 image/*_quick.png
+
+# v2 experiment outputs: per-run score files are large, quick runs are smoke tests
+results/**/runs/
+results/*/*-quick*/

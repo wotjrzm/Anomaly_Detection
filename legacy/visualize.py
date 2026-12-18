@@ -43,7 +43,7 @@ def load_checkpoint(path, device):
     if not os.path.exists(path):
         sys.exit(f"'{path}'가 없습니다. 먼저 python main.py 로 학습하세요.")
     ckpt = torch.load(path, map_location=device)
-    if not isinstance(ckpt, dict) or 'thresholds' not in ckpt or 'stats' not in ckpt:
+    if not isinstance(ckpt, dict) or 'thresholds' not in ckpt or 'recon_weight' not in ckpt:
         sys.exit("이전 형식의 checkpoint입니다. 현재 main.py로 다시 학습하세요.")
     model = build_model(ckpt['input_dim'], ckpt['config']).to(device)
     model.load_state_dict(ckpt['model_state'])
@@ -51,7 +51,7 @@ def load_checkpoint(path, device):
     print(f"Model loaded (epoch {ckpt['epoch']}, Val Hybrid AUPRC {ckpt['val_auprc']:.4f})")
     return model, ckpt
 
-def plot_performance_metrics(scores, labels, threshold, save_path):
+def plot_performance_metrics(scores, labels, threshold, save_path, recon_weight):
     ranking = ranking_metrics(labels, scores)
     at_thr = threshold_metrics(labels, scores, threshold)
     fig, axes = plt.subplots(1, 3, figsize=(18, 5))
@@ -66,7 +66,7 @@ def plot_performance_metrics(scores, labels, threshold, save_path):
             color=COLOR_FRAUD, alpha=0.6, label='Fraud', edgecolor='white', linewidth=0.5)
     ax.axvline(threshold, color=TEXT_PRIMARY, linestyle='--', linewidth=1.5, label='Threshold (from Val)')
     ax.set_title('Anomaly score distribution (Test)', fontsize=13)
-    ax.set_xlabel('Hybrid score (z-normalized; values above 99.9th pct. clipped)')
+    ax.set_xlabel(f'Hybrid score = {recon_weight:g} x z(recon) + z(mahal)  (above 99.9th pct. clipped)')
     ax.set_ylabel('Density')
     ax.legend()
 
@@ -145,13 +145,13 @@ def main():
     splits = get_splits(cfg)
     test_loader = make_eval_loader(splits['X_test'], splits['y_test'], cfg['EVAL_BATCH_SIZE'])
     scores, labels = compute_scores(model, test_loader, unpack_stats(ckpt['stats']), device,
-                                    recon_weight=cfg['RECON_WEIGHT'], mahal_weight=cfg['MAHAL_WEIGHT'])
+                                    recon_weight=ckpt['recon_weight'])
 
     # quick 실행 결과가 본 실험 그래프를 덮어쓰지 않도록 RUN_NAME을 파일명에 붙임
     suffix = '' if cfg['RUN_NAME'] == 'main' else f"_{cfg['RUN_NAME']}"
     os.makedirs('image', exist_ok=True)
     plot_performance_metrics(scores['hybrid'], labels, ckpt['thresholds']['hybrid'],
-                             f'image/vis_performance_metrics{suffix}.png')
+                             f'image/vis_performance_metrics{suffix}.png', ckpt['recon_weight'])
     plot_model_comparison([os.path.join(cfg['RESULTS_DIR'], 'baselines.json'),
                            os.path.join(cfg['RESULTS_DIR'], f"{cfg['RUN_NAME']}.json")],
                           f'image/vis_model_comparison{suffix}.png')

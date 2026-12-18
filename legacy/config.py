@@ -31,15 +31,16 @@ DEFAULT_CONFIG = {
     'MARGIN': 2.0,                  # 정상-사기 사이 최소 거리 (차원당 RMS 거리 단위)
 
     # --- Training ---
-    'EPOCHS': 10,
-    'PATIENCE': 3,                  # Val AUPRC가 이 epoch 수만큼 개선되지 않으면 조기 종료
+    'EPOCHS': 30,
+    'PATIENCE': 5,                  # Val AUPRC가 이 epoch 수만큼 개선되지 않으면 조기 종료
     'BATCH_SIZE': 64,
     'EVAL_BATCH_SIZE': 1024,
     'LR': 1e-4,
 
-    # --- Scoring (각 점수를 Train 정상 기준 z-score로 정규화한 뒤 가중합) ---
-    'RECON_WEIGHT': 1.0,
-    'MAHAL_WEIGHT': 1.0,
+    # --- Scoring ---
+    # hybrid = w x z(복원 오차) + z(마할라노비스). 두 점수는 Train 정상 기준 z-score.
+    # w는 매 epoch Val AUPRC가 가장 높은 후보로 고릅니다 (0이면 마할라노비스 단독과 같음).
+    'RECON_WEIGHT_CANDIDATES': [0.0, 0.1, 0.25, 0.5, 1.0],
 
     # --- Paths ---
     'CHECKPOINT': 'model/best_model.pth',

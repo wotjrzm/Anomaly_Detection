@@ -1,0 +1,119 @@
+# v2 default configuration (see PROJECT_PLAN.md).
+# Every experiment script reads this file; `--quick` merges the `quick` section on top.
+
+seeds: [0, 1, 2, 3, 4]
+run_folds: null                 # indices into data.folds; null = all
+
+data:
+  data_home: data
+  # Rolling-origin folds: [train_end, val_end, test_end] as fractions of the time-sorted rows.
+  folds:
+    - [0.40, 0.50, 0.65]
+    - [0.55, 0.65, 0.80]
+    - [0.70, 0.80, 1.00]
+  max_train_normal: null        # subsample train normals (quick checks only)
+
+model:
+  encoder: mlp                  # mlp | transformer
+  hidden_dims: [64, 32]
+  latent_dim: 8
+  transformer:
+    embed_dim: 32
+    num_heads: 4
+    num_layers: 2
+    ff_dim: 64
+
+train:
+  batch_size: 256               # normals per batch
+  frauds_per_batch: 8           # labelled train frauds mixed into every batch (main stage)
+  eval_batch_size: 8192
+  lr: 0.001
+  weight_decay: 0.0
+  warmup_epochs: 5              # stage 1: normal-only recon + KL
+  max_epochs: 30                # stage 3: + center-based contrastive loss
+  patience: 5                   # early stopping on val AUPRC of the hybrid score
+  kl_weight: 0.1                # beta (recon and KL are summed over dimensions)
+  contrast_weight: 0.1          # lambda
+  margin_percentile: 99         # m = margin_k * P99(||mu - c||) of train normals after warmup
+  margin_k: 1.5
+  aug_mask_ratio: 0.0           # optional masking of fraud features (0 = off)
+
+scoring:
+  # hybrid = z_recon + w * z_dist, w chosen on val AUPRC
+  dist_weight_candidates: [0.0, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0]
+
+novelty:
+  # Supplementary analysis only: the main evaluation uses all test frauds (future fraud under the time split).
+  # Test frauds are split into familiar / novel by their distance to the train frauds (src/novelty.py).
+  # `_x1h` = reference distribution ignores train frauds within 1 hour (fraud comes in bursts).
+  split: {definition: nn1_x1h, percentile: 75}
+  percentiles: [75, 90, 95]
+  knn_k: 5                      # secondary definition: mean distance to the k nearest train frauds
+  exclude_hours: [0, 1]         # 0 = plain leave-one-out reference, 1 = burst-corrected reference
+
+eval:
+  recall_k: [5, 10, 20, 50]     # alerts per hour
+  primary_k: 10
+  leak_percentile: 95           # E1: fraud "leaks" if recon error < P95 of val normals
+  n_bootstrap: 1000
+  novelty_bins: 5               # E4 novelty curve
+  min_novel_frauds: 20          # warn below this many novel test frauds per fold (similarity split)
+
+baselines:
+  iforest: {n_estimators: 200}
+  logreg: {C: [0.01, 0.1, 1.0, 10.0]}
+  lightgbm:
+    learning_rate: 0.05
+    n_estimators: 1000
+    early_stopping_rounds: 50
+    grid:
+      num_leaves: [15, 63]
+      min_child_samples: [20, 200]
+  deep_sad:
+    pretrain_epochs: 5
+    eta: 1.0
+
+experiments:
+  e1:
+    latent_dims: [4, 8, 16, 32]
+    hidden_options: [[64, 32], [256, 128]]
+    epoch_checkpoints: [5, 10, 20]
+  e3:
+    contrast_weights: [0.01, 0.1, 1.0, 10.0]
+    margin_scales: [0.5, 1.0, 2.0]
+  e5:
+    n_types: 6                  # k-means clusters of each fold's train frauds (6 -> 8 usable fold x type pairs)
+    seeds: [0, 1, 2]            # fewer than the main seeds: runs = folds x seeds x types
+    min_test_frauds: 5          # skip a held-out type with fewer test frauds than this
+
+# Small smoke-test settings merged in by --quick.
+quick:
+  seeds: [0]
+  run_folds: [0]
+  data:
+    max_train_normal: 20000
+  train:
+    warmup_epochs: 1
+    max_epochs: 2
+    patience: 1
+  eval:
+    n_bootstrap: 100
+  baselines:
+    lightgbm:
+      n_estimators: 100
+      grid:
+        num_leaves: [15]
+        min_child_samples: [20]
+    deep_sad:
+      pretrain_epochs: 1
+  experiments:
+    e1:
+      latent_dims: [4, 8]
+      hidden_options: [[64, 32]]
+      epoch_checkpoints: [1, 2]
+    e3:
+      contrast_weights: [0.1]
+      margin_scales: [1.0]
+    e5:
+      n_types: 2
+      seeds: [0]

@@ -1,0 +1,1773 @@
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+[resume] e4_unseen_fraud: /content/drive/MyDrive/anomaly_results/e4_unseen_fraud/20261217-075828
+[e4_unseen_fraud] device=cuda  output=/content/drive/MyDrive/anomaly_results/e4_unseen_fraud/20261217-075828
+ fold split      n  n_fraud  fraud_rate  start_hour  end_hour
+fold1 train 113923      241    0.002115    0.000000 20.350278
+fold1   val  28481       28    0.000983   20.350556 23.525556
+fold1  test  42722       99    0.002317   23.525833 35.146667
+fold2 train 156644      350    0.002234    0.000000 30.159444
+fold2   val  28482       18    0.000632   30.159722 35.146667
+fold2  test  42720       49    0.001147   35.146944 40.346667
+fold3 train 199368      384    0.001926    0.000000 36.924722
+fold3   val  28478       33    0.001159   36.925000 40.346667
+fold3  test  56961       75    0.001317   40.346944 47.997778
+fold                   fold1  fold2  fold3
+definition percentile                     
+knn5       75           87.0   33.0   32.0
+           90           63.0    6.0   12.0
+           95           39.0    3.0    6.0
+knn5_x1h   75           23.0    3.0   10.0
+           90           12.0    0.0    1.0
+           95           11.0    0.0    0.0
+nn1        75           92.0   36.0   37.0
+           90           62.0   16.0   13.0
+           95           54.0    2.0    9.0
+nn1_x1h    75           24.0    2.0    9.0
+           90           11.0    0.0    0.0
+           95            9.0    0.0    0.0
+  fold1: novel test frauds (nn1_x1h, P75) = 24
+  fold2: novel test frauds (nn1_x1h, P75) = 2  <-- below eval.min_novel_frauds, use pooled results
+  fold3: novel test frauds (nn1_x1h, P75) = 9  <-- below eval.min_novel_frauds, use pooled results
+skip fold1 seed 0 (already saved)
+skip fold1 seed 1 (already saved)
+skip fold1 seed 2 (already saved)
+skip fold1 seed 3 (already saved)
+skip fold1 seed 4 (already saved)
+skip fold2 seed 0 (already saved)
+skip fold2 seed 1 (already saved)
+skip fold2 seed 2 (already saved)
+skip fold2 seed 3 (already saved)
+skip fold2 seed 4 (already saved)
+skip fold3 seed 0 (already saved)
+skip fold3 seed 1 (already saved)
+skip fold3 seed 2 (already saved)
+skip fold3 seed 3 (already saved)
+
+== fold3 seed 4 ==
+    epoch  1  loss 8.605/19.173  val AUPRC 0.5871 (w=32.0)
+    epoch  2  loss 8.479/19.703  val AUPRC 0.5847 (w=32.0)
+    epoch  3  loss 8.365/19.905  val AUPRC 0.5841 (w=32.0)
+    epoch  4  loss 8.227/20.040  val AUPRC 0.5694 (w=32.0)
+    epoch  5  loss 7.979/20.304  val AUPRC 0.5971 (w=32.0)
+    epoch  6  loss 7.712/20.713  val AUPRC 0.6326 (w=32.0)
+    epoch  7  loss 7.543/21.080  val AUPRC 0.6043 (w=32.0)
+    epoch  8  loss 7.404/21.440  val AUPRC 0.6320 (w=32.0)
+    epoch  9  loss 7.268/21.798  val AUPRC 0.6289 (w=16.0)
+    epoch 10  loss 7.173/22.004  val AUPRC 0.6124 (w=32.0)
+    epoch 11  loss 7.095/22.087  val AUPRC 0.6221 (w=32.0)
+  ours: 139.3s
+  ecod: 13.1s
+  logreg: 6.2s
+  iforest: 2.6s
+  deep_sad: 65.5s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm: 113.6s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm_combo: 57.0s
+# E4 - future fraud (time split)
+
+Runs: 15 (fold1, fold2, fold3; seeds [0, 1, 2, 3, 4]). Test frauds = frauds after the train and val windows.
+Recall@K = share of frauds among the top-K alerts of their hour. Mean over runs [bootstrap 95% CI over runs].
+
+## Main: all test frauds
+
+| model | auprc | auroc | recall@5 | recall@10 | recall@20 | recall@50 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Isolation Forest | 0.137 [0.070, 0.212] | 0.955 [0.945, 0.964] | 0.052 [0.020, 0.092] | 0.109 [0.051, 0.181] | 0.213 [0.104, 0.340] | 0.431 [0.288, 0.574] |
+| ECOD | 0.199 [0.117, 0.297] | 0.953 [0.944, 0.962] | 0.075 [0.039, 0.122] | 0.156 [0.089, 0.242] | 0.369 [0.282, 0.460] | 0.630 [0.550, 0.713] |
+| VAE recon only (warm-up) | 0.186 [0.099, 0.292] | 0.950 [0.939, 0.960] | 0.058 [0.022, 0.103] | 0.126 [0.052, 0.221] | 0.267 [0.147, 0.392] | 0.491 [0.359, 0.625] |
+| Deep SAD | 0.673 [0.604, 0.728] | 0.942 [0.931, 0.951] | 0.402 [0.364, 0.442] | 0.613 [0.570, 0.656] | 0.743 [0.722, 0.763] | 0.814 [0.790, 0.836] |
+| Logistic Regression | 0.776 [0.756, 0.800] | 0.976 [0.973, 0.978] | 0.429 [0.392, 0.470] | 0.641 [0.599, 0.681] | 0.776 [0.754, 0.796] | 0.863 [0.850, 0.877] |
+| LightGBM | 0.751 [0.729, 0.774] | 0.957 [0.941, 0.971] | 0.434 [0.395, 0.478] | 0.631 [0.596, 0.664] | 0.754 [0.734, 0.774] | 0.829 [0.795, 0.865] |
+| LightGBM + our scores | 0.741 [0.713, 0.768] | 0.964 [0.947, 0.974] | 0.410 [0.374, 0.448] | 0.631 [0.592, 0.669] | 0.762 [0.744, 0.781] | 0.848 [0.818, 0.877] |
+| Ours (hybrid) | 0.613 [0.536, 0.691] | 0.959 [0.950, 0.968] | 0.348 [0.330, 0.367] | 0.555 [0.533, 0.580] | 0.733 [0.717, 0.749] | 0.834 [0.811, 0.858] |
+
+## Paired comparisons (all test frauds)
+
+| comparison | all R@10 diff (pooled frauds) | all AUPRC diff (paired runs) | runs a > b (AUPRC) |
+| --- | --- | --- | --- |
+| Ours (hybrid) - LightGBM | -0.064 [-0.091, -0.036] | -0.138 [-0.198, -0.076] | 3/15 |
+| LightGBM + our scores - LightGBM | -0.003 [-0.024, +0.018] | -0.010 [-0.035, +0.017] | 5/15 |
+| Ours (hybrid) - Deep SAD | -0.042 [-0.072, -0.013] | -0.060 [-0.160, +0.053] | 3/15 |
+
+## Supplementary: test frauds split by similarity to train frauds
+
+Definition nn1_x1h, P75. drop = familiar - novel (paired by run).
+
+| model | familiar auprc | novel auprc | drop auprc | familiar recall@10 | novel recall@10 | drop recall@10 | pooled novel recall@10 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Isolation Forest | 0.085 [0.046, 0.127] | 0.138 [0.057, 0.231] | -0.053 [-0.111, -0.008] | 0.063 [0.032, 0.097] | 0.247 [0.094, 0.442] | -0.185 [-0.343, -0.054] | 0.509 (n=175) |
+| ECOD | 0.146 [0.092, 0.211] | 0.166 [0.075, 0.281] | -0.021 [-0.070, +0.016] | 0.119 [0.075, 0.171] | 0.250 [0.100, 0.450] | -0.131 [-0.277, -0.020] | 0.514 (n=175) |
+| VAE recon only (warm-up) | 0.123 [0.071, 0.186] | 0.205 [0.087, 0.352] | -0.082 [-0.166, -0.016] | 0.082 [0.035, 0.141] | 0.261 [0.103, 0.469] | -0.179 [-0.326, -0.064] | 0.537 (n=175) |
+| Deep SAD | 0.642 [0.543, 0.719] | 0.521 [0.395, 0.633] | +0.121 [-0.044, +0.271] | 0.609 [0.542, 0.667] | 0.524 [0.426, 0.614] | +0.085 [-0.064, +0.220] | 0.589 (n=175) |
+| Logistic Regression | 0.763 [0.751, 0.777] | 0.475 [0.357, 0.603] | +0.288 [+0.174, +0.397] | 0.654 [0.622, 0.684] | 0.657 [0.541, 0.794] | -0.003 [-0.112, +0.084] | 0.486 (n=175) |
+| LightGBM | 0.746 [0.722, 0.771] | 0.617 [0.523, 0.726] | +0.130 [+0.012, +0.234] | 0.655 [0.639, 0.674] | 0.624 [0.471, 0.772] | +0.031 [-0.101, +0.167] | 0.417 (n=175) |
+| LightGBM + our scores | 0.739 [0.708, 0.769] | 0.483 [0.389, 0.584] | +0.256 [+0.166, +0.342] | 0.653 [0.633, 0.676] | 0.638 [0.493, 0.789] | +0.016 [-0.120, +0.143] | 0.417 (n=175) |
+| Ours (hybrid) | 0.590 [0.520, 0.659] | 0.386 [0.233, 0.536] | +0.204 [+0.113, +0.291] | 0.561 [0.532, 0.587] | 0.431 [0.315, 0.542] | +0.129 [+0.009, +0.250] | 0.514 (n=175) |
+
+### Pooled novel Recall@10 under every novelty definition
+
+| definition | percentile | novel frauds (all runs) | iforest R@10 | ecod R@10 | vae_recon R@10 | deep_sad R@10 | logreg R@10 | lightgbm R@10 | lightgbm_combo R@10 | ours R@10 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| knn5 | 75 | 760 | 0.205 | 0.270 | 0.241 | 0.611 | 0.632 | 0.618 | 0.624 | 0.583 |
+| knn5 | 90 | 405 | 0.333 | 0.358 | 0.375 | 0.509 | 0.519 | 0.519 | 0.538 | 0.496 |
+| knn5 | 95 | 240 | 0.442 | 0.458 | 0.463 | 0.521 | 0.396 | 0.467 | 0.475 | 0.421 |
+| knn5_x1h | 75 | 180 | 0.517 | 0.500 | 0.522 | 0.639 | 0.500 | 0.483 | 0.461 | 0.522 |
+| knn5_x1h | 90 | 65 | 0.846 | 0.769 | 0.831 | 0.554 | 0.385 | 0.185 | 0.138 | 0.523 |
+| knn5_x1h | 95 | 55 | 0.909 | 0.909 | 0.909 | 0.655 | 0.455 | 0.182 | 0.164 | 0.618 |
+| nn1 | 75 | 825 | 0.183 | 0.255 | 0.224 | 0.618 | 0.648 | 0.628 | 0.640 | 0.594 |
+| nn1 | 90 | 455 | 0.292 | 0.352 | 0.343 | 0.563 | 0.549 | 0.541 | 0.580 | 0.514 |
+| nn1 | 95 | 325 | 0.372 | 0.415 | 0.431 | 0.514 | 0.462 | 0.483 | 0.520 | 0.465 |
+| nn1_x1h | 75 | 175 | 0.509 | 0.514 | 0.537 | 0.589 | 0.486 | 0.417 | 0.417 | 0.514 |
+| nn1_x1h | 90 | 55 | 0.909 | 0.909 | 0.909 | 0.655 | 0.455 | 0.182 | 0.164 | 0.618 |
+| nn1_x1h | 95 | 45 | 0.889 | 0.889 | 0.889 | 0.578 | 0.333 | 0.000 | 0.000 | 0.533 |
+
+Figures: fig_novelty_curve.png (main supplementary figure), fig_familiar_vs_novel.png, fig_time_distance.png
+[e2_complementarity] device=cuda  output=/content/drive/MyDrive/anomaly_results/e2_complementarity/20261217-152959
+ fold split      n  n_fraud  fraud_rate  start_hour  end_hour
+fold1 train 113923      241    0.002115    0.000000 20.350278
+fold1   val  28481       28    0.000983   20.350556 23.525556
+fold1  test  42722       99    0.002317   23.525833 35.146667
+fold2 train 156644      350    0.002234    0.000000 30.159444
+fold2   val  28482       18    0.000632   30.159722 35.146667
+fold2  test  42720       49    0.001147   35.146944 40.346667
+fold3 train 199368      384    0.001926    0.000000 36.924722
+fold3   val  28478       33    0.001159   36.925000 40.346667
+fold3  test  56961       75    0.001317   40.346944 47.997778
+fold                   fold1  fold2  fold3
+definition percentile                     
+knn5       75           87.0   33.0   32.0
+           90           63.0    6.0   12.0
+           95           39.0    3.0    6.0
+knn5_x1h   75           23.0    3.0   10.0
+           90           12.0    0.0    1.0
+           95           11.0    0.0    0.0
+nn1        75           92.0   36.0   37.0
+           90           62.0   16.0   13.0
+           95           54.0    2.0    9.0
+nn1_x1h    75           24.0    2.0    9.0
+           90           11.0    0.0    0.0
+           95            9.0    0.0    0.0
+  fold1: novel test frauds (nn1_x1h, P75) = 24
+  fold2: novel test frauds (nn1_x1h, P75) = 2  <-- below eval.min_novel_frauds, use pooled results
+  fold3: novel test frauds (nn1_x1h, P75) = 9  <-- below eval.min_novel_frauds, use pooled results
+# E2 - complementarity (H2)
+
+Missed by recon but caught by distance: 189 of 1115 test frauds (8 of them novel), pooled over 15 runs.
+
+H2 holds if P(dist flags | recon missed) is clearly above P(dist flags | normal) (random-flag baseline).
+
+## Regions of test frauds (pooled counts)
+
+| subset | frauds | both | recon only | dist only | neither |
+| --- | --- | --- | --- | --- | --- |
+| all | 1115 | 523 | 55 | 189 | 348 |
+| familiar | 940 | 398 | 43 | 181 | 318 |
+| novel | 175 | 125 | 12 | 8 | 30 |
+
+## Hybrid alerts on frauds by signal type (pooled counts)
+
+| subset | hybrid caught | recon type | distance type | both | combination only |
+| --- | --- | --- | --- | --- | --- |
+| all | 736 | 17 | 178 | 523 | 18 |
+| familiar | 601 | 16 | 170 | 398 | 17 |
+| novel | 135 | 1 | 8 | 125 | 1 |
+
+## Statistics
+
+| statistic | mean [95% CI over runs] |
+| --- | --- |
+| p_dist_given_recon_missed | 0.319 [0.231, 0.399] |
+| p_dist_given_normal | 0.001 [0.000, 0.001] |
+| pearson_normal | 0.215 [0.189, 0.246] |
+| spearman_normal | 0.060 [0.024, 0.102] |
+| pearson_fraud | 0.841 [0.808, 0.875] |
+| spearman_fraud | 0.827 [0.785, 0.869] |
+
+[e5_unseen_type] device=cuda  output=/content/drive/MyDrive/anomaly_results/e5_unseen_type/20261217-153019
+ fold split      n  n_fraud  fraud_rate  start_hour  end_hour
+fold1 train 113923      241    0.002115    0.000000 20.350278
+fold1   val  28481       28    0.000983   20.350556 23.525556
+fold1  test  42722       99    0.002317   23.525833 35.146667
+fold2 train 156644      350    0.002234    0.000000 30.159444
+fold2   val  28482       18    0.000632   30.159722 35.146667
+fold2  test  42720       49    0.001147   35.146944 40.346667
+fold3 train 199368      384    0.001926    0.000000 36.924722
+fold3   val  28478       33    0.001159   36.925000 40.346667
+fold3  test  56961       75    0.001317   40.346944 47.997778
+fold                   fold1  fold2  fold3
+definition percentile                     
+knn5       75           87.0   33.0   32.0
+           90           63.0    6.0   12.0
+           95           39.0    3.0    6.0
+knn5_x1h   75           23.0    3.0   10.0
+           90           12.0    0.0    1.0
+           95           11.0    0.0    0.0
+nn1        75           92.0   36.0   37.0
+           90           62.0   16.0   13.0
+           95           54.0    2.0    9.0
+nn1_x1h    75           24.0    2.0    9.0
+           90           11.0    0.0    0.0
+           95            9.0    0.0    0.0
+  fold1: novel test frauds (nn1_x1h, P75) = 24
+  fold2: novel test frauds (nn1_x1h, P75) = 2  <-- below eval.min_novel_frauds, use pooled results
+  fold3: novel test frauds (nn1_x1h, P75) = 9  <-- below eval.min_novel_frauds, use pooled results
+
+== fold1_seed0_type0: held out 41 train / 10 val frauds, 16 test frauds ==
+    epoch  1  loss 8.016/18.905  val AUPRC 0.7074 (w=16.0)
+    epoch  2  loss 7.764/19.789  val AUPRC 0.7622 (w=32.0)
+    epoch  3  loss 7.486/20.512  val AUPRC 0.7762 (w=8.0)
+    epoch  4  loss 7.244/21.050  val AUPRC 0.7942 (w=16.0)
+    epoch  5  loss 7.066/21.299  val AUPRC 0.7711 (w=32.0)
+    epoch  6  loss 6.906/21.501  val AUPRC 0.7932 (w=16.0)
+    epoch  7  loss 6.758/21.651  val AUPRC 0.7865 (w=8.0)
+    epoch  8  loss 6.627/21.806  val AUPRC 0.7252 (w=8.0)
+    epoch  9  loss 6.528/21.889  val AUPRC 0.7268 (w=8.0)
+  ours: 69.9s
+  ecod: 5.5s
+  logreg: 5.2s
+  iforest: 1.9s
+  deep_sad: 34.5s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm: 17.2s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm_combo: 31.6s
+
+== fold1_seed1_type0: held out 41 train / 10 val frauds, 16 test frauds ==
+    epoch  1  loss 8.546/18.883  val AUPRC 0.6749 (w=16.0)
+    epoch  2  loss 8.338/19.700  val AUPRC 0.6956 (w=8.0)
+    epoch  3  loss 8.147/20.135  val AUPRC 0.7167 (w=16.0)
+    epoch  4  loss 7.920/20.535  val AUPRC 0.7215 (w=8.0)
+    epoch  5  loss 7.564/21.089  val AUPRC 0.7229 (w=8.0)
+    epoch  6  loss 7.377/21.531  val AUPRC 0.7262 (w=8.0)
+    epoch  7  loss 7.247/21.737  val AUPRC 0.7244 (w=8.0)
+    epoch  8  loss 7.138/21.871  val AUPRC 0.7273 (w=8.0)
+    epoch  9  loss 7.022/21.984  val AUPRC 0.7293 (w=8.0)
+    epoch 10  loss 6.882/22.139  val AUPRC 0.7366 (w=8.0)
+    epoch 11  loss 6.744/22.236  val AUPRC 0.7366 (w=8.0)
+    epoch 12  loss 6.581/22.385  val AUPRC 0.7225 (w=8.0)
+    epoch 13  loss 6.420/22.503  val AUPRC 0.7166 (w=8.0)
+    epoch 14  loss 6.232/22.680  val AUPRC 0.7094 (w=8.0)
+    epoch 15  loss 6.128/22.817  val AUPRC 0.7209 (w=8.0)
+  ours: 99.3s
+  iforest: 1.8s
+  deep_sad: 28.8s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm: 30.1s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm_combo: 13.7s
+
+== fold1_seed2_type0: held out 41 train / 10 val frauds, 16 test frauds ==
+    epoch  1  loss 7.909/18.730  val AUPRC 0.8567 (w=32.0)
+    epoch  2  loss 7.435/19.895  val AUPRC 0.8634 (w=8.0)
+    epoch  3  loss 7.086/20.703  val AUPRC 0.8537 (w=32.0)
+    epoch  4  loss 6.785/21.398  val AUPRC 0.8533 (w=16.0)
+    epoch  5  loss 6.550/21.929  val AUPRC 0.8491 (w=16.0)
+    epoch  6  loss 6.385/22.253  val AUPRC 0.8552 (w=32.0)
+    epoch  7  loss 6.240/22.451  val AUPRC 0.8622 (w=32.0)
+  ours: 57.1s
+  iforest: 1.9s
+  deep_sad: 42.1s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm: 14.0s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm_combo: 13.7s
+
+== fold1_seed0_type1: held out 42 train / 11 val frauds, 19 test frauds ==
+    epoch  1  loss 8.024/18.842  val AUPRC 0.1114 (w=32.0)
+    epoch  2  loss 7.783/19.496  val AUPRC 0.1725 (w=8.0)
+    epoch  3  loss 7.515/20.128  val AUPRC 0.1767 (w=32.0)
+    epoch  4  loss 7.293/20.518  val AUPRC 0.1637 (w=16.0)
+    epoch  5  loss 7.117/20.761  val AUPRC 0.1672 (w=8.0)
+    epoch  6  loss 6.953/20.954  val AUPRC 0.1690 (w=8.0)
+    epoch  7  loss 6.818/21.061  val AUPRC 0.1741 (w=8.0)
+    epoch  8  loss 6.700/21.211  val AUPRC 0.1646 (w=8.0)
+  ours: 68.7s
+  ecod: 3.5s
+  logreg: 6.1s
+  iforest: 1.9s
+  deep_sad: 50.5s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm: 14.7s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm_combo: 29.7s
+
+== fold1_seed1_type1: held out 42 train / 11 val frauds, 19 test frauds ==
+    epoch  1  loss 8.547/18.776  val AUPRC 0.1036 (w=32.0)
+    epoch  2  loss 8.341/19.385  val AUPRC 0.1421 (w=32.0)
+    epoch  3  loss 8.173/19.668  val AUPRC 0.1315 (w=16.0)
+    epoch  4  loss 7.921/19.976  val AUPRC 0.1581 (w=32.0)
+    epoch  5  loss 7.590/20.512  val AUPRC 0.1541 (w=8.0)
+    epoch  6  loss 7.423/20.835  val AUPRC 0.1665 (w=32.0)
+    epoch  7  loss 7.309/20.957  val AUPRC 0.1792 (w=32.0)
+    epoch  8  loss 7.217/20.978  val AUPRC 0.1919 (w=32.0)
+    epoch  9  loss 7.141/20.995  val AUPRC 0.2096 (w=8.0)
+    epoch 10  loss 7.036/21.094  val AUPRC 0.2318 (w=8.0)
+    epoch 11  loss 6.894/21.233  val AUPRC 0.2379 (w=32.0)
+    epoch 12  loss 6.740/21.396  val AUPRC 0.2436 (w=16.0)
+    epoch 13  loss 6.569/21.643  val AUPRC 0.2485 (w=32.0)
+    epoch 14  loss 6.398/21.789  val AUPRC 0.2612 (w=16.0)
+    epoch 15  loss 6.187/21.984  val AUPRC 0.2749 (w=16.0)
+    epoch 16  loss 6.005/22.249  val AUPRC 0.2889 (w=16.0)
+    epoch 17  loss 5.888/22.494  val AUPRC 0.3093 (w=16.0)
+    epoch 18  loss 5.798/22.664  val AUPRC 0.3495 (w=32.0)
+    epoch 19  loss 5.740/22.787  val AUPRC 0.3265 (w=32.0)
+    epoch 20  loss 5.697/22.819  val AUPRC 0.3187 (w=16.0)
+    epoch 21  loss 5.656/22.912  val AUPRC 0.3499 (w=16.0)
+    epoch 22  loss 5.609/23.001  val AUPRC 0.3660 (w=32.0)
+    epoch 23  loss 5.578/23.040  val AUPRC 0.3642 (w=32.0)
+    epoch 24  loss 5.539/23.135  val AUPRC 0.4586 (w=32.0)
+    epoch 25  loss 5.518/23.154  val AUPRC 0.4614 (w=16.0)
+    epoch 26  loss 5.492/23.204  val AUPRC 0.4265 (w=32.0)
+    epoch 27  loss 5.457/23.280  val AUPRC 0.4184 (w=32.0)
+    epoch 28  loss 5.439/23.322  val AUPRC 0.4900 (w=32.0)
+    epoch 29  loss 5.423/23.336  val AUPRC 0.3940 (w=16.0)
+    epoch 30  loss 5.410/23.375  val AUPRC 0.4367 (w=32.0)
+  ours: 180.5s
+  iforest: 1.8s
+  deep_sad: 37.1s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm: 15.7s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm_combo: 17.4s
+
+== fold1_seed2_type1: held out 42 train / 11 val frauds, 19 test frauds ==
+    epoch  1  loss 7.902/18.657  val AUPRC 0.1158 (w=16.0)
+    epoch  2  loss 7.435/19.661  val AUPRC 0.1405 (w=32.0)
+    epoch  3  loss 7.094/20.417  val AUPRC 0.1589 (w=32.0)
+    epoch  4  loss 6.801/21.028  val AUPRC 0.1367 (w=16.0)
+    epoch  5  loss 6.601/21.459  val AUPRC 0.1705 (w=16.0)
+    epoch  6  loss 6.432/21.793  val AUPRC 0.1645 (w=32.0)
+    epoch  7  loss 6.324/21.972  val AUPRC 0.1538 (w=16.0)
+    epoch  8  loss 6.214/22.034  val AUPRC 0.1370 (w=16.0)
+    epoch  9  loss 6.120/22.108  val AUPRC 0.1178 (w=16.0)
+    epoch 10  loss 6.042/22.165  val AUPRC 0.1371 (w=32.0)
+  ours: 72.6s
+  iforest: 1.7s
+  deep_sad: 47.2s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm: 14.7s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm_combo: 16.0s
+
+== fold1_seed0_type2: held out 48 train / 0 val frauds, 38 test frauds ==
+    epoch  1  loss 8.026/18.809  val AUPRC 0.4533 (w=32.0)
+    epoch  2  loss 7.791/19.464  val AUPRC 0.4797 (w=8.0)
+    epoch  3  loss 7.517/20.089  val AUPRC 0.4878 (w=8.0)
+    epoch  4  loss 7.291/20.525  val AUPRC 0.4941 (w=32.0)
+    epoch  5  loss 7.112/20.752  val AUPRC 0.5066 (w=8.0)
+    epoch  6  loss 6.955/20.949  val AUPRC 0.4954 (w=32.0)
+    epoch  7  loss 6.821/21.070  val AUPRC 0.4856 (w=32.0)
+    epoch  8  loss 6.701/21.218  val AUPRC 0.4729 (w=8.0)
+    epoch  9  loss 6.609/21.290  val AUPRC 0.4810 (w=8.0)
+    epoch 10  loss 6.472/21.331  val AUPRC 0.4884 (w=16.0)
+  ours: 73.0s
+  ecod: 3.4s
+  logreg: 3.8s
+  iforest: 3.5s
+  deep_sad: 36.2s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm: 16.9s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm_combo: 27.7s
+
+== fold1_seed1_type2: held out 48 train / 0 val frauds, 38 test frauds ==
+    epoch  1  loss 8.544/18.784  val AUPRC 0.4548 (w=16.0)
+    epoch  2  loss 8.348/19.345  val AUPRC 0.4763 (w=8.0)
+    epoch  3  loss 8.184/19.653  val AUPRC 0.4532 (w=16.0)
+    epoch  4  loss 7.941/19.934  val AUPRC 0.4671 (w=16.0)
+    epoch  5  loss 7.603/20.430  val AUPRC 0.4682 (w=16.0)
+    epoch  6  loss 7.435/20.732  val AUPRC 0.4767 (w=32.0)
+    epoch  7  loss 7.319/20.873  val AUPRC 0.4880 (w=8.0)
+    epoch  8  loss 7.218/20.966  val AUPRC 0.4942 (w=32.0)
+    epoch  9  loss 7.139/20.984  val AUPRC 0.5037 (w=16.0)
+    epoch 10  loss 7.024/21.106  val AUPRC 0.5075 (w=16.0)
+    epoch 11  loss 6.894/21.252  val AUPRC 0.5067 (w=32.0)
+    epoch 12  loss 6.729/21.420  val AUPRC 0.5178 (w=32.0)
+    epoch 13  loss 6.563/21.631  val AUPRC 0.5152 (w=16.0)
+    epoch 14  loss 6.377/21.777  val AUPRC 0.5028 (w=16.0)
+    epoch 15  loss 6.174/21.979  val AUPRC 0.5233 (w=16.0)
+    epoch 16  loss 5.980/22.305  val AUPRC 0.5304 (w=8.0)
+    epoch 17  loss 5.879/22.537  val AUPRC 0.5501 (w=16.0)
+    epoch 18  loss 5.806/22.671  val AUPRC 0.5751 (w=8.0)
+    epoch 19  loss 5.739/22.802  val AUPRC 0.5779 (w=16.0)
+    epoch 20  loss 5.691/22.863  val AUPRC 0.5623 (w=8.0)
+    epoch 21  loss 5.654/22.923  val AUPRC 0.5767 (w=32.0)
+    epoch 22  loss 5.608/23.012  val AUPRC 0.5842 (w=32.0)
+    epoch 23  loss 5.575/23.056  val AUPRC 0.6210 (w=4.0)
+    epoch 24  loss 5.542/23.105  val AUPRC 0.6569 (w=16.0)
+    epoch 25  loss 5.518/23.147  val AUPRC 0.6675 (w=32.0)
+    epoch 26  loss 5.491/23.220  val AUPRC 0.6500 (w=16.0)
+    epoch 27  loss 5.457/23.284  val AUPRC 0.6592 (w=16.0)
+    epoch 28  loss 5.440/23.335  val AUPRC 0.6428 (w=32.0)
+    epoch 29  loss 5.428/23.350  val AUPRC 0.6761 (w=8.0)
+    epoch 30  loss 5.404/23.409  val AUPRC 0.6640 (w=4.0)
+  ours: 194.3s
+  iforest: 2.0s
+  deep_sad: 33.8s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm: 36.9s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm_combo: 20.9s
+
+== fold1_seed2_type2: held out 48 train / 0 val frauds, 38 test frauds ==
+    epoch  1  loss 7.898/18.675  val AUPRC 0.5312 (w=32.0)
+    epoch  2  loss 7.435/19.671  val AUPRC 0.5448 (w=32.0)
+    epoch  3  loss 7.102/20.394  val AUPRC 0.5622 (w=16.0)
+    epoch  4  loss 6.801/21.055  val AUPRC 0.5684 (w=32.0)
+    epoch  5  loss 6.594/21.450  val AUPRC 0.5718 (w=16.0)
+    epoch  6  loss 6.439/21.781  val AUPRC 0.5859 (w=32.0)
+    epoch  7  loss 6.320/21.943  val AUPRC 0.5508 (w=16.0)
+    epoch  8  loss 6.239/22.068  val AUPRC 0.5357 (w=16.0)
+    epoch  9  loss 6.130/22.104  val AUPRC 0.5379 (w=32.0)
+    epoch 10  loss 6.052/22.195  val AUPRC 0.4840 (w=32.0)
+    epoch 11  loss 5.991/22.208  val AUPRC 0.4738 (w=8.0)
+  ours: 77.7s
+  iforest: 1.8s
+  deep_sad: 41.4s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm: 17.4s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm_combo: 30.5s
+skip fold1 type 3: 0 of 99 test frauds
+
+== fold1_seed0_type4: held out 83 train / 7 val frauds, 26 test frauds ==
+    epoch  1  loss 8.022/18.788  val AUPRC 0.4290 (w=32.0)
+    epoch  2  loss 7.796/19.404  val AUPRC 0.4255 (w=8.0)
+    epoch  3  loss 7.528/20.029  val AUPRC 0.4244 (w=8.0)
+    epoch  4  loss 7.306/20.431  val AUPRC 0.4184 (w=8.0)
+    epoch  5  loss 7.126/20.680  val AUPRC 0.4150 (w=8.0)
+    epoch  6  loss 6.979/20.876  val AUPRC 0.4157 (w=8.0)
+  ours: 50.8s
+  ecod: 5.5s
+  logreg: 3.6s
+  iforest: 1.8s
+  deep_sad: 32.6s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm: 22.7s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm_combo: 20.2s
+
+== fold1_seed1_type4: held out 83 train / 7 val frauds, 26 test frauds ==
+    epoch  1  loss 8.540/18.734  val AUPRC 0.3256 (w=8.0)
+    epoch  2  loss 8.350/19.293  val AUPRC 0.3388 (w=4.0)
+    epoch  3  loss 8.188/19.583  val AUPRC 0.3399 (w=8.0)
+    epoch  4  loss 7.963/19.870  val AUPRC 0.3344 (w=4.0)
+    epoch  5  loss 7.624/20.324  val AUPRC 0.3125 (w=4.0)
+    epoch  6  loss 7.449/20.656  val AUPRC 0.3247 (w=8.0)
+    epoch  7  loss 7.350/20.760  val AUPRC 0.3337 (w=4.0)
+    epoch  8  loss 7.246/20.820  val AUPRC 0.3350 (w=4.0)
+  ours: 64.9s
+  iforest: 3.5s
+  deep_sad: 38.2s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm: 30.3s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm_combo: 15.5s
+
+== fold1_seed2_type4: held out 83 train / 7 val frauds, 26 test frauds ==
+    epoch  1  loss 7.897/18.638  val AUPRC 0.4716 (w=32.0)
+    epoch  2  loss 7.438/19.635  val AUPRC 0.4366 (w=16.0)
+    epoch  3  loss 7.097/20.359  val AUPRC 0.4292 (w=16.0)
+    epoch  4  loss 6.801/20.982  val AUPRC 0.4502 (w=16.0)
+    epoch  5  loss 6.606/21.410  val AUPRC 0.4591 (w=16.0)
+    epoch  6  loss 6.453/21.696  val AUPRC 0.4123 (w=8.0)
+  ours: 51.9s
+  iforest: 2.5s
+  deep_sad: 15.7s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm: 15.1s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm_combo: 16.4s
+skip fold1 type 5: 0 of 99 test frauds
+
+== fold2_seed0_type0: held out 144 train / 11 val frauds, 32 test frauds ==
+    epoch  1  loss 7.507/20.271  val AUPRC 0.2223 (w=8.0)
+    epoch  2  loss 7.327/21.039  val AUPRC 0.2430 (w=8.0)
+    epoch  3  loss 7.186/21.490  val AUPRC 0.2617 (w=8.0)
+    epoch  4  loss 7.062/21.775  val AUPRC 0.2844 (w=16.0)
+    epoch  5  loss 6.945/21.990  val AUPRC 0.2848 (w=16.0)
+    epoch  6  loss 6.817/22.164  val AUPRC 0.2944 (w=16.0)
+    epoch  7  loss 6.632/22.349  val AUPRC 0.2672 (w=8.0)
+    epoch  8  loss 6.415/22.648  val AUPRC 0.3330 (w=32.0)
+    epoch  9  loss 6.217/22.994  val AUPRC 0.3889 (w=32.0)
+    epoch 10  loss 6.074/23.243  val AUPRC 0.3825 (w=32.0)
+    epoch 11  loss 5.957/23.438  val AUPRC 0.4095 (w=32.0)
+    epoch 12  loss 5.856/23.592  val AUPRC 0.4631 (w=32.0)
+    epoch 13  loss 5.773/23.720  val AUPRC 0.4241 (w=32.0)
+    epoch 14  loss 5.717/23.781  val AUPRC 0.5161 (w=32.0)
+    epoch 15  loss 5.670/23.834  val AUPRC 0.5413 (w=32.0)
+    epoch 16  loss 5.630/23.882  val AUPRC 0.5515 (w=32.0)
+    epoch 17  loss 5.601/23.915  val AUPRC 0.5556 (w=32.0)
+    epoch 18  loss 5.577/23.933  val AUPRC 0.5581 (w=32.0)
+    epoch 19  loss 5.553/23.967  val AUPRC 0.5817 (w=32.0)
+    epoch 20  loss 5.532/23.971  val AUPRC 0.5920 (w=32.0)
+    epoch 21  loss 5.509/24.019  val AUPRC 0.5455 (w=32.0)
+    epoch 22  loss 5.493/24.008  val AUPRC 0.5627 (w=32.0)
+    epoch 23  loss 5.474/24.030  val AUPRC 0.5228 (w=32.0)
+    epoch 24  loss 5.463/24.033  val AUPRC 0.5627 (w=32.0)
+    epoch 25  loss 5.442/24.070  val AUPRC 0.5114 (w=32.0)
+  ours: 238.5s
+  ecod: 5.1s
+  logreg: 5.7s
+  iforest: 3.5s
+  deep_sad: 35.3s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm: 15.6s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm_combo: 26.1s
+
+== fold2_seed1_type0: held out 144 train / 11 val frauds, 32 test frauds ==
+    epoch  1  loss 8.278/19.057  val AUPRC 0.2489 (w=32.0)
+    epoch  2  loss 8.013/19.894  val AUPRC 0.3483 (w=32.0)
+    epoch  3  loss 7.752/20.562  val AUPRC 0.4147 (w=32.0)
+    epoch  4  loss 7.533/21.055  val AUPRC 0.4650 (w=32.0)
+    epoch  5  loss 7.327/21.492  val AUPRC 0.5032 (w=32.0)
+    epoch  6  loss 7.161/21.824  val AUPRC 0.4804 (w=32.0)
+    epoch  7  loss 7.038/22.053  val AUPRC 0.4804 (w=16.0)
+    epoch  8  loss 6.934/22.252  val AUPRC 0.4650 (w=16.0)
+    epoch  9  loss 6.838/22.410  val AUPRC 0.4859 (w=8.0)
+    epoch 10  loss 6.732/22.516  val AUPRC 0.4937 (w=8.0)
+  ours: 103.7s
+  iforest: 2.1s
+  deep_sad: 45.1s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm: 20.2s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm_combo: 33.2s
+
+== fold2_seed2_type0: held out 144 train / 11 val frauds, 32 test frauds ==
+    epoch  1  loss 7.344/20.665  val AUPRC 0.0929 (w=2.0)
+    epoch  2  loss 7.094/21.563  val AUPRC 0.1194 (w=2.0)
+    epoch  3  loss 6.949/22.056  val AUPRC 0.1364 (w=2.0)
+    epoch  4  loss 6.853/22.289  val AUPRC 0.1516 (w=2.0)
+    epoch  5  loss 6.774/22.423  val AUPRC 0.1583 (w=2.0)
+    epoch  6  loss 6.712/22.506  val AUPRC 0.2137 (w=4.0)
+    epoch  7  loss 6.654/22.542  val AUPRC 0.2309 (w=4.0)
+    epoch  8  loss 6.592/22.607  val AUPRC 0.2951 (w=4.0)
+    epoch  9  loss 6.536/22.664  val AUPRC 0.3195 (w=8.0)
+    epoch 10  loss 6.485/22.722  val AUPRC 0.4867 (w=16.0)
+    epoch 11  loss 6.448/22.743  val AUPRC 0.4375 (w=32.0)
+    epoch 12  loss 6.410/22.776  val AUPRC 0.4508 (w=8.0)
+    epoch 13  loss 6.379/22.822  val AUPRC 0.4599 (w=8.0)
+    epoch 14  loss 6.358/22.797  val AUPRC 0.4951 (w=8.0)
+    epoch 15  loss 6.336/22.801  val AUPRC 0.4536 (w=8.0)
+    epoch 16  loss 6.314/22.808  val AUPRC 0.4917 (w=8.0)
+    epoch 17  loss 6.285/22.835  val AUPRC 0.5116 (w=16.0)
+    epoch 18  loss 6.267/22.829  val AUPRC 0.4654 (w=16.0)
+    epoch 19  loss 6.247/22.855  val AUPRC 0.4710 (w=16.0)
+    epoch 20  loss 6.229/22.833  val AUPRC 0.4458 (w=32.0)
+    epoch 21  loss 6.208/22.838  val AUPRC 0.4328 (w=32.0)
+    epoch 22  loss 6.185/22.862  val AUPRC 0.3973 (w=32.0)
+  ours: 188.2s
+  iforest: 1.9s
+  deep_sad: 39.5s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm: 16.8s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm_combo: 17.1s
+skip fold2 type 1: 0 of 49 test frauds
+skip fold2 type 2: 0 of 49 test frauds
+
+== fold2_seed0_type3: held out 93 train / 7 val frauds, 17 test frauds ==
+    epoch  1  loss 7.545/20.209  val AUPRC 0.0734 (w=4.0)
+    epoch  2  loss 7.386/20.724  val AUPRC 0.0887 (w=2.0)
+    epoch  3  loss 7.250/21.049  val AUPRC 0.0863 (w=4.0)
+    epoch  4  loss 7.141/21.244  val AUPRC 0.0972 (w=8.0)
+    epoch  5  loss 7.024/21.409  val AUPRC 0.1066 (w=4.0)
+    epoch  6  loss 6.845/21.618  val AUPRC 0.0996 (w=4.0)
+    epoch  7  loss 6.603/21.943  val AUPRC 0.1626 (w=32.0)
+    epoch  8  loss 6.433/22.194  val AUPRC 0.1260 (w=32.0)
+    epoch  9  loss 6.321/22.353  val AUPRC 0.1365 (w=32.0)
+    epoch 10  loss 6.240/22.470  val AUPRC 0.1582 (w=32.0)
+    epoch 11  loss 6.177/22.565  val AUPRC 0.1383 (w=16.0)
+    epoch 12  loss 6.125/22.603  val AUPRC 0.1483 (w=32.0)
+  ours: 112.4s
+  ecod: 7.8s
+  logreg: 3.8s
+  iforest: 2.2s
+  deep_sad: 37.8s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm: 36.7s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm_combo: 30.2s
+
+== fold2_seed1_type3: held out 93 train / 7 val frauds, 17 test frauds ==
+    epoch  1  loss 8.292/19.043  val AUPRC 0.1448 (w=32.0)
+    epoch  2  loss 8.053/19.609  val AUPRC 0.1414 (w=32.0)
+    epoch  3  loss 7.814/20.107  val AUPRC 0.1521 (w=32.0)
+    epoch  4  loss 7.626/20.498  val AUPRC 0.1715 (w=4.0)
+    epoch  5  loss 7.445/20.861  val AUPRC 0.2456 (w=4.0)
+    epoch  6  loss 7.281/21.195  val AUPRC 0.2526 (w=4.0)
+    epoch  7  loss 7.173/21.368  val AUPRC 0.2623 (w=8.0)
+    epoch  8  loss 7.085/21.550  val AUPRC 0.2632 (w=8.0)
+    epoch  9  loss 7.009/21.687  val AUPRC 0.2613 (w=4.0)
+    epoch 10  loss 6.936/21.800  val AUPRC 0.2676 (w=4.0)
+    epoch 11  loss 6.871/21.837  val AUPRC 0.2572 (w=4.0)
+    epoch 12  loss 6.793/21.916  val AUPRC 0.2724 (w=4.0)
+    epoch 13  loss 6.697/22.042  val AUPRC 0.2259 (w=4.0)
+    epoch 14  loss 6.595/22.133  val AUPRC 0.1515 (w=4.0)
+    epoch 15  loss 6.500/22.196  val AUPRC 0.2415 (w=8.0)
+    epoch 16  loss 6.348/22.305  val AUPRC 0.2123 (w=4.0)
+    epoch 17  loss 6.209/22.375  val AUPRC 0.2648 (w=8.0)
+  ours: 173.1s
+  iforest: 2.7s
+  deep_sad: 40.4s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm: 32.4s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm_combo: 26.1s
+
+== fold2_seed2_type3: held out 93 train / 7 val frauds, 17 test frauds ==
+    epoch  1  loss 7.370/20.554  val AUPRC 0.0581 (w=4.0)
+    epoch  2  loss 7.136/21.164  val AUPRC 0.0678 (w=8.0)
+    epoch  3  loss 6.989/21.532  val AUPRC 0.0746 (w=8.0)
+    epoch  4  loss 6.894/21.709  val AUPRC 0.0782 (w=32.0)
+    epoch  5  loss 6.805/21.839  val AUPRC 0.0830 (w=8.0)
+    epoch  6  loss 6.738/21.928  val AUPRC 0.0900 (w=4.0)
+    epoch  7  loss 6.684/21.970  val AUPRC 0.0686 (w=8.0)
+    epoch  8  loss 6.632/22.007  val AUPRC 0.0818 (w=8.0)
+    epoch  9  loss 6.594/22.020  val AUPRC 0.0946 (w=8.0)
+    epoch 10  loss 6.553/22.055  val AUPRC 0.0943 (w=8.0)
+    epoch 11  loss 6.517/22.094  val AUPRC 0.1077 (w=4.0)
+    epoch 12  loss 6.486/22.116  val AUPRC 0.1490 (w=4.0)
+    epoch 13  loss 6.448/22.180  val AUPRC 0.1181 (w=4.0)
+    epoch 14  loss 6.429/22.178  val AUPRC 0.1556 (w=4.0)
+    epoch 15  loss 6.407/22.196  val AUPRC 0.1744 (w=4.0)
+    epoch 16  loss 6.383/22.209  val AUPRC 0.1961 (w=16.0)
+    epoch 17  loss 6.360/22.216  val AUPRC 0.1924 (w=8.0)
+    epoch 18  loss 6.342/22.234  val AUPRC 0.2114 (w=16.0)
+    epoch 19  loss 6.326/22.256  val AUPRC 0.2069 (w=16.0)
+    epoch 20  loss 6.309/22.275  val AUPRC 0.1970 (w=32.0)
+    epoch 21  loss 6.291/22.269  val AUPRC 0.1959 (w=16.0)
+    epoch 22  loss 6.279/22.308  val AUPRC 0.1983 (w=32.0)
+    epoch 23  loss 6.276/22.286  val AUPRC 0.2056 (w=8.0)
+  ours: 209.1s
+  iforest: 1.8s
+  deep_sad: 29.4s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm: 27.4s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm_combo: 18.4s
+skip fold2 type 4: 0 of 49 test frauds
+skip fold2 type 5: 0 of 49 test frauds
+
+== fold3_seed0_type0: held out 169 train / 17 val frauds, 48 test frauds ==
+    epoch  1  loss 8.298/19.365  val AUPRC 0.4324 (w=32.0)
+    epoch  2  loss 7.814/20.720  val AUPRC 0.5834 (w=32.0)
+    epoch  3  loss 7.399/21.495  val AUPRC 0.5162 (w=32.0)
+    epoch  4  loss 7.100/21.950  val AUPRC 0.4741 (w=32.0)
+    epoch  5  loss 6.928/22.242  val AUPRC 0.5333 (w=32.0)
+    epoch  6  loss 6.829/22.440  val AUPRC 0.6323 (w=32.0)
+    epoch  7  loss 6.773/22.539  val AUPRC 0.6325 (w=32.0)
+    epoch  8  loss 6.715/22.619  val AUPRC 0.6351 (w=32.0)
+    epoch  9  loss 6.681/22.675  val AUPRC 0.6286 (w=32.0)
+    epoch 10  loss 6.647/22.704  val AUPRC 0.5671 (w=32.0)
+    epoch 11  loss 6.620/22.734  val AUPRC 0.5556 (w=32.0)
+    epoch 12  loss 6.603/22.732  val AUPRC 0.5948 (w=32.0)
+    epoch 13  loss 6.577/22.736  val AUPRC 0.6051 (w=32.0)
+  ours: 153.0s
+  ecod: 9.5s
+  logreg: 6.6s
+  iforest: 3.9s
+  deep_sad: 56.4s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm: 22.2s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm_combo: 21.1s
+
+== fold3_seed1_type0: held out 169 train / 17 val frauds, 48 test frauds ==
+    epoch  1  loss 8.493/19.462  val AUPRC 0.5003 (w=32.0)
+    epoch  2  loss 8.293/20.271  val AUPRC 0.5872 (w=32.0)
+    epoch  3  loss 8.121/20.647  val AUPRC 0.5985 (w=32.0)
+    epoch  4  loss 7.966/20.934  val AUPRC 0.4872 (w=32.0)
+    epoch  5  loss 7.818/21.188  val AUPRC 0.6218 (w=32.0)
+    epoch  6  loss 7.683/21.420  val AUPRC 0.5739 (w=32.0)
+    epoch  7  loss 7.558/21.630  val AUPRC 0.6535 (w=32.0)
+    epoch  8  loss 7.460/21.792  val AUPRC 0.6634 (w=32.0)
+    epoch  9  loss 7.386/21.891  val AUPRC 0.6786 (w=32.0)
+    epoch 10  loss 7.324/21.969  val AUPRC 0.7026 (w=32.0)
+    epoch 11  loss 7.270/22.003  val AUPRC 0.7267 (w=32.0)
+    epoch 12  loss 7.221/22.012  val AUPRC 0.7286 (w=32.0)
+    epoch 13  loss 7.171/22.060  val AUPRC 0.7506 (w=32.0)
+    epoch 14  loss 7.123/22.121  val AUPRC 0.7345 (w=32.0)
+    epoch 15  loss 7.080/22.174  val AUPRC 0.7345 (w=32.0)
+    epoch 16  loss 7.046/22.199  val AUPRC 0.7345 (w=32.0)
+    epoch 17  loss 7.008/22.242  val AUPRC 0.7345 (w=32.0)
+    epoch 18  loss 6.975/22.288  val AUPRC 0.7192 (w=32.0)
+  ours: 202.2s
+  iforest: 3.6s
+  deep_sad: 52.0s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm: 20.3s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm_combo: 21.6s
+
+== fold3_seed2_type0: held out 169 train / 17 val frauds, 48 test frauds ==
+    epoch  1  loss 8.158/19.790  val AUPRC 0.5831 (w=32.0)
+    epoch  2  loss 7.878/20.827  val AUPRC 0.6395 (w=32.0)
+    epoch  3  loss 7.627/21.403  val AUPRC 0.6784 (w=32.0)
+    epoch  4  loss 7.394/21.801  val AUPRC 0.6838 (w=16.0)
+    epoch  5  loss 7.184/22.035  val AUPRC 0.6811 (w=16.0)
+    epoch  6  loss 6.948/22.236  val AUPRC 0.6968 (w=32.0)
+    epoch  7  loss 6.760/22.447  val AUPRC 0.6942 (w=32.0)
+    epoch  8  loss 6.624/22.595  val AUPRC 0.6420 (w=32.0)
+    epoch  9  loss 6.503/22.781  val AUPRC 0.6859 (w=32.0)
+    epoch 10  loss 6.415/22.907  val AUPRC 0.7040 (w=8.0)
+    epoch 11  loss 6.336/23.051  val AUPRC 0.6950 (w=32.0)
+    epoch 12  loss 6.287/23.101  val AUPRC 0.6725 (w=16.0)
+    epoch 13  loss 6.245/23.164  val AUPRC 0.6428 (w=32.0)
+    epoch 14  loss 6.199/23.234  val AUPRC 0.6156 (w=32.0)
+    epoch 15  loss 6.159/23.294  val AUPRC 0.6499 (w=32.0)
+  ours: 188.8s
+  iforest: 3.1s
+  deep_sad: 50.3s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm: 19.8s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm_combo: 40.3s
+skip fold3 type 1: 0 of 75 test frauds
+skip fold3 type 2: 0 of 75 test frauds
+
+== fold3_seed0_type3: held out 102 train / 16 val frauds, 27 test frauds ==
+    epoch  1  loss 8.304/19.276  val AUPRC 0.1554 (w=32.0)
+    epoch  2  loss 7.832/20.398  val AUPRC 0.1510 (w=32.0)
+    epoch  3  loss 7.428/21.096  val AUPRC 0.1627 (w=32.0)
+    epoch  4  loss 7.170/21.484  val AUPRC 0.1438 (w=32.0)
+    epoch  5  loss 6.989/21.730  val AUPRC 0.1478 (w=32.0)
+    epoch  6  loss 6.884/21.898  val AUPRC 0.1526 (w=32.0)
+    epoch  7  loss 6.801/22.030  val AUPRC 0.1405 (w=32.0)
+    epoch  8  loss 6.740/22.110  val AUPRC 0.1396 (w=32.0)
+  ours: 112.7s
+  ecod: 10.2s
+  logreg: 5.9s
+  iforest: 2.5s
+  deep_sad: 43.9s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm: 27.7s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm_combo: 104.9s
+
+== fold3_seed1_type3: held out 102 train / 16 val frauds, 27 test frauds ==
+    epoch  1  loss 8.502/19.382  val AUPRC 0.1553 (w=32.0)
+    epoch  2  loss 8.321/19.873  val AUPRC 0.1715 (w=16.0)
+    epoch  3  loss 8.156/20.139  val AUPRC 0.1513 (w=32.0)
+    epoch  4  loss 8.015/20.329  val AUPRC 0.1532 (w=16.0)
+    epoch  5  loss 7.887/20.519  val AUPRC 0.1472 (w=32.0)
+    epoch  6  loss 7.766/20.730  val AUPRC 0.1961 (w=16.0)
+    epoch  7  loss 7.667/20.932  val AUPRC 0.1785 (w=32.0)
+    epoch  8  loss 7.572/21.072  val AUPRC 0.1795 (w=16.0)
+    epoch  9  loss 7.491/21.188  val AUPRC 0.2272 (w=16.0)
+    epoch 10  loss 7.414/21.262  val AUPRC 0.2623 (w=32.0)
+    epoch 11  loss 7.354/21.307  val AUPRC 0.2679 (w=32.0)
+    epoch 12  loss 7.302/21.313  val AUPRC 0.3016 (w=32.0)
+    epoch 13  loss 7.251/21.365  val AUPRC 0.2934 (w=16.0)
+    epoch 14  loss 7.210/21.414  val AUPRC 0.4197 (w=8.0)
+    epoch 15  loss 7.169/21.456  val AUPRC 0.4168 (w=32.0)
+    epoch 16  loss 7.124/21.518  val AUPRC 0.4422 (w=32.0)
+    epoch 17  loss 7.088/21.547  val AUPRC 0.4672 (w=16.0)
+    epoch 18  loss 7.054/21.585  val AUPRC 0.4687 (w=32.0)
+    epoch 19  loss 7.015/21.642  val AUPRC 0.4568 (w=32.0)
+    epoch 20  loss 6.989/21.688  val AUPRC 0.3448 (w=32.0)
+    epoch 21  loss 6.956/21.739  val AUPRC 0.4725 (w=32.0)
+    epoch 22  loss 6.934/21.798  val AUPRC 0.5478 (w=32.0)
+    epoch 23  loss 6.911/21.837  val AUPRC 0.4426 (w=32.0)
+    epoch 24  loss 6.884/21.849  val AUPRC 0.5410 (w=16.0)
+    epoch 25  loss 6.865/21.887  val AUPRC 0.4620 (w=16.0)
+    epoch 26  loss 6.842/21.923  val AUPRC 0.5314 (w=16.0)
+    epoch 27  loss 6.825/21.949  val AUPRC 0.5394 (w=32.0)
+  ours: 284.8s
+  iforest: 2.1s
+  deep_sad: 54.2s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm: 21.0s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm_combo: 30.4s
+
+== fold3_seed2_type3: held out 102 train / 16 val frauds, 27 test frauds ==
+    epoch  1  loss 8.167/19.662  val AUPRC 0.2093 (w=32.0)
+    epoch  2  loss 7.893/20.457  val AUPRC 0.2170 (w=32.0)
+    epoch  3  loss 7.655/20.930  val AUPRC 0.2400 (w=32.0)
+    epoch  4  loss 7.412/21.277  val AUPRC 0.2979 (w=32.0)
+    epoch  5  loss 7.145/21.582  val AUPRC 0.3296 (w=32.0)
+    epoch  6  loss 6.968/21.815  val AUPRC 0.3640 (w=32.0)
+    epoch  7  loss 6.820/21.960  val AUPRC 0.4165 (w=32.0)
+    epoch  8  loss 6.712/22.110  val AUPRC 0.4949 (w=32.0)
+    epoch  9  loss 6.628/22.253  val AUPRC 0.5313 (w=32.0)
+    epoch 10  loss 6.561/22.385  val AUPRC 0.5083 (w=32.0)
+    epoch 11  loss 6.510/22.478  val AUPRC 0.5515 (w=32.0)
+    epoch 12  loss 6.462/22.543  val AUPRC 0.5541 (w=32.0)
+    epoch 13  loss 6.416/22.601  val AUPRC 0.5545 (w=16.0)
+    epoch 14  loss 6.363/22.663  val AUPRC 0.5305 (w=16.0)
+    epoch 15  loss 6.315/22.705  val AUPRC 0.5760 (w=32.0)
+    epoch 16  loss 6.264/22.785  val AUPRC 0.5041 (w=16.0)
+    epoch 17  loss 6.228/22.843  val AUPRC 0.4633 (w=32.0)
+    epoch 18  loss 6.199/22.867  val AUPRC 0.4806 (w=32.0)
+    epoch 19  loss 6.170/22.900  val AUPRC 0.4573 (w=32.0)
+    epoch 20  loss 6.144/22.932  val AUPRC 0.4944 (w=32.0)
+  ours: 217.1s
+  iforest: 3.0s
+  deep_sad: 46.4s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm: 54.0s
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMClassifier was fitted with feature names
+  warnings.warn(
+  lightgbm_combo: 55.8s
+skip fold3 type 4: 0 of 75 test frauds
+skip fold3 type 5: 0 of 75 test frauds
+ fold  type  n_train  n_val  n_test
+fold1     0       41     10      16
+fold1     1       42     11      19
+fold1     2       48      0      38
+fold1     3        6      0       0
+fold1     4       83      7      26
+fold1     5       21      0       0
+fold2     0      144     11      32
+fold2     1       72      0       0
+fold2     2        6      0       0
+fold2     3       93      7      17
+fold2     4       14      0       0
+fold2     5       21      0       0
+fold3     0      169     17      48
+fold3     1       21      0       0
+fold3     2        6      0       0
+fold3     3      102     16      27
+fold3     4       10      0       0
+fold3     5       76      0       0
+# E5 - unseen fraud types (leave-one-type-out)
+
+Runs: 24 (fold x seed x held-out type). novel = test frauds of the held-out type, familiar = test frauds of the other types. Held-out frauds were removed from train and val.
+Mean over runs [bootstrap 95% CI over runs]. drop = familiar - novel (paired by run).
+
+## Main
+
+| model | familiar auprc | novel auprc | drop auprc | familiar recall@10 | novel recall@10 | drop recall@10 | pooled novel recall@10 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Isolation Forest | 0.158 [0.098, 0.229] | 0.094 [0.036, 0.162] | +0.064 [-0.024, +0.157] | 0.163 [0.108, 0.225] | 0.151 [0.084, 0.224] | +0.012 [-0.046, +0.072] | 0.146 (n=669) |
+| ECOD | 0.224 [0.149, 0.312] | 0.142 [0.069, 0.226] | +0.082 [-0.034, +0.202] | 0.219 [0.157, 0.286] | 0.208 [0.121, 0.298] | +0.011 [-0.072, +0.098] | 0.193 (n=669) |
+| VAE recon only (warm-up) | 0.223 [0.143, 0.319] | 0.139 [0.055, 0.233] | +0.084 [-0.042, +0.216] | 0.191 [0.124, 0.269] | 0.182 [0.094, 0.279] | +0.009 [-0.060, +0.081] | 0.170 (n=669) |
+| Deep SAD | 0.607 [0.523, 0.698] | 0.363 [0.259, 0.459] | +0.245 [+0.139, +0.367] | 0.639 [0.564, 0.719] | 0.493 [0.397, 0.584] | +0.146 [+0.020, +0.273] | 0.489 (n=669) |
+| Logistic Regression | 0.787 [0.716, 0.863] | 0.694 [0.564, 0.801] | +0.093 [-0.077, +0.286] | 0.644 [0.558, 0.735] | 0.642 [0.514, 0.759] | +0.002 [-0.167, +0.182] | 0.614 (n=669) |
+| LightGBM | 0.688 [0.617, 0.763] | 0.454 [0.345, 0.563] | +0.234 [+0.080, +0.407] | 0.625 [0.557, 0.694] | 0.504 [0.379, 0.624] | +0.121 [-0.055, +0.306] | 0.460 (n=669) |
+| LightGBM + our scores | 0.650 [0.583, 0.723] | 0.422 [0.303, 0.527] | +0.229 [+0.083, +0.396] | 0.608 [0.542, 0.677] | 0.493 [0.358, 0.623] | +0.115 [-0.062, +0.298] | 0.445 (n=669) |
+| Ours (hybrid) | 0.600 [0.516, 0.688] | 0.393 [0.266, 0.523] | +0.207 [+0.034, +0.387] | 0.607 [0.521, 0.700] | 0.484 [0.374, 0.588] | +0.123 [-0.046, +0.299] | 0.462 (n=669) |
+
+## Paired comparisons on held-out-type frauds
+
+| comparison | novel R@10 diff (pooled frauds) | novel AUPRC diff (paired runs) | runs a > b (AUPRC) |
+| --- | --- | --- | --- |
+| Ours (hybrid) - LightGBM | +0.001 [-0.036, +0.040] | -0.061 [-0.170, +0.042] | 7/24 |
+| LightGBM + our scores - LightGBM | -0.015 [-0.045, +0.016] | -0.033 [-0.105, +0.044] | 11/24 |
+| Ours (hybrid) - Deep SAD | -0.027 [-0.064, +0.011] | +0.031 [-0.100, +0.168] | 13/24 |
+
+## Recall@K for every K (pooled over runs)
+
+| model | familiar R@5 | familiar R@10 | familiar R@20 | familiar R@50 | novel R@5 | novel R@10 | novel R@20 | novel R@50 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Isolation Forest | 0.109 | 0.222 | 0.401 | 0.652 | 0.069 | 0.146 | 0.271 | 0.513 |
+| ECOD | 0.140 | 0.278 | 0.501 | 0.755 | 0.094 | 0.193 | 0.417 | 0.673 |
+| VAE recon only (warm-up) | 0.126 | 0.266 | 0.460 | 0.691 | 0.079 | 0.170 | 0.336 | 0.572 |
+| Deep SAD | 0.388 | 0.570 | 0.721 | 0.837 | 0.287 | 0.489 | 0.661 | 0.768 |
+| Logistic Regression | 0.378 | 0.572 | 0.748 | 0.884 | 0.399 | 0.614 | 0.758 | 0.834 |
+| LightGBM | 0.392 | 0.575 | 0.726 | 0.871 | 0.294 | 0.460 | 0.592 | 0.682 |
+| LightGBM + our scores | 0.382 | 0.561 | 0.714 | 0.846 | 0.286 | 0.445 | 0.571 | 0.680 |
+| Ours (hybrid) | 0.359 | 0.551 | 0.720 | 0.861 | 0.253 | 0.462 | 0.670 | 0.806 |
+
+## Per held-out type (mean over seeds)
+
+| fold | type | novel frauds | deep_sad R@10 | ecod R@10 | iforest R@10 | lightgbm R@10 | lightgbm_combo R@10 | logreg R@10 | ours R@10 | vae_recon R@10 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| fold1 | 0 | 16.000 | 0.000 | 0.000 | 0.062 | 0.021 | 0.042 | 0.062 | 0.000 | 0.062 |
+| fold1 | 1 | 19.000 | 0.737 | 0.632 | 0.439 | 0.947 | 0.965 | 0.895 | 0.807 | 0.632 |
+| fold1 | 2 | 38.000 | 0.316 | 0.421 | 0.421 | 0.342 | 0.316 | 0.421 | 0.421 | 0.439 |
+| fold1 | 4 | 26.000 | 0.462 | 0.346 | 0.192 | 0.756 | 0.692 | 0.692 | 0.397 | 0.282 |
+| fold2 | 0 | 32.000 | 0.583 | 0.000 | 0.000 | 0.323 | 0.333 | 0.625 | 0.427 | 0.000 |
+| fold2 | 3 | 17.000 | 0.765 | 0.118 | 0.039 | 0.706 | 0.627 | 1.000 | 0.706 | 0.020 |
+| fold3 | 0 | 48.000 | 0.479 | 0.000 | 0.014 | 0.194 | 0.139 | 0.438 | 0.264 | 0.000 |
+| fold3 | 3 | 27.000 | 0.605 | 0.148 | 0.037 | 0.741 | 0.827 | 1.000 | 0.852 | 0.025 |
+
+Figure: fig_familiar_vs_novel.png
