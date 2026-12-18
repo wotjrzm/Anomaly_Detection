@@ -1,0 +1,1408 @@
+[e3_ablation] device=cuda  output=/content/drive/MyDrive/anomaly_results/e3_ablation/20261217-151818
+ fold split      n  n_fraud  fraud_rate  start_hour  end_hour
+fold1 train 113923      241    0.002115    0.000000 20.350278
+fold1   val  28481       28    0.000983   20.350556 23.525556
+fold1  test  42722       99    0.002317   23.525833 35.146667
+fold2 train 156644      350    0.002234    0.000000 30.159444
+fold2   val  28482       18    0.000632   30.159722 35.146667
+fold2  test  42720       49    0.001147   35.146944 40.346667
+fold3 train 199368      384    0.001926    0.000000 36.924722
+fold3   val  28478       33    0.001159   36.925000 40.346667
+fold3  test  56961       75    0.001317   40.346944 47.997778
+fold                   fold1  fold2  fold3
+definition percentile                     
+knn5       75           87.0   33.0   32.0
+           90           63.0    6.0   12.0
+           95           39.0    3.0    6.0
+knn5_x1h   75           23.0    3.0   10.0
+           90           12.0    0.0    1.0
+           95           11.0    0.0    0.0
+nn1        75           92.0   36.0   37.0
+           90           62.0   16.0   13.0
+           95           54.0    2.0    9.0
+nn1_x1h    75           24.0    2.0    9.0
+           90           11.0    0.0    0.0
+           95            9.0    0.0    0.0
+  fold1: novel test frauds (nn1_x1h, P75) = 24
+  fold2: novel test frauds (nn1_x1h, P75) = 2  <-- below eval.min_novel_frauds, use pooled results
+  fold3: novel test frauds (nn1_x1h, P75) = 9  <-- below eval.min_novel_frauds, use pooled results
+
+== fold1 seed 0 variant full ==
+    epoch  1  loss 8.021/18.815  val AUPRC 0.4534 (w=32.0)
+    epoch  2  loss 7.792/19.478  val AUPRC 0.5206 (w=16.0)
+    epoch  3  loss 7.511/20.114  val AUPRC 0.5271 (w=8.0)
+    epoch  4  loss 7.275/20.571  val AUPRC 0.4933 (w=32.0)
+    epoch  5  loss 7.097/20.787  val AUPRC 0.4955 (w=8.0)
+    epoch  6  loss 6.948/20.981  val AUPRC 0.5010 (w=8.0)
+    epoch  7  loss 6.823/21.121  val AUPRC 0.4997 (w=16.0)
+    epoch  8  loss 6.688/21.240  val AUPRC 0.4825 (w=8.0)
+  full: 64.4s
+
+== fold1 seed 0 variant no_contrast ==
+    epoch  1  loss 7.939/18.728  val AUPRC 0.1168 (w=0.0)
+    epoch  2  loss 7.704/19.046  val AUPRC 0.1204 (w=0.0)
+    epoch  3  loss 7.426/19.529  val AUPRC 0.1265 (w=0.0)
+    epoch  4  loss 7.173/19.923  val AUPRC 0.1370 (w=0.0)
+    epoch  5  loss 6.971/20.184  val AUPRC 0.1368 (w=0.0)
+    epoch  6  loss 6.790/20.368  val AUPRC 0.1473 (w=0.0)
+    epoch  7  loss 6.649/20.478  val AUPRC 0.1452 (w=0.0)
+    epoch  8  loss 6.543/20.565  val AUPRC 0.1466 (w=0.0)
+    epoch  9  loss 6.356/20.693  val AUPRC 0.1455 (w=0.0)
+    epoch 10  loss 6.098/21.013  val AUPRC 0.1453 (w=0.0)
+    epoch 11  loss 5.954/21.128  val AUPRC 0.1427 (w=0.0)
+  no_contrast: 58.3s
+
+== fold1 seed 0 variant margin_x0.5 ==
+    epoch  1  loss 7.995/18.828  val AUPRC 0.3094 (w=4.0)
+    epoch  2  loss 7.749/19.656  val AUPRC 0.3300 (w=4.0)
+    epoch  3  loss 7.466/20.355  val AUPRC 0.3307 (w=8.0)
+    epoch  4  loss 7.216/20.869  val AUPRC 0.3340 (w=8.0)
+    epoch  5  loss 7.034/21.105  val AUPRC 0.3363 (w=8.0)
+    epoch  6  loss 6.879/21.293  val AUPRC 0.3369 (w=32.0)
+    epoch  7  loss 6.746/21.469  val AUPRC 0.3319 (w=8.0)
+    epoch  8  loss 6.612/21.598  val AUPRC 0.3284 (w=16.0)
+    epoch  9  loss 6.504/21.708  val AUPRC 0.3198 (w=16.0)
+    epoch 10  loss 6.366/21.750  val AUPRC 0.3073 (w=8.0)
+    epoch 11  loss 6.128/21.923  val AUPRC 0.3046 (w=8.0)
+  margin_x0.5: 78.1s
+
+== fold1 seed 0 variant margin_x2 ==
+    epoch  1  loss 8.232/19.572  val AUPRC 0.6477 (w=32.0)
+    epoch  2  loss 8.039/19.979  val AUPRC 0.6326 (w=32.0)
+    epoch  3  loss 7.890/20.320  val AUPRC 0.5996 (w=32.0)
+    epoch  4  loss 7.741/20.570  val AUPRC 0.6263 (w=32.0)
+    epoch  5  loss 7.598/20.645  val AUPRC 0.6202 (w=32.0)
+    epoch  6  loss 7.448/20.818  val AUPRC 0.6547 (w=32.0)
+    epoch  7  loss 7.300/20.808  val AUPRC 0.7169 (w=32.0)
+    epoch  8  loss 7.127/20.943  val AUPRC 0.7094 (w=32.0)
+    epoch  9  loss 6.979/21.070  val AUPRC 0.7020 (w=32.0)
+    epoch 10  loss 6.838/21.077  val AUPRC 0.7123 (w=32.0)
+    epoch 11  loss 6.681/21.133  val AUPRC 0.6947 (w=32.0)
+    epoch 12  loss 6.448/21.312  val AUPRC 0.6738 (w=32.0)
+  margin_x2: 61.4s
+
+== fold1 seed 0 variant lambda_0.01 ==
+    epoch  1  loss 7.947/18.746  val AUPRC 0.3523 (w=2.0)
+    epoch  2  loss 7.718/19.072  val AUPRC 0.3652 (w=2.0)
+    epoch  3  loss 7.445/19.542  val AUPRC 0.3589 (w=2.0)
+    epoch  4  loss 7.190/19.955  val AUPRC 0.3624 (w=2.0)
+    epoch  5  loss 6.991/20.195  val AUPRC 0.3651 (w=2.0)
+    epoch  6  loss 6.811/20.374  val AUPRC 0.3635 (w=2.0)
+    epoch  7  loss 6.685/20.499  val AUPRC 0.3678 (w=2.0)
+    epoch  8  loss 6.554/20.586  val AUPRC 0.3620 (w=2.0)
+    epoch  9  loss 6.407/20.666  val AUPRC 0.3544 (w=2.0)
+    epoch 10  loss 6.126/20.947  val AUPRC 0.3495 (w=4.0)
+    epoch 11  loss 5.986/21.153  val AUPRC 0.3503 (w=4.0)
+    epoch 12  loss 5.904/21.226  val AUPRC 0.3503 (w=2.0)
+  lambda_0.01: 62.7s
+
+== fold1 seed 0 variant lambda_1 ==
+    epoch  1  loss 9.138/19.415  val AUPRC 0.6481 (w=32.0)
+    epoch  2  loss 8.765/21.689  val AUPRC 0.6589 (w=32.0)
+    epoch  3  loss 8.547/22.591  val AUPRC 0.7079 (w=32.0)
+    epoch  4  loss 8.349/23.261  val AUPRC 0.7068 (w=32.0)
+    epoch  5  loss 8.149/23.736  val AUPRC 0.7061 (w=32.0)
+    epoch  6  loss 7.953/24.180  val AUPRC 0.7321 (w=16.0)
+    epoch  7  loss 7.720/24.791  val AUPRC 0.7461 (w=32.0)
+    epoch  8  loss 7.485/25.197  val AUPRC 0.6927 (w=32.0)
+    epoch  9  loss 7.301/25.596  val AUPRC 0.6762 (w=16.0)
+    epoch 10  loss 7.170/25.845  val AUPRC 0.7128 (w=4.0)
+    epoch 11  loss 7.071/26.011  val AUPRC 0.6786 (w=32.0)
+    epoch 12  loss 6.980/26.135  val AUPRC 0.6474 (w=16.0)
+  lambda_1: 59.1s
+
+== fold1 seed 0 variant lambda_10 ==
+    epoch  1  loss 16.111/13.605  val AUPRC 0.6795 (w=32.0)
+    epoch  2  loss 14.383/19.392  val AUPRC 0.6795 (w=8.0)
+    epoch  3  loss 12.853/22.597  val AUPRC 0.7245 (w=8.0)
+    epoch  4  loss 11.682/24.769  val AUPRC 0.7206 (w=16.0)
+    epoch  5  loss 11.063/26.220  val AUPRC 0.7267 (w=32.0)
+    epoch  6  loss 10.544/27.538  val AUPRC 0.7473 (w=32.0)
+    epoch  7  loss 10.179/28.578  val AUPRC 0.7404 (w=32.0)
+    epoch  8  loss 9.922/29.380  val AUPRC 0.7783 (w=16.0)
+    epoch  9  loss 9.734/29.967  val AUPRC 0.6952 (w=16.0)
+    epoch 10  loss 9.540/30.456  val AUPRC 0.6906 (w=2.0)
+    epoch 11  loss 9.355/30.910  val AUPRC 0.6831 (w=2.0)
+    epoch 12  loss 9.212/31.306  val AUPRC 0.6329 (w=2.0)
+    epoch 13  loss 9.038/31.613  val AUPRC 0.6277 (w=1.0)
+  lambda_10: 59.2s
+
+== fold1 seed 0 variant transformer ==
+    epoch  1  loss 8.524/18.507  val AUPRC 0.6279 (w=8.0)
+    epoch  2  loss 8.297/19.283  val AUPRC 0.6203 (w=32.0)
+    epoch  3  loss 8.126/19.719  val AUPRC 0.6597 (w=32.0)
+    epoch  4  loss 7.916/20.038  val AUPRC 0.7031 (w=32.0)
+    epoch  5  loss 7.766/20.342  val AUPRC 0.6780 (w=32.0)
+    epoch  6  loss 7.664/20.549  val AUPRC 0.6706 (w=32.0)
+    epoch  7  loss 7.609/20.675  val AUPRC 0.6972 (w=32.0)
+    epoch  8  loss 7.534/20.746  val AUPRC 0.6837 (w=32.0)
+    epoch  9  loss 7.465/20.856  val AUPRC 0.6965 (w=32.0)
+  transformer: 103.0s
+
+== fold1 seed 1 variant full ==
+    epoch  1  loss 8.542/18.789  val AUPRC 0.4394 (w=32.0)
+    epoch  2  loss 8.340/19.382  val AUPRC 0.4599 (w=16.0)
+    epoch  3  loss 8.167/19.747  val AUPRC 0.4593 (w=8.0)
+    epoch  4  loss 7.929/20.039  val AUPRC 0.4757 (w=16.0)
+    epoch  5  loss 7.598/20.520  val AUPRC 0.4736 (w=16.0)
+    epoch  6  loss 7.403/20.889  val AUPRC 0.4736 (w=32.0)
+    epoch  7  loss 7.292/21.044  val AUPRC 0.4768 (w=16.0)
+    epoch  8  loss 7.200/21.128  val AUPRC 0.4737 (w=16.0)
+    epoch  9  loss 7.088/21.235  val AUPRC 0.4906 (w=8.0)
+    epoch 10  loss 6.954/21.359  val AUPRC 0.4856 (w=32.0)
+    epoch 11  loss 6.792/21.512  val AUPRC 0.4811 (w=8.0)
+    epoch 12  loss 6.626/21.674  val AUPRC 0.4898 (w=8.0)
+    epoch 13  loss 6.473/21.796  val AUPRC 0.4796 (w=8.0)
+    epoch 14  loss 6.305/21.914  val AUPRC 0.4915 (w=16.0)
+    epoch 15  loss 6.153/22.077  val AUPRC 0.4877 (w=16.0)
+    epoch 16  loss 6.014/22.253  val AUPRC 0.4853 (w=16.0)
+    epoch 17  loss 5.916/22.398  val AUPRC 0.4873 (w=16.0)
+    epoch 18  loss 5.825/22.589  val AUPRC 0.5156 (w=8.0)
+    epoch 19  loss 5.749/22.723  val AUPRC 0.5291 (w=8.0)
+    epoch 20  loss 5.704/22.845  val AUPRC 0.5571 (w=8.0)
+    epoch 21  loss 5.637/22.945  val AUPRC 0.5377 (w=8.0)
+    epoch 22  loss 5.590/23.017  val AUPRC 0.5671 (w=8.0)
+    epoch 23  loss 5.561/23.097  val AUPRC 0.5413 (w=4.0)
+    epoch 24  loss 5.526/23.107  val AUPRC 0.5512 (w=8.0)
+    epoch 25  loss 5.496/23.176  val AUPRC 0.5493 (w=8.0)
+    epoch 26  loss 5.470/23.187  val AUPRC 0.5855 (w=8.0)
+    epoch 27  loss 5.446/23.250  val AUPRC 0.5705 (w=8.0)
+    epoch 28  loss 5.415/23.304  val AUPRC 0.5813 (w=8.0)
+    epoch 29  loss 5.402/23.305  val AUPRC 0.5662 (w=8.0)
+    epoch 30  loss 5.386/23.378  val AUPRC 0.5510 (w=8.0)
+  full: 141.8s
+
+== fold1 seed 1 variant no_contrast ==
+    epoch  1  loss 8.468/18.676  val AUPRC 0.1047 (w=0.0)
+    epoch  2  loss 8.258/18.949  val AUPRC 0.1074 (w=0.0)
+    epoch  3  loss 8.029/19.203  val AUPRC 0.1083 (w=0.0)
+    epoch  4  loss 7.659/19.718  val AUPRC 0.1085 (w=0.0)
+    epoch  5  loss 7.400/20.101  val AUPRC 0.1096 (w=0.0)
+    epoch  6  loss 7.256/20.239  val AUPRC 0.1114 (w=0.0)
+    epoch  7  loss 7.122/20.313  val AUPRC 0.1115 (w=0.25)
+    epoch  8  loss 6.962/20.431  val AUPRC 0.1135 (w=0.25)
+    epoch  9  loss 6.765/20.643  val AUPRC 0.1148 (w=0.25)
+    epoch 10  loss 6.567/20.843  val AUPRC 0.1158 (w=0.25)
+    epoch 11  loss 6.361/21.006  val AUPRC 0.1168 (w=0.25)
+    epoch 12  loss 6.214/21.160  val AUPRC 0.1187 (w=0.5)
+    epoch 13  loss 6.115/21.293  val AUPRC 0.1196 (w=0.5)
+    epoch 14  loss 6.018/21.396  val AUPRC 0.1221 (w=0.5)
+    epoch 15  loss 5.941/21.520  val AUPRC 0.1248 (w=0.5)
+    epoch 16  loss 5.840/21.644  val AUPRC 0.1239 (w=0.5)
+    epoch 17  loss 5.768/21.758  val AUPRC 0.1249 (w=0.5)
+    epoch 18  loss 5.699/21.870  val AUPRC 0.1259 (w=0.5)
+    epoch 19  loss 5.645/21.991  val AUPRC 0.1266 (w=0.25)
+    epoch 20  loss 5.600/22.019  val AUPRC 0.1256 (w=0.5)
+    epoch 21  loss 5.547/22.095  val AUPRC 0.1229 (w=0.5)
+    epoch 22  loss 5.515/22.129  val AUPRC 0.1264 (w=0.5)
+    epoch 23  loss 5.482/22.178  val AUPRC 0.1234 (w=0.5)
+    epoch 24  loss 5.455/22.198  val AUPRC 0.1244 (w=0.5)
+  no_contrast: 103.8s
+
+== fold1 seed 1 variant margin_x0.5 ==
+    epoch  1  loss 8.524/18.817  val AUPRC 0.2548 (w=4.0)
+    epoch  2  loss 8.319/19.574  val AUPRC 0.2899 (w=8.0)
+    epoch  3  loss 8.136/20.015  val AUPRC 0.2836 (w=4.0)
+    epoch  4  loss 7.886/20.386  val AUPRC 0.3101 (w=4.0)
+    epoch  5  loss 7.538/20.942  val AUPRC 0.2722 (w=4.0)
+    epoch  6  loss 7.342/21.382  val AUPRC 0.3067 (w=4.0)
+    epoch  7  loss 7.233/21.545  val AUPRC 0.2851 (w=4.0)
+    epoch  8  loss 7.121/21.657  val AUPRC 0.3034 (w=4.0)
+    epoch  9  loss 6.974/21.807  val AUPRC 0.3088 (w=4.0)
+  margin_x0.5: 56.5s
+
+== fold1 seed 1 variant margin_x2 ==
+    epoch  1  loss 8.733/19.389  val AUPRC 0.5592 (w=32.0)
+    epoch  2  loss 8.576/19.772  val AUPRC 0.5891 (w=32.0)
+    epoch  3  loss 8.477/19.950  val AUPRC 0.6097 (w=32.0)
+    epoch  4  loss 8.363/19.981  val AUPRC 0.6350 (w=32.0)
+    epoch  5  loss 8.157/20.061  val AUPRC 0.6499 (w=32.0)
+    epoch  6  loss 7.892/20.274  val AUPRC 0.6425 (w=32.0)
+    epoch  7  loss 7.726/20.419  val AUPRC 0.6367 (w=32.0)
+    epoch  8  loss 7.558/20.555  val AUPRC 0.6578 (w=32.0)
+    epoch  9  loss 7.354/20.773  val AUPRC 0.6412 (w=32.0)
+    epoch 10  loss 7.179/20.955  val AUPRC 0.6849 (w=4.0)
+    epoch 11  loss 7.024/21.132  val AUPRC 0.6446 (w=32.0)
+    epoch 12  loss 6.862/21.359  val AUPRC 0.6642 (w=32.0)
+    epoch 13  loss 6.720/21.578  val AUPRC 0.6511 (w=32.0)
+    epoch 14  loss 6.580/21.804  val AUPRC 0.6403 (w=32.0)
+    epoch 15  loss 6.463/21.996  val AUPRC 0.6474 (w=4.0)
+  margin_x2: 97.2s
+
+== fold1 seed 1 variant lambda_0.01 ==
+    epoch  1  loss 8.476/18.694  val AUPRC 0.3450 (w=4.0)
+    epoch  2  loss 8.268/18.972  val AUPRC 0.3701 (w=4.0)
+    epoch  3  loss 8.051/19.236  val AUPRC 0.3395 (w=4.0)
+    epoch  4  loss 7.694/19.694  val AUPRC 0.3620 (w=4.0)
+    epoch  5  loss 7.428/20.098  val AUPRC 0.3352 (w=4.0)
+    epoch  6  loss 7.272/20.307  val AUPRC 0.3675 (w=4.0)
+    epoch  7  loss 7.123/20.491  val AUPRC 0.3598 (w=4.0)
+  lambda_0.01: 41.0s
+
+== fold1 seed 1 variant lambda_1 ==
+    epoch  1  loss 9.595/19.459  val AUPRC 0.5935 (w=32.0)
+    epoch  2  loss 9.316/21.648  val AUPRC 0.6147 (w=32.0)
+    epoch  3  loss 9.196/22.640  val AUPRC 0.6244 (w=32.0)
+    epoch  4  loss 9.095/23.290  val AUPRC 0.6339 (w=32.0)
+    epoch  5  loss 9.013/23.705  val AUPRC 0.6362 (w=32.0)
+    epoch  6  loss 8.934/23.970  val AUPRC 0.6043 (w=16.0)
+    epoch  7  loss 8.851/24.201  val AUPRC 0.6250 (w=32.0)
+    epoch  8  loss 8.756/24.392  val AUPRC 0.6427 (w=8.0)
+    epoch  9  loss 8.615/24.599  val AUPRC 0.6363 (w=32.0)
+    epoch 10  loss 8.472/24.790  val AUPRC 0.6539 (w=32.0)
+    epoch 11  loss 8.370/24.908  val AUPRC 0.6192 (w=8.0)
+    epoch 12  loss 8.258/25.007  val AUPRC 0.6414 (w=32.0)
+    epoch 13  loss 8.156/25.106  val AUPRC 0.6229 (w=16.0)
+    epoch 14  loss 8.101/25.160  val AUPRC 0.6237 (w=8.0)
+    epoch 15  loss 8.035/25.242  val AUPRC 0.6462 (w=32.0)
+  lambda_1: 96.5s
+
+== fold1 seed 1 variant lambda_10 ==
+    epoch  1  loss 16.424/13.148  val AUPRC 0.6624 (w=32.0)
+    epoch  2  loss 14.819/19.056  val AUPRC 0.6976 (w=32.0)
+    epoch  3  loss 13.590/22.919  val AUPRC 0.7071 (w=32.0)
+    epoch  4  loss 12.480/25.511  val AUPRC 0.7204 (w=16.0)
+    epoch  5  loss 11.449/27.700  val AUPRC 0.7250 (w=8.0)
+    epoch  6  loss 10.859/29.278  val AUPRC 0.7082 (w=32.0)
+    epoch  7  loss 10.542/30.254  val AUPRC 0.7220 (w=32.0)
+    epoch  8  loss 10.334/30.857  val AUPRC 0.6806 (w=16.0)
+    epoch  9  loss 10.162/31.281  val AUPRC 0.7136 (w=16.0)
+    epoch 10  loss 10.013/31.577  val AUPRC 0.6933 (w=4.0)
+  lambda_10: 59.9s
+
+== fold1 seed 1 variant transformer ==
+    epoch  1  loss 9.163/17.828  val AUPRC 0.6058 (w=8.0)
+    epoch  2  loss 8.778/18.508  val AUPRC 0.6682 (w=32.0)
+    epoch  3  loss 8.570/18.945  val AUPRC 0.6457 (w=32.0)
+    epoch  4  loss 8.403/19.256  val AUPRC 0.6424 (w=16.0)
+    epoch  5  loss 8.233/19.583  val AUPRC 0.6528 (w=16.0)
+    epoch  6  loss 8.108/19.768  val AUPRC 0.6203 (w=32.0)
+    epoch  7  loss 7.988/19.984  val AUPRC 0.6231 (w=8.0)
+  transformer: 106.0s
+
+== fold1 seed 2 variant full ==
+    epoch  1  loss 7.899/18.655  val AUPRC 0.5314 (w=32.0)
+    epoch  2  loss 7.424/19.680  val AUPRC 0.5469 (w=32.0)
+    epoch  3  loss 7.091/20.385  val AUPRC 0.5377 (w=32.0)
+    epoch  4  loss 6.786/21.039  val AUPRC 0.5587 (w=8.0)
+    epoch  5  loss 6.570/21.504  val AUPRC 0.5467 (w=32.0)
+    epoch  6  loss 6.407/21.817  val AUPRC 0.5509 (w=16.0)
+    epoch  7  loss 6.281/21.971  val AUPRC 0.5558 (w=32.0)
+    epoch  8  loss 6.175/22.098  val AUPRC 0.5312 (w=32.0)
+    epoch  9  loss 6.097/22.157  val AUPRC 0.5261 (w=32.0)
+  full: 50.4s
+
+== fold1 seed 2 variant no_contrast ==
+    epoch  1  loss 7.793/18.648  val AUPRC 0.1127 (w=0.5)
+    epoch  2  loss 7.282/19.453  val AUPRC 0.1134 (w=0.5)
+    epoch  3  loss 6.903/20.125  val AUPRC 0.1140 (w=0.5)
+    epoch  4  loss 6.606/20.698  val AUPRC 0.1146 (w=0.25)
+    epoch  5  loss 6.401/21.004  val AUPRC 0.1152 (w=0.25)
+    epoch  6  loss 6.227/21.245  val AUPRC 0.1221 (w=0.0)
+    epoch  7  loss 6.116/21.354  val AUPRC 0.1240 (w=0.25)
+    epoch  8  loss 6.022/21.454  val AUPRC 0.1299 (w=0.25)
+    epoch  9  loss 5.952/21.496  val AUPRC 0.1291 (w=0.5)
+    epoch 10  loss 5.889/21.585  val AUPRC 0.1301 (w=0.25)
+    epoch 11  loss 5.820/21.618  val AUPRC 0.1343 (w=0.25)
+    epoch 12  loss 5.767/21.636  val AUPRC 0.1372 (w=0.25)
+    epoch 13  loss 5.729/21.660  val AUPRC 0.1379 (w=0.25)
+    epoch 14  loss 5.697/21.661  val AUPRC 0.1379 (w=0.5)
+    epoch 15  loss 5.664/21.696  val AUPRC 0.1392 (w=0.25)
+    epoch 16  loss 5.644/21.688  val AUPRC 0.1377 (w=0.5)
+    epoch 17  loss 5.618/21.665  val AUPRC 0.1367 (w=0.5)
+    epoch 18  loss 5.614/21.687  val AUPRC 0.1363 (w=0.5)
+    epoch 19  loss 5.583/21.693  val AUPRC 0.1393 (w=0.25)
+    epoch 20  loss 5.556/21.700  val AUPRC 0.1402 (w=0.25)
+    epoch 21  loss 5.532/21.698  val AUPRC 0.1377 (w=0.5)
+    epoch 22  loss 5.513/21.696  val AUPRC 0.1392 (w=0.25)
+    epoch 23  loss 5.498/21.714  val AUPRC 0.1377 (w=0.5)
+    epoch 24  loss 5.477/21.723  val AUPRC 0.1371 (w=0.25)
+    epoch 25  loss 5.461/21.721  val AUPRC 0.1385 (w=0.25)
+  no_contrast: 113.2s
+
+== fold1 seed 2 variant margin_x0.5 ==
+    epoch  1  loss 7.883/18.652  val AUPRC 0.3643 (w=16.0)
+    epoch  2  loss 7.399/19.797  val AUPRC 0.3995 (w=16.0)
+    epoch  3  loss 7.064/20.564  val AUPRC 0.3903 (w=16.0)
+    epoch  4  loss 6.749/21.237  val AUPRC 0.3913 (w=8.0)
+    epoch  5  loss 6.520/21.724  val AUPRC 0.3549 (w=4.0)
+    epoch  6  loss 6.346/22.041  val AUPRC 0.3555 (w=4.0)
+    epoch  7  loss 6.203/22.254  val AUPRC 0.3649 (w=4.0)
+  margin_x0.5: 55.5s
+
+== fold1 seed 2 variant margin_x2 ==
+    epoch  1  loss 8.073/19.481  val AUPRC 0.6333 (w=32.0)
+    epoch  2  loss 7.647/20.374  val AUPRC 0.6654 (w=32.0)
+    epoch  3  loss 7.380/20.908  val AUPRC 0.6085 (w=32.0)
+    epoch  4  loss 7.140/21.391  val AUPRC 0.6588 (w=32.0)
+    epoch  5  loss 6.940/21.610  val AUPRC 0.7114 (w=32.0)
+    epoch  6  loss 6.788/21.795  val AUPRC 0.7120 (w=32.0)
+    epoch  7  loss 6.661/21.946  val AUPRC 0.7329 (w=32.0)
+    epoch  8  loss 6.536/21.987  val AUPRC 0.7587 (w=32.0)
+    epoch  9  loss 6.381/22.043  val AUPRC 0.7601 (w=32.0)
+    epoch 10  loss 6.265/22.073  val AUPRC 0.7658 (w=32.0)
+    epoch 11  loss 6.178/22.103  val AUPRC 0.7667 (w=8.0)
+    epoch 12  loss 6.091/22.108  val AUPRC 0.7582 (w=16.0)
+    epoch 13  loss 6.030/22.193  val AUPRC 0.7557 (w=32.0)
+    epoch 14  loss 5.971/22.256  val AUPRC 0.7610 (w=16.0)
+    epoch 15  loss 5.918/22.309  val AUPRC 0.7793 (w=16.0)
+    epoch 16  loss 5.875/22.329  val AUPRC 0.7450 (w=8.0)
+    epoch 17  loss 5.842/22.337  val AUPRC 0.7199 (w=32.0)
+    epoch 18  loss 5.799/22.371  val AUPRC 0.7833 (w=32.0)
+    epoch 19  loss 5.778/22.421  val AUPRC 0.7138 (w=32.0)
+    epoch 20  loss 5.741/22.437  val AUPRC 0.6951 (w=2.0)
+    epoch 21  loss 5.708/22.446  val AUPRC 0.7336 (w=4.0)
+    epoch 22  loss 5.692/22.455  val AUPRC 0.7207 (w=8.0)
+    epoch 23  loss 5.661/22.472  val AUPRC 0.7145 (w=8.0)
+  margin_x2: 126.9s
+
+== fold1 seed 2 variant lambda_0.01 ==
+    epoch  1  loss 7.803/18.644  val AUPRC 0.4515 (w=16.0)
+    epoch  2  loss 7.301/19.425  val AUPRC 0.4652 (w=32.0)
+    epoch  3  loss 6.935/20.084  val AUPRC 0.4543 (w=16.0)
+    epoch  4  loss 6.636/20.659  val AUPRC 0.4308 (w=16.0)
+    epoch  5  loss 6.420/21.005  val AUPRC 0.4041 (w=32.0)
+    epoch  6  loss 6.255/21.226  val AUPRC 0.4152 (w=16.0)
+    epoch  7  loss 6.130/21.369  val AUPRC 0.4340 (w=8.0)
+  lambda_0.01: 55.7s
+
+== fold1 seed 2 variant lambda_1 ==
+    epoch  1  loss 9.046/19.459  val AUPRC 0.6537 (w=32.0)
+    epoch  2  loss 8.539/21.893  val AUPRC 0.6762 (w=32.0)
+    epoch  3  loss 8.151/23.052  val AUPRC 0.7162 (w=32.0)
+    epoch  4  loss 7.849/23.896  val AUPRC 0.7196 (w=8.0)
+    epoch  5  loss 7.582/24.609  val AUPRC 0.7198 (w=8.0)
+    epoch  6  loss 7.326/25.237  val AUPRC 0.7385 (w=16.0)
+    epoch  7  loss 7.137/25.678  val AUPRC 0.7387 (w=32.0)
+    epoch  8  loss 6.951/26.146  val AUPRC 0.7012 (w=32.0)
+    epoch  9  loss 6.826/26.515  val AUPRC 0.6805 (w=8.0)
+    epoch 10  loss 6.737/26.801  val AUPRC 0.6948 (w=2.0)
+    epoch 11  loss 6.673/27.026  val AUPRC 0.6800 (w=32.0)
+    epoch 12  loss 6.591/27.198  val AUPRC 0.7162 (w=32.0)
+  lambda_1: 70.4s
+
+== fold1 seed 2 variant lambda_10 ==
+    epoch  1  loss 15.887/13.792  val AUPRC 0.6579 (w=32.0)
+    epoch  2  loss 13.995/19.954  val AUPRC 0.6657 (w=32.0)
+    epoch  3  loss 12.873/23.259  val AUPRC 0.7098 (w=32.0)
+    epoch  4  loss 11.953/25.628  val AUPRC 0.7376 (w=32.0)
+    epoch  5  loss 11.186/27.342  val AUPRC 0.7470 (w=32.0)
+    epoch  6  loss 10.611/28.859  val AUPRC 0.7321 (w=32.0)
+    epoch  7  loss 10.216/30.039  val AUPRC 0.7198 (w=16.0)
+    epoch  8  loss 9.968/30.815  val AUPRC 0.7298 (w=32.0)
+    epoch  9  loss 9.789/31.336  val AUPRC 0.7198 (w=16.0)
+    epoch 10  loss 9.630/31.748  val AUPRC 0.7212 (w=8.0)
+  lambda_10: 71.6s
+
+== fold1 seed 2 variant transformer ==
+    epoch  1  loss 9.178/17.512  val AUPRC 0.6731 (w=32.0)
+    epoch  2  loss 8.874/18.110  val AUPRC 0.7258 (w=32.0)
+    epoch  3  loss 8.562/18.518  val AUPRC 0.7319 (w=16.0)
+    epoch  4  loss 8.210/18.892  val AUPRC 0.7735 (w=32.0)
+    epoch  5  loss 7.945/19.245  val AUPRC 0.7941 (w=32.0)
+    epoch  6  loss 7.764/19.571  val AUPRC 0.7468 (w=32.0)
+    epoch  7  loss 7.615/19.800  val AUPRC 0.7886 (w=32.0)
+    epoch  8  loss 7.481/19.945  val AUPRC 0.8134 (w=8.0)
+    epoch  9  loss 7.329/20.246  val AUPRC 0.7993 (w=32.0)
+    epoch 10  loss 7.189/20.536  val AUPRC 0.6953 (w=8.0)
+    epoch 11  loss 7.085/20.704  val AUPRC 0.7540 (w=8.0)
+    epoch 12  loss 6.961/20.918  val AUPRC 0.7489 (w=32.0)
+    epoch 13  loss 6.870/21.141  val AUPRC 0.7358 (w=32.0)
+  transformer: 152.3s
+
+== fold2 seed 0 variant full ==
+    epoch  1  loss 7.535/20.213  val AUPRC 0.3295 (w=4.0)
+    epoch  2  loss 7.371/20.770  val AUPRC 0.3293 (w=32.0)
+    epoch  3  loss 7.235/21.120  val AUPRC 0.4214 (w=32.0)
+    epoch  4  loss 7.127/21.305  val AUPRC 0.4151 (w=32.0)
+    epoch  5  loss 7.008/21.483  val AUPRC 0.3908 (w=32.0)
+    epoch  6  loss 6.881/21.632  val AUPRC 0.3855 (w=32.0)
+    epoch  7  loss 6.678/21.865  val AUPRC 0.3461 (w=32.0)
+    epoch  8  loss 6.479/22.176  val AUPRC 0.3879 (w=32.0)
+  full: 82.7s
+
+== fold2 seed 0 variant no_contrast ==
+    epoch  1  loss 7.426/20.226  val AUPRC 0.0417 (w=0.0)
+    epoch  2  loss 7.264/20.408  val AUPRC 0.0422 (w=0.0)
+    epoch  3  loss 7.118/20.579  val AUPRC 0.0420 (w=0.0)
+    epoch  4  loss 6.984/20.756  val AUPRC 0.0404 (w=0.0)
+    epoch  5  loss 6.851/20.892  val AUPRC 0.0400 (w=0.0)
+    epoch  6  loss 6.635/21.173  val AUPRC 0.0382 (w=0.0)
+    epoch  7  loss 6.378/21.476  val AUPRC 0.0373 (w=0.0)
+  no_contrast: 65.6s
+
+== fold2 seed 0 variant margin_x0.5 ==
+    epoch  1  loss 7.489/20.239  val AUPRC 0.0726 (w=1.0)
+    epoch  2  loss 7.320/20.910  val AUPRC 0.0828 (w=1.0)
+    epoch  3  loss 7.177/21.325  val AUPRC 0.0927 (w=2.0)
+    epoch  4  loss 7.054/21.596  val AUPRC 0.0951 (w=2.0)
+    epoch  5  loss 6.934/21.789  val AUPRC 0.0880 (w=2.0)
+    epoch  6  loss 6.812/21.945  val AUPRC 0.0891 (w=2.0)
+    epoch  7  loss 6.644/22.107  val AUPRC 0.0865 (w=4.0)
+    epoch  8  loss 6.445/22.395  val AUPRC 0.0904 (w=4.0)
+    epoch  9  loss 6.250/22.696  val AUPRC 0.0936 (w=4.0)
+  margin_x0.5: 74.8s
+
+== fold2 seed 0 variant margin_x2 ==
+    epoch  1  loss 7.759/21.023  val AUPRC 0.5997 (w=32.0)
+    epoch  2  loss 7.576/21.558  val AUPRC 0.5808 (w=32.0)
+    epoch  3  loss 7.483/21.732  val AUPRC 0.6154 (w=16.0)
+    epoch  4  loss 7.424/21.775  val AUPRC 0.6498 (w=8.0)
+    epoch  5  loss 7.333/21.805  val AUPRC 0.6639 (w=32.0)
+    epoch  6  loss 7.239/21.904  val AUPRC 0.6220 (w=16.0)
+    epoch  7  loss 7.074/22.042  val AUPRC 0.6351 (w=8.0)
+    epoch  8  loss 6.867/22.376  val AUPRC 0.6407 (w=16.0)
+    epoch  9  loss 6.656/22.676  val AUPRC 0.6183 (w=32.0)
+    epoch 10  loss 6.520/22.869  val AUPRC 0.6119 (w=8.0)
+  margin_x2: 98.4s
+
+== fold2 seed 0 variant lambda_0.01 ==
+    epoch  1  loss 7.439/20.225  val AUPRC 0.0967 (w=2.0)
+    epoch  2  loss 7.273/20.406  val AUPRC 0.1091 (w=2.0)
+    epoch  3  loss 7.130/20.597  val AUPRC 0.1197 (w=2.0)
+    epoch  4  loss 7.005/20.741  val AUPRC 0.1269 (w=2.0)
+    epoch  5  loss 6.863/20.902  val AUPRC 0.1071 (w=2.0)
+    epoch  6  loss 6.653/21.155  val AUPRC 0.1112 (w=2.0)
+    epoch  7  loss 6.422/21.441  val AUPRC 0.1117 (w=2.0)
+    epoch  8  loss 6.233/21.682  val AUPRC 0.1245 (w=2.0)
+    epoch  9  loss 6.129/21.828  val AUPRC 0.1341 (w=2.0)
+    epoch 10  loss 6.052/21.945  val AUPRC 0.1322 (w=2.0)
+    epoch 11  loss 5.985/22.032  val AUPRC 0.1328 (w=4.0)
+    epoch 12  loss 5.930/22.108  val AUPRC 0.1329 (w=2.0)
+    epoch 13  loss 5.881/22.149  val AUPRC 0.1373 (w=2.0)
+    epoch 14  loss 5.838/22.174  val AUPRC 0.1467 (w=32.0)
+    epoch 15  loss 5.801/22.175  val AUPRC 0.1506 (w=16.0)
+    epoch 16  loss 5.765/22.243  val AUPRC 0.1610 (w=16.0)
+    epoch 17  loss 5.732/22.270  val AUPRC 0.1456 (w=16.0)
+    epoch 18  loss 5.701/22.309  val AUPRC 0.1582 (w=16.0)
+    epoch 19  loss 5.675/22.346  val AUPRC 0.1611 (w=4.0)
+    epoch 20  loss 5.654/22.374  val AUPRC 0.1522 (w=32.0)
+    epoch 21  loss 5.630/22.397  val AUPRC 0.1573 (w=32.0)
+    epoch 22  loss 5.609/22.412  val AUPRC 0.1667 (w=16.0)
+    epoch 23  loss 5.591/22.416  val AUPRC 0.1590 (w=32.0)
+    epoch 24  loss 5.573/22.445  val AUPRC 0.1642 (w=16.0)
+    epoch 25  loss 5.562/22.456  val AUPRC 0.1631 (w=16.0)
+    epoch 26  loss 5.541/22.459  val AUPRC 0.1663 (w=32.0)
+    epoch 27  loss 5.525/22.492  val AUPRC 0.1658 (w=16.0)
+  lambda_0.01: 186.7s
+
+== fold2 seed 0 variant lambda_1 ==
+    epoch  1  loss 8.658/20.539  val AUPRC 0.6137 (w=32.0)
+    epoch  2  loss 8.354/22.802  val AUPRC 0.6425 (w=32.0)
+    epoch  3  loss 8.291/23.573  val AUPRC 0.6581 (w=4.0)
+    epoch  4  loss 8.242/24.029  val AUPRC 0.6610 (w=4.0)
+    epoch  5  loss 8.171/24.400  val AUPRC 0.6841 (w=4.0)
+    epoch  6  loss 8.119/24.689  val AUPRC 0.6770 (w=8.0)
+    epoch  7  loss 8.036/24.930  val AUPRC 0.6902 (w=4.0)
+    epoch  8  loss 7.923/25.196  val AUPRC 0.6804 (w=32.0)
+    epoch  9  loss 7.773/25.507  val AUPRC 0.6940 (w=16.0)
+    epoch 10  loss 7.682/25.753  val AUPRC 0.7098 (w=4.0)
+    epoch 11  loss 7.608/25.982  val AUPRC 0.7088 (w=32.0)
+    epoch 12  loss 7.527/26.227  val AUPRC 0.6984 (w=32.0)
+    epoch 13  loss 7.439/26.435  val AUPRC 0.7158 (w=8.0)
+    epoch 14  loss 7.361/26.581  val AUPRC 0.7276 (w=8.0)
+    epoch 15  loss 7.264/26.702  val AUPRC 0.7238 (w=8.0)
+    epoch 16  loss 7.183/26.813  val AUPRC 0.7259 (w=4.0)
+    epoch 17  loss 7.066/26.952  val AUPRC 0.7166 (w=8.0)
+    epoch 18  loss 6.965/27.095  val AUPRC 0.7082 (w=8.0)
+    epoch 19  loss 6.854/27.227  val AUPRC 0.7223 (w=4.0)
+  lambda_1: 153.7s
+
+== fold2 seed 0 variant lambda_10 ==
+    epoch  1  loss 16.494/14.000  val AUPRC 0.6785 (w=32.0)
+    epoch  2  loss 15.397/18.407  val AUPRC 0.6513 (w=32.0)
+    epoch  3  loss 14.420/20.546  val AUPRC 0.6903 (w=4.0)
+    epoch  4  loss 13.300/22.553  val AUPRC 0.6813 (w=32.0)
+    epoch  5  loss 12.709/23.934  val AUPRC 0.7024 (w=32.0)
+    epoch  6  loss 12.224/24.840  val AUPRC 0.5001 (w=2.0)
+    epoch  7  loss 11.734/25.645  val AUPRC 0.6362 (w=2.0)
+    epoch  8  loss 11.238/26.504  val AUPRC 0.6193 (w=4.0)
+    epoch  9  loss 10.916/27.098  val AUPRC 0.7120 (w=2.0)
+    epoch 10  loss 10.663/27.428  val AUPRC 0.6345 (w=2.0)
+    epoch 11  loss 10.447/27.694  val AUPRC 0.5689 (w=1.0)
+    epoch 12  loss 10.253/27.993  val AUPRC 0.4504 (w=2.0)
+    epoch 13  loss 9.999/28.352  val AUPRC 0.4612 (w=2.0)
+    epoch 14  loss 9.811/28.648  val AUPRC 0.6173 (w=2.0)
+  lambda_10: 114.3s
+
+== fold2 seed 0 variant transformer ==
+    epoch  1  loss 8.231/19.037  val AUPRC 0.4736 (w=8.0)
+    epoch  2  loss 8.026/19.647  val AUPRC 0.4744 (w=16.0)
+    epoch  3  loss 7.857/20.003  val AUPRC 0.4292 (w=16.0)
+    epoch  4  loss 7.708/20.310  val AUPRC 0.4409 (w=8.0)
+    epoch  5  loss 7.600/20.512  val AUPRC 0.4555 (w=8.0)
+    epoch  6  loss 7.508/20.670  val AUPRC 0.4924 (w=16.0)
+    epoch  7  loss 7.432/20.789  val AUPRC 0.4863 (w=8.0)
+    epoch  8  loss 7.379/20.862  val AUPRC 0.3750 (w=4.0)
+    epoch  9  loss 7.315/20.955  val AUPRC 0.4750 (w=8.0)
+    epoch 10  loss 7.262/21.044  val AUPRC 0.5577 (w=8.0)
+    epoch 11  loss 7.208/21.134  val AUPRC 0.6500 (w=32.0)
+    epoch 12  loss 7.147/21.238  val AUPRC 0.6298 (w=4.0)
+    epoch 13  loss 7.108/21.290  val AUPRC 0.5212 (w=2.0)
+    epoch 14  loss 7.067/21.324  val AUPRC 0.3135 (w=1.0)
+    epoch 15  loss 7.012/21.411  val AUPRC 0.6749 (w=4.0)
+    epoch 16  loss 6.971/21.510  val AUPRC 0.6003 (w=2.0)
+    epoch 17  loss 6.939/21.556  val AUPRC 0.6506 (w=2.0)
+    epoch 18  loss 6.906/21.623  val AUPRC 0.6169 (w=4.0)
+    epoch 19  loss 6.874/21.658  val AUPRC 0.6828 (w=2.0)
+    epoch 20  loss 6.841/21.707  val AUPRC 0.5445 (w=1.0)
+    epoch 21  loss 6.813/21.766  val AUPRC 0.5272 (w=2.0)
+    epoch 22  loss 6.783/21.833  val AUPRC 0.5951 (w=2.0)
+    epoch 23  loss 6.757/21.863  val AUPRC 0.5439 (w=1.0)
+    epoch 24  loss 6.721/21.945  val AUPRC 0.5207 (w=1.0)
+  transformer: 352.3s
+
+== fold2 seed 1 variant full ==
+    epoch  1  loss 8.285/19.025  val AUPRC 0.4046 (w=32.0)
+    epoch  2  loss 8.038/19.621  val AUPRC 0.3655 (w=32.0)
+    epoch  3  loss 7.787/20.182  val AUPRC 0.3326 (w=16.0)
+    epoch  4  loss 7.592/20.583  val AUPRC 0.3635 (w=32.0)
+    epoch  5  loss 7.395/20.952  val AUPRC 0.3265 (w=8.0)
+    epoch  6  loss 7.228/21.325  val AUPRC 0.2917 (w=8.0)
+  full: 68.1s
+
+== fold2 seed 1 variant no_contrast ==
+    epoch  1  loss 8.198/18.863  val AUPRC 0.0304 (w=0.0)
+    epoch  2  loss 7.902/19.300  val AUPRC 0.0310 (w=0.0)
+    epoch  3  loss 7.656/19.746  val AUPRC 0.0319 (w=0.0)
+    epoch  4  loss 7.445/20.124  val AUPRC 0.0325 (w=0.0)
+    epoch  5  loss 7.233/20.529  val AUPRC 0.0329 (w=0.0)
+    epoch  6  loss 7.080/20.807  val AUPRC 0.0344 (w=0.0)
+    epoch  7  loss 6.930/21.005  val AUPRC 0.0346 (w=0.0)
+    epoch  8  loss 6.726/21.237  val AUPRC 0.0370 (w=0.25)
+    epoch  9  loss 6.562/21.345  val AUPRC 0.0371 (w=0.25)
+    epoch 10  loss 6.423/21.449  val AUPRC 0.0374 (w=0.25)
+    epoch 11  loss 6.265/21.514  val AUPRC 0.0383 (w=0.25)
+    epoch 12  loss 6.119/21.656  val AUPRC 0.0384 (w=0.5)
+    epoch 13  loss 6.014/21.784  val AUPRC 0.0382 (w=0.5)
+    epoch 14  loss 5.941/21.853  val AUPRC 0.0376 (w=0.25)
+    epoch 15  loss 5.884/21.900  val AUPRC 0.0390 (w=0.0)
+    epoch 16  loss 5.827/21.956  val AUPRC 0.0379 (w=0.25)
+    epoch 17  loss 5.786/21.985  val AUPRC 0.0373 (w=0.0)
+    epoch 18  loss 5.735/22.038  val AUPRC 0.0387 (w=0.25)
+    epoch 19  loss 5.690/22.092  val AUPRC 0.0387 (w=0.25)
+    epoch 20  loss 5.654/22.125  val AUPRC 0.0400 (w=0.25)
+    epoch 21  loss 5.621/22.146  val AUPRC 0.0397 (w=0.0)
+    epoch 22  loss 5.589/22.178  val AUPRC 0.0394 (w=0.25)
+    epoch 23  loss 5.573/22.182  val AUPRC 0.0400 (w=0.25)
+    epoch 24  loss 5.555/22.171  val AUPRC 0.0410 (w=0.25)
+    epoch 25  loss 5.538/22.179  val AUPRC 0.0405 (w=0.25)
+    epoch 26  loss 5.522/22.189  val AUPRC 0.0408 (w=0.25)
+    epoch 27  loss 5.511/22.173  val AUPRC 0.0409 (w=0.25)
+    epoch 28  loss 5.492/22.215  val AUPRC 0.0404 (w=0.25)
+    epoch 29  loss 5.481/22.214  val AUPRC 0.0408 (w=0.25)
+  no_contrast: 160.6s
+
+== fold2 seed 1 variant margin_x0.5 ==
+    epoch  1  loss 8.269/19.006  val AUPRC 0.0926 (w=2.0)
+    epoch  2  loss 8.010/19.768  val AUPRC 0.0952 (w=4.0)
+    epoch  3  loss 7.745/20.413  val AUPRC 0.1044 (w=2.0)
+    epoch  4  loss 7.528/20.881  val AUPRC 0.1126 (w=4.0)
+    epoch  5  loss 7.322/21.294  val AUPRC 0.1080 (w=4.0)
+    epoch  6  loss 7.153/21.641  val AUPRC 0.1090 (w=2.0)
+    epoch  7  loss 7.032/21.852  val AUPRC 0.1136 (w=4.0)
+    epoch  8  loss 6.932/22.036  val AUPRC 0.1113 (w=8.0)
+    epoch  9  loss 6.842/22.174  val AUPRC 0.1078 (w=2.0)
+    epoch 10  loss 6.742/22.316  val AUPRC 0.0958 (w=2.0)
+    epoch 11  loss 6.631/22.405  val AUPRC 0.1057 (w=4.0)
+    epoch 12  loss 6.543/22.507  val AUPRC 0.0986 (w=2.0)
+  margin_x0.5: 111.1s
+
+== fold2 seed 1 variant margin_x2 ==
+    epoch  1  loss 8.460/19.832  val AUPRC 0.5669 (w=8.0)
+    epoch  2  loss 8.266/20.071  val AUPRC 0.4703 (w=32.0)
+    epoch  3  loss 8.068/20.441  val AUPRC 0.4511 (w=8.0)
+    epoch  4  loss 7.899/20.703  val AUPRC 0.4497 (w=4.0)
+    epoch  5  loss 7.707/20.923  val AUPRC 0.4882 (w=4.0)
+    epoch  6  loss 7.522/21.262  val AUPRC 0.4950 (w=4.0)
+  margin_x2: 63.0s
+
+== fold2 seed 1 variant lambda_0.01 ==
+    epoch  1  loss 8.206/18.876  val AUPRC 0.1471 (w=32.0)
+    epoch  2  loss 7.921/19.277  val AUPRC 0.1565 (w=32.0)
+    epoch  3  loss 7.665/19.761  val AUPRC 0.1754 (w=32.0)
+    epoch  4  loss 7.458/20.147  val AUPRC 0.1805 (w=32.0)
+    epoch  5  loss 7.259/20.516  val AUPRC 0.2250 (w=32.0)
+    epoch  6  loss 7.097/20.794  val AUPRC 0.1899 (w=32.0)
+    epoch  7  loss 6.975/20.967  val AUPRC 0.1911 (w=32.0)
+    epoch  8  loss 6.879/21.106  val AUPRC 0.2212 (w=32.0)
+    epoch  9  loss 6.792/21.214  val AUPRC 0.2027 (w=32.0)
+    epoch 10  loss 6.708/21.330  val AUPRC 0.1966 (w=32.0)
+  lambda_0.01: 89.4s
+
+== fold2 seed 1 variant lambda_1 ==
+    epoch  1  loss 9.369/19.844  val AUPRC 0.5152 (w=32.0)
+    epoch  2  loss 8.999/21.883  val AUPRC 0.5069 (w=16.0)
+    epoch  3  loss 8.737/22.856  val AUPRC 0.6311 (w=16.0)
+    epoch  4  loss 8.533/23.433  val AUPRC 0.5433 (w=4.0)
+    epoch  5  loss 8.358/23.924  val AUPRC 0.5326 (w=4.0)
+    epoch  6  loss 8.202/24.443  val AUPRC 0.5698 (w=8.0)
+    epoch  7  loss 8.073/24.776  val AUPRC 0.5650 (w=4.0)
+    epoch  8  loss 7.927/25.014  val AUPRC 0.5622 (w=4.0)
+  lambda_1: 83.4s
+
+== fold2 seed 1 variant lambda_10 ==
+    epoch  1  loss 16.767/12.682  val AUPRC 0.4904 (w=32.0)
+    epoch  2  loss 15.222/18.561  val AUPRC 0.6787 (w=8.0)
+    epoch  3  loss 13.499/23.806  val AUPRC 0.6620 (w=4.0)
+    epoch  4  loss 12.534/26.193  val AUPRC 0.6162 (w=4.0)
+    epoch  5  loss 11.828/27.900  val AUPRC 0.6343 (w=16.0)
+    epoch  6  loss 11.327/29.167  val AUPRC 0.6109 (w=4.0)
+    epoch  7  loss 10.928/30.104  val AUPRC 0.6541 (w=4.0)
+  lambda_10: 58.7s
+
+== fold2 seed 1 variant transformer ==
+    epoch  1  loss 8.605/18.133  val AUPRC 0.3637 (w=4.0)
+    epoch  2  loss 8.322/18.767  val AUPRC 0.4153 (w=4.0)
+    epoch  3  loss 8.064/19.200  val AUPRC 0.3607 (w=8.0)
+    epoch  4  loss 7.786/19.581  val AUPRC 0.3554 (w=4.0)
+    epoch  5  loss 7.483/19.849  val AUPRC 0.4626 (w=4.0)
+    epoch  6  loss 7.210/20.186  val AUPRC 0.4505 (w=4.0)
+    epoch  7  loss 7.058/20.386  val AUPRC 0.4364 (w=4.0)
+    epoch  8  loss 6.928/20.575  val AUPRC 0.4106 (w=4.0)
+    epoch  9  loss 6.830/20.689  val AUPRC 0.5754 (w=4.0)
+    epoch 10  loss 6.746/20.822  val AUPRC 0.5602 (w=8.0)
+    epoch 11  loss 6.663/20.932  val AUPRC 0.5290 (w=2.0)
+    epoch 12  loss 6.579/21.064  val AUPRC 0.5420 (w=4.0)
+    epoch 13  loss 6.513/21.178  val AUPRC 0.6178 (w=2.0)
+    epoch 14  loss 6.436/21.297  val AUPRC 0.4975 (w=2.0)
+    epoch 15  loss 6.391/21.365  val AUPRC 0.5764 (w=8.0)
+    epoch 16  loss 6.315/21.510  val AUPRC 0.6729 (w=2.0)
+    epoch 17  loss 6.253/21.659  val AUPRC 0.6636 (w=2.0)
+    epoch 18  loss 6.197/21.778  val AUPRC 0.6215 (w=4.0)
+    epoch 19  loss 6.146/21.870  val AUPRC 0.7343 (w=4.0)
+    epoch 20  loss 6.091/21.982  val AUPRC 0.6699 (w=16.0)
+    epoch 21  loss 6.055/22.063  val AUPRC 0.6330 (w=4.0)
+    epoch 22  loss 6.026/22.116  val AUPRC 0.7422 (w=4.0)
+    epoch 23  loss 5.976/22.232  val AUPRC 0.6933 (w=2.0)
+    epoch 24  loss 5.958/22.269  val AUPRC 0.5866 (w=2.0)
+    epoch 25  loss 5.945/22.304  val AUPRC 0.7750 (w=8.0)
+    epoch 26  loss 5.898/22.378  val AUPRC 0.6974 (w=32.0)
+    epoch 27  loss 5.880/22.442  val AUPRC 0.7244 (w=32.0)
+    epoch 28  loss 5.852/22.487  val AUPRC 0.7466 (w=4.0)
+    epoch 29  loss 5.873/22.484  val AUPRC 0.6562 (w=2.0)
+    epoch 30  loss 5.820/22.568  val AUPRC 0.7904 (w=32.0)
+  transformer: 417.1s
+
+== fold2 seed 2 variant full ==
+    epoch  1  loss 7.364/20.567  val AUPRC 0.1943 (w=4.0)
+    epoch  2  loss 7.128/21.216  val AUPRC 0.2211 (w=4.0)
+    epoch  3  loss 6.979/21.619  val AUPRC 0.2402 (w=4.0)
+    epoch  4  loss 6.876/21.837  val AUPRC 0.2370 (w=4.0)
+    epoch  5  loss 6.795/21.973  val AUPRC 0.1819 (w=4.0)
+    epoch  6  loss 6.728/22.040  val AUPRC 0.2232 (w=4.0)
+    epoch  7  loss 6.671/22.073  val AUPRC 0.1818 (w=8.0)
+    epoch  8  loss 6.616/22.141  val AUPRC 0.1900 (w=4.0)
+  full: 82.8s
+
+== fold2 seed 2 variant no_contrast ==
+    epoch  1  loss 7.272/20.576  val AUPRC 0.0320 (w=0.0)
+    epoch  2  loss 7.056/20.829  val AUPRC 0.0317 (w=0.0)
+    epoch  3  loss 6.927/20.974  val AUPRC 0.0324 (w=0.0)
+    epoch  4  loss 6.826/21.064  val AUPRC 0.0320 (w=0.0)
+    epoch  5  loss 6.755/21.081  val AUPRC 0.0321 (w=0.0)
+    epoch  6  loss 6.687/21.128  val AUPRC 0.0323 (w=0.0)
+    epoch  7  loss 6.635/21.147  val AUPRC 0.0330 (w=0.0)
+    epoch  8  loss 6.580/21.202  val AUPRC 0.0325 (w=0.0)
+    epoch  9  loss 6.536/21.242  val AUPRC 0.0327 (w=0.0)
+    epoch 10  loss 6.481/21.308  val AUPRC 0.0332 (w=0.0)
+    epoch 11  loss 6.428/21.364  val AUPRC 0.0336 (w=0.0)
+    epoch 12  loss 6.391/21.414  val AUPRC 0.0343 (w=0.0)
+    epoch 13  loss 6.341/21.512  val AUPRC 0.0346 (w=0.0)
+    epoch 14  loss 6.306/21.541  val AUPRC 0.0341 (w=0.0)
+    epoch 15  loss 6.275/21.592  val AUPRC 0.0356 (w=0.0)
+    epoch 16  loss 6.246/21.598  val AUPRC 0.0354 (w=0.25)
+    epoch 17  loss 6.211/21.639  val AUPRC 0.0365 (w=0.0)
+    epoch 18  loss 6.190/21.635  val AUPRC 0.0373 (w=0.0)
+    epoch 19  loss 6.175/21.637  val AUPRC 0.0373 (w=0.25)
+    epoch 20  loss 6.149/21.635  val AUPRC 0.0380 (w=0.25)
+    epoch 21  loss 6.129/21.630  val AUPRC 0.0382 (w=0.25)
+    epoch 22  loss 6.108/21.662  val AUPRC 0.0393 (w=0.25)
+    epoch 23  loss 6.089/21.669  val AUPRC 0.0402 (w=0.25)
+    epoch 24  loss 6.061/21.698  val AUPRC 0.0410 (w=0.25)
+    epoch 25  loss 6.049/21.672  val AUPRC 0.0417 (w=0.25)
+    epoch 26  loss 6.024/21.673  val AUPRC 0.0404 (w=0.25)
+    epoch 27  loss 6.003/21.713  val AUPRC 0.0405 (w=0.25)
+    epoch 28  loss 5.986/21.695  val AUPRC 0.0408 (w=0.25)
+    epoch 29  loss 5.966/21.696  val AUPRC 0.0403 (w=0.25)
+    epoch 30  loss 5.952/21.695  val AUPRC 0.0405 (w=0.0)
+  no_contrast: 167.0s
+
+== fold2 seed 2 variant margin_x0.5 ==
+    epoch  1  loss 7.333/20.630  val AUPRC 0.0571 (w=2.0)
+    epoch  2  loss 7.094/21.459  val AUPRC 0.0677 (w=2.0)
+    epoch  3  loss 6.948/21.918  val AUPRC 0.0761 (w=2.0)
+    epoch  4  loss 6.853/22.126  val AUPRC 0.0775 (w=2.0)
+    epoch  5  loss 6.779/22.237  val AUPRC 0.0756 (w=2.0)
+    epoch  6  loss 6.711/22.315  val AUPRC 0.0840 (w=2.0)
+    epoch  7  loss 6.659/22.327  val AUPRC 0.0838 (w=2.0)
+    epoch  8  loss 6.599/22.385  val AUPRC 0.0870 (w=2.0)
+    epoch  9  loss 6.544/22.426  val AUPRC 0.0925 (w=2.0)
+    epoch 10  loss 6.491/22.508  val AUPRC 0.0986 (w=2.0)
+    epoch 11  loss 6.445/22.551  val AUPRC 0.1018 (w=2.0)
+    epoch 12  loss 6.412/22.548  val AUPRC 0.1024 (w=2.0)
+    epoch 13  loss 6.376/22.602  val AUPRC 0.1104 (w=2.0)
+    epoch 14  loss 6.348/22.608  val AUPRC 0.1022 (w=4.0)
+    epoch 15  loss 6.326/22.603  val AUPRC 0.1164 (w=16.0)
+    epoch 16  loss 6.306/22.607  val AUPRC 0.1100 (w=4.0)
+    epoch 17  loss 6.282/22.633  val AUPRC 0.1074 (w=8.0)
+    epoch 18  loss 6.256/22.658  val AUPRC 0.1066 (w=4.0)
+    epoch 19  loss 6.237/22.679  val AUPRC 0.1084 (w=8.0)
+    epoch 20  loss 6.216/22.661  val AUPRC 0.1127 (w=8.0)
+  margin_x0.5: 167.0s
+
+== fold2 seed 2 variant margin_x2 ==
+    epoch  1  loss 7.538/20.920  val AUPRC 0.5325 (w=4.0)
+    epoch  2  loss 7.302/21.415  val AUPRC 0.5695 (w=8.0)
+    epoch  3  loss 7.172/21.680  val AUPRC 0.5699 (w=4.0)
+    epoch  4  loss 7.076/21.822  val AUPRC 0.5534 (w=2.0)
+    epoch  5  loss 6.978/21.961  val AUPRC 0.4753 (w=2.0)
+    epoch  6  loss 6.897/22.055  val AUPRC 0.5636 (w=2.0)
+    epoch  7  loss 6.818/22.091  val AUPRC 0.4423 (w=2.0)
+    epoch  8  loss 6.744/22.167  val AUPRC 0.3811 (w=2.0)
+  margin_x2: 77.7s
+
+== fold2 seed 2 variant lambda_0.01 ==
+    epoch  1  loss 7.284/20.563  val AUPRC 0.0815 (w=2.0)
+    epoch  2  loss 7.068/20.839  val AUPRC 0.0929 (w=2.0)
+    epoch  3  loss 6.927/21.026  val AUPRC 0.0966 (w=2.0)
+    epoch  4  loss 6.831/21.091  val AUPRC 0.1024 (w=2.0)
+    epoch  5  loss 6.754/21.151  val AUPRC 0.0954 (w=2.0)
+    epoch  6  loss 6.687/21.195  val AUPRC 0.1019 (w=2.0)
+    epoch  7  loss 6.632/21.200  val AUPRC 0.1012 (w=2.0)
+    epoch  8  loss 6.577/21.273  val AUPRC 0.1022 (w=2.0)
+    epoch  9  loss 6.535/21.303  val AUPRC 0.1049 (w=2.0)
+    epoch 10  loss 6.487/21.374  val AUPRC 0.1048 (w=2.0)
+    epoch 11  loss 6.440/21.454  val AUPRC 0.1055 (w=2.0)
+    epoch 12  loss 6.393/21.510  val AUPRC 0.1241 (w=2.0)
+    epoch 13  loss 6.349/21.591  val AUPRC 0.1362 (w=2.0)
+    epoch 14  loss 6.314/21.603  val AUPRC 0.1289 (w=2.0)
+    epoch 15  loss 6.276/21.645  val AUPRC 0.1393 (w=2.0)
+    epoch 16  loss 6.246/21.656  val AUPRC 0.1338 (w=2.0)
+    epoch 17  loss 6.224/21.653  val AUPRC 0.1242 (w=2.0)
+    epoch 18  loss 6.197/21.674  val AUPRC 0.1317 (w=2.0)
+    epoch 19  loss 6.176/21.697  val AUPRC 0.1302 (w=4.0)
+    epoch 20  loss 6.158/21.670  val AUPRC 0.1306 (w=4.0)
+  lambda_0.01: 172.8s
+
+== fold2 seed 2 variant lambda_1 ==
+    epoch  1  loss 8.335/21.084  val AUPRC 0.6095 (w=4.0)
+    epoch  2  loss 7.991/23.094  val AUPRC 0.6397 (w=4.0)
+    epoch  3  loss 7.741/24.111  val AUPRC 0.6502 (w=4.0)
+    epoch  4  loss 7.539/24.874  val AUPRC 0.5546 (w=2.0)
+    epoch  5  loss 7.361/25.509  val AUPRC 0.4480 (w=2.0)
+    epoch  6  loss 7.234/25.981  val AUPRC 0.5332 (w=2.0)
+    epoch  7  loss 7.130/26.299  val AUPRC 0.5048 (w=2.0)
+    epoch  8  loss 7.051/26.506  val AUPRC 0.4298 (w=2.0)
+  lambda_1: 68.2s
+
+== fold2 seed 2 variant lambda_10 ==
+    epoch  1  loss 16.225/14.477  val AUPRC 0.6439 (w=16.0)
+    epoch  2  loss 14.335/20.489  val AUPRC 0.5969 (w=4.0)
+    epoch  3  loss 12.698/24.480  val AUPRC 0.5658 (w=4.0)
+    epoch  4  loss 11.470/27.278  val AUPRC 0.4994 (w=4.0)
+    epoch  5  loss 10.527/29.497  val AUPRC 0.4305 (w=2.0)
+    epoch  6  loss 9.871/31.204  val AUPRC 0.5870 (w=2.0)
+  lambda_10: 69.1s
+
+== fold2 seed 2 variant transformer ==
+    epoch  1  loss 8.780/17.850  val AUPRC 0.3661 (w=8.0)
+    epoch  2  loss 8.586/18.425  val AUPRC 0.3723 (w=16.0)
+    epoch  3  loss 8.384/18.849  val AUPRC 0.3777 (w=8.0)
+    epoch  4  loss 8.203/19.172  val AUPRC 0.4110 (w=16.0)
+    epoch  5  loss 7.978/19.627  val AUPRC 0.4428 (w=32.0)
+    epoch  6  loss 7.799/19.978  val AUPRC 0.4867 (w=32.0)
+    epoch  7  loss 7.653/20.242  val AUPRC 0.4344 (w=16.0)
+    epoch  8  loss 7.516/20.464  val AUPRC 0.4773 (w=16.0)
+    epoch  9  loss 7.387/20.682  val AUPRC 0.4782 (w=16.0)
+    epoch 10  loss 7.270/20.845  val AUPRC 0.3721 (w=4.0)
+    epoch 11  loss 7.122/21.037  val AUPRC 0.5294 (w=32.0)
+    epoch 12  loss 6.968/21.238  val AUPRC 0.7040 (w=8.0)
+    epoch 13  loss 6.833/21.409  val AUPRC 0.5728 (w=16.0)
+    epoch 14  loss 6.705/21.537  val AUPRC 0.5332 (w=16.0)
+    epoch 15  loss 6.597/21.644  val AUPRC 0.4217 (w=8.0)
+    epoch 16  loss 6.476/21.799  val AUPRC 0.5121 (w=8.0)
+    epoch 17  loss 6.392/21.890  val AUPRC 0.4974 (w=4.0)
+  transformer: 264.1s
+
+== fold3 seed 0 variant full ==
+    epoch  1  loss 8.298/19.283  val AUPRC 0.4816 (w=32.0)
+    epoch  2  loss 7.806/20.487  val AUPRC 0.5081 (w=32.0)
+    epoch  3  loss 7.391/21.210  val AUPRC 0.4923 (w=32.0)
+    epoch  4  loss 7.129/21.557  val AUPRC 0.4179 (w=32.0)
+    epoch  5  loss 6.950/21.813  val AUPRC 0.4036 (w=32.0)
+    epoch  6  loss 6.853/21.992  val AUPRC 0.4274 (w=32.0)
+    epoch  7  loss 6.793/22.103  val AUPRC 0.4089 (w=32.0)
+  full: 97.2s
+
+== fold3 seed 0 variant no_contrast ==
+    epoch  1  loss 8.204/19.214  val AUPRC 0.0447 (w=0.25)
+    epoch  2  loss 7.705/20.029  val AUPRC 0.0440 (w=0.25)
+    epoch  3  loss 7.251/20.590  val AUPRC 0.0468 (w=0.5)
+    epoch  4  loss 7.019/20.832  val AUPRC 0.0459 (w=0.5)
+    epoch  5  loss 6.896/20.966  val AUPRC 0.0495 (w=0.5)
+    epoch  6  loss 6.814/21.073  val AUPRC 0.0506 (w=0.5)
+    epoch  7  loss 6.749/21.149  val AUPRC 0.0529 (w=0.5)
+    epoch  8  loss 6.693/21.212  val AUPRC 0.0516 (w=0.5)
+    epoch  9  loss 6.650/21.249  val AUPRC 0.0511 (w=0.5)
+    epoch 10  loss 6.620/21.256  val AUPRC 0.0514 (w=0.5)
+    epoch 11  loss 6.591/21.268  val AUPRC 0.0512 (w=0.5)
+    epoch 12  loss 6.565/21.272  val AUPRC 0.0504 (w=0.5)
+  no_contrast: 99.4s
+
+== fold3 seed 0 variant margin_x0.5 ==
+    epoch  1  loss 8.281/19.334  val AUPRC 0.2145 (w=8.0)
+    epoch  2  loss 7.788/20.640  val AUPRC 0.2364 (w=16.0)
+    epoch  3  loss 7.372/21.385  val AUPRC 0.2366 (w=8.0)
+    epoch  4  loss 7.089/21.776  val AUPRC 0.2321 (w=8.0)
+    epoch  5  loss 6.919/22.057  val AUPRC 0.2099 (w=16.0)
+    epoch  6  loss 6.823/22.234  val AUPRC 0.2340 (w=16.0)
+    epoch  7  loss 6.761/22.344  val AUPRC 0.2113 (w=8.0)
+    epoch  8  loss 6.716/22.390  val AUPRC 0.1960 (w=32.0)
+  margin_x0.5: 81.8s
+
+== fold3 seed 0 variant margin_x2 ==
+    epoch  1  loss 8.425/19.935  val AUPRC 0.6093 (w=32.0)
+    epoch  2  loss 7.997/20.948  val AUPRC 0.5662 (w=32.0)
+    epoch  3  loss 7.646/21.598  val AUPRC 0.5941 (w=32.0)
+    epoch  4  loss 7.449/21.943  val AUPRC 0.5650 (w=32.0)
+    epoch  5  loss 7.318/22.166  val AUPRC 0.6041 (w=32.0)
+    epoch  6  loss 7.204/22.272  val AUPRC 0.6111 (w=32.0)
+    epoch  7  loss 7.143/22.453  val AUPRC 0.5839 (w=32.0)
+    epoch  8  loss 7.121/22.545  val AUPRC 0.6512 (w=32.0)
+    epoch  9  loss 7.098/22.606  val AUPRC 0.5859 (w=16.0)
+    epoch 10  loss 7.079/22.589  val AUPRC 0.6489 (w=32.0)
+    epoch 11  loss 7.066/22.629  val AUPRC 0.5486 (w=16.0)
+    epoch 12  loss 7.032/22.700  val AUPRC 0.5175 (w=32.0)
+    epoch 13  loss 7.026/22.709  val AUPRC 0.5611 (w=32.0)
+  margin_x2: 151.6s
+
+== fold3 seed 0 variant lambda_0.01 ==
+    epoch  1  loss 8.216/19.201  val AUPRC 0.3023 (w=8.0)
+    epoch  2  loss 7.715/20.034  val AUPRC 0.3333 (w=32.0)
+    epoch  3  loss 7.262/20.611  val AUPRC 0.3119 (w=16.0)
+    epoch  4  loss 7.016/20.884  val AUPRC 0.3103 (w=32.0)
+    epoch  5  loss 6.890/21.054  val AUPRC 0.2951 (w=16.0)
+    epoch  6  loss 6.801/21.166  val AUPRC 0.3106 (w=32.0)
+    epoch  7  loss 6.743/21.224  val AUPRC 0.2897 (w=16.0)
+  lambda_0.01: 97.0s
+
+== fold3 seed 0 variant lambda_1 ==
+    epoch  1  loss 9.231/20.392  val AUPRC 0.6315 (w=32.0)
+    epoch  2  loss 8.826/22.906  val AUPRC 0.6605 (w=32.0)
+    epoch  3  loss 8.726/23.868  val AUPRC 0.6954 (w=32.0)
+    epoch  4  loss 8.562/24.670  val AUPRC 0.6559 (w=32.0)
+    epoch  5  loss 8.335/25.411  val AUPRC 0.6593 (w=32.0)
+    epoch  6  loss 8.176/25.884  val AUPRC 0.6549 (w=32.0)
+    epoch  7  loss 8.049/26.205  val AUPRC 0.6289 (w=32.0)
+    epoch  8  loss 7.973/26.408  val AUPRC 0.7130 (w=32.0)
+    epoch  9  loss 7.892/26.583  val AUPRC 0.6987 (w=32.0)
+    epoch 10  loss 7.814/26.688  val AUPRC 0.7614 (w=32.0)
+    epoch 11  loss 7.662/26.912  val AUPRC 0.7497 (w=8.0)
+    epoch 12  loss 7.565/27.062  val AUPRC 0.7476 (w=32.0)
+    epoch 13  loss 7.513/27.157  val AUPRC 0.7919 (w=32.0)
+    epoch 14  loss 7.476/27.251  val AUPRC 0.7874 (w=32.0)
+    epoch 15  loss 7.418/27.345  val AUPRC 0.8131 (w=16.0)
+    epoch 16  loss 7.379/27.399  val AUPRC 0.8082 (w=8.0)
+    epoch 17  loss 7.333/27.458  val AUPRC 0.7995 (w=32.0)
+    epoch 18  loss 7.281/27.552  val AUPRC 0.7940 (w=32.0)
+    epoch 19  loss 7.222/27.599  val AUPRC 0.8128 (w=32.0)
+    epoch 20  loss 7.169/27.672  val AUPRC 0.8173 (w=4.0)
+    epoch 21  loss 7.124/27.744  val AUPRC 0.7505 (w=4.0)
+    epoch 22  loss 7.084/27.773  val AUPRC 0.7998 (w=16.0)
+    epoch 23  loss 7.037/27.826  val AUPRC 0.7892 (w=8.0)
+    epoch 24  loss 7.002/27.866  val AUPRC 0.7957 (w=4.0)
+    epoch 25  loss 6.980/27.914  val AUPRC 0.8071 (w=16.0)
+  lambda_1: 241.9s
+
+== fold3 seed 0 variant lambda_10 ==
+    epoch  1  loss 17.101/12.250  val AUPRC 0.7822 (w=32.0)
+    epoch  2  loss 15.370/18.681  val AUPRC 0.8105 (w=32.0)
+    epoch  3  loss 14.030/22.292  val AUPRC 0.8124 (w=32.0)
+    epoch  4  loss 13.145/23.942  val AUPRC 0.8007 (w=32.0)
+    epoch  5  loss 12.661/24.994  val AUPRC 0.8122 (w=32.0)
+    epoch  6  loss 12.221/25.822  val AUPRC 0.8011 (w=8.0)
+    epoch  7  loss 11.788/26.575  val AUPRC 0.7858 (w=32.0)
+    epoch  8  loss 11.457/27.176  val AUPRC 0.8060 (w=16.0)
+  lambda_10: 105.1s
+
+== fold3 seed 0 variant transformer ==
+    epoch  1  loss 8.455/19.492  val AUPRC 0.6234 (w=16.0)
+    epoch  2  loss 8.235/20.166  val AUPRC 0.4756 (w=32.0)
+    epoch  3  loss 8.041/20.502  val AUPRC 0.4590 (w=32.0)
+    epoch  4  loss 7.713/20.970  val AUPRC 0.5189 (w=8.0)
+    epoch  5  loss 7.334/21.710  val AUPRC 0.4028 (w=32.0)
+    epoch  6  loss 7.103/22.187  val AUPRC 0.4964 (w=32.0)
+  transformer: 143.7s
+
+== fold3 seed 1 variant full ==
+    epoch  1  loss 8.495/19.387  val AUPRC 0.3632 (w=16.0)
+    epoch  2  loss 8.306/19.931  val AUPRC 0.3915 (w=32.0)
+    epoch  3  loss 8.138/20.223  val AUPRC 0.3810 (w=16.0)
+    epoch  4  loss 7.995/20.423  val AUPRC 0.3912 (w=16.0)
+    epoch  5  loss 7.855/20.640  val AUPRC 0.4170 (w=8.0)
+    epoch  6  loss 7.736/20.833  val AUPRC 0.3827 (w=8.0)
+    epoch  7  loss 7.630/21.006  val AUPRC 0.3173 (w=8.0)
+    epoch  8  loss 7.536/21.157  val AUPRC 0.4077 (w=32.0)
+    epoch  9  loss 7.452/21.264  val AUPRC 0.4209 (w=16.0)
+    epoch 10  loss 7.379/21.342  val AUPRC 0.4617 (w=8.0)
+    epoch 11  loss 7.320/21.384  val AUPRC 0.4779 (w=32.0)
+    epoch 12  loss 7.265/21.366  val AUPRC 0.4163 (w=8.0)
+    epoch 13  loss 7.219/21.417  val AUPRC 0.5505 (w=32.0)
+    epoch 14  loss 7.179/21.467  val AUPRC 0.5140 (w=32.0)
+    epoch 15  loss 7.142/21.526  val AUPRC 0.5943 (w=32.0)
+    epoch 16  loss 7.106/21.567  val AUPRC 0.6115 (w=32.0)
+    epoch 17  loss 7.067/21.627  val AUPRC 0.6151 (w=32.0)
+    epoch 18  loss 7.036/21.687  val AUPRC 0.5835 (w=32.0)
+    epoch 19  loss 7.004/21.735  val AUPRC 0.6194 (w=32.0)
+    epoch 20  loss 6.965/21.841  val AUPRC 0.6509 (w=32.0)
+    epoch 21  loss 6.935/21.902  val AUPRC 0.6747 (w=32.0)
+    epoch 22  loss 6.907/21.967  val AUPRC 0.6584 (w=16.0)
+    epoch 23  loss 6.875/22.018  val AUPRC 0.7298 (w=16.0)
+    epoch 24  loss 6.860/22.052  val AUPRC 0.5956 (w=32.0)
+    epoch 25  loss 6.831/22.074  val AUPRC 0.6182 (w=32.0)
+    epoch 26  loss 6.816/22.110  val AUPRC 0.6751 (w=32.0)
+    epoch 27  loss 6.796/22.149  val AUPRC 0.6714 (w=32.0)
+    epoch 28  loss 6.772/22.173  val AUPRC 0.6965 (w=16.0)
+  full: 169.7s
+
+== fold3 seed 1 variant no_contrast ==
+    epoch  1  loss 8.430/19.121  val AUPRC 0.0534 (w=0.0)
+    epoch  2  loss 8.229/19.354  val AUPRC 0.0563 (w=0.0)
+    epoch  3  loss 8.051/19.556  val AUPRC 0.0579 (w=0.0)
+    epoch  4  loss 7.898/19.733  val AUPRC 0.0585 (w=0.0)
+    epoch  5  loss 7.744/19.934  val AUPRC 0.0582 (w=0.0)
+    epoch  6  loss 7.607/20.144  val AUPRC 0.0562 (w=0.0)
+    epoch  7  loss 7.495/20.305  val AUPRC 0.0561 (w=0.0)
+    epoch  8  loss 7.419/20.393  val AUPRC 0.0572 (w=0.0)
+    epoch  9  loss 7.345/20.447  val AUPRC 0.0576 (w=0.0)
+  no_contrast: 48.4s
+
+== fold3 seed 1 variant margin_x0.5 ==
+    epoch  1  loss 8.480/19.412  val AUPRC 0.1501 (w=4.0)
+    epoch  2  loss 8.282/20.133  val AUPRC 0.1430 (w=2.0)
+    epoch  3  loss 8.107/20.483  val AUPRC 0.1422 (w=2.0)
+    epoch  4  loss 7.956/20.718  val AUPRC 0.1430 (w=2.0)
+    epoch  5  loss 7.808/20.976  val AUPRC 0.1698 (w=8.0)
+    epoch  6  loss 7.672/21.196  val AUPRC 0.1594 (w=8.0)
+    epoch  7  loss 7.551/21.384  val AUPRC 0.1441 (w=4.0)
+    epoch  8  loss 7.454/21.521  val AUPRC 0.1679 (w=8.0)
+    epoch  9  loss 7.377/21.606  val AUPRC 0.1607 (w=2.0)
+    epoch 10  loss 7.310/21.700  val AUPRC 0.1736 (w=4.0)
+    epoch 11  loss 7.254/21.752  val AUPRC 0.1616 (w=2.0)
+    epoch 12  loss 7.207/21.737  val AUPRC 0.1582 (w=2.0)
+    epoch 13  loss 7.157/21.780  val AUPRC 0.1729 (w=4.0)
+    epoch 14  loss 7.113/21.854  val AUPRC 0.1722 (w=4.0)
+    epoch 15  loss 7.070/21.902  val AUPRC 0.1542 (w=2.0)
+  margin_x0.5: 86.4s
+
+== fold3 seed 1 variant margin_x2 ==
+    epoch  1  loss 8.660/20.096  val AUPRC 0.4810 (w=16.0)
+    epoch  2  loss 8.519/20.328  val AUPRC 0.5140 (w=4.0)
+    epoch  3  loss 8.374/20.479  val AUPRC 0.6299 (w=8.0)
+    epoch  4  loss 8.227/20.631  val AUPRC 0.7512 (w=4.0)
+    epoch  5  loss 8.094/20.712  val AUPRC 0.7636 (w=4.0)
+    epoch  6  loss 7.990/20.789  val AUPRC 0.7184 (w=4.0)
+    epoch  7  loss 7.879/20.904  val AUPRC 0.7323 (w=4.0)
+    epoch  8  loss 7.779/21.021  val AUPRC 0.7705 (w=4.0)
+    epoch  9  loss 7.701/21.099  val AUPRC 0.7357 (w=4.0)
+    epoch 10  loss 7.621/21.182  val AUPRC 0.7487 (w=4.0)
+    epoch 11  loss 7.559/21.235  val AUPRC 0.7401 (w=2.0)
+    epoch 12  loss 7.499/21.238  val AUPRC 0.7650 (w=2.0)
+    epoch 13  loss 7.431/21.299  val AUPRC 0.7903 (w=8.0)
+    epoch 14  loss 7.379/21.376  val AUPRC 0.8028 (w=8.0)
+    epoch 15  loss 7.330/21.439  val AUPRC 0.8037 (w=16.0)
+    epoch 16  loss 7.287/21.472  val AUPRC 0.8060 (w=16.0)
+    epoch 17  loss 7.248/21.530  val AUPRC 0.8047 (w=32.0)
+    epoch 18  loss 7.211/21.592  val AUPRC 0.8176 (w=16.0)
+    epoch 19  loss 7.183/21.609  val AUPRC 0.8009 (w=4.0)
+    epoch 20  loss 7.153/21.651  val AUPRC 0.8183 (w=16.0)
+    epoch 21  loss 7.146/21.681  val AUPRC 0.8281 (w=4.0)
+    epoch 22  loss 7.123/21.675  val AUPRC 0.8234 (w=32.0)
+    epoch 23  loss 7.117/21.668  val AUPRC 0.7982 (w=4.0)
+    epoch 24  loss 7.105/21.653  val AUPRC 0.8073 (w=32.0)
+    epoch 25  loss 7.094/21.662  val AUPRC 0.8118 (w=32.0)
+    epoch 26  loss 7.098/21.641  val AUPRC 0.8042 (w=32.0)
+  margin_x2: 138.7s
+
+== fold3 seed 1 variant lambda_0.01 ==
+    epoch  1  loss 8.435/19.154  val AUPRC 0.2419 (w=16.0)
+    epoch  2  loss 8.233/19.381  val AUPRC 0.2638 (w=32.0)
+    epoch  3  loss 8.061/19.580  val AUPRC 0.2600 (w=8.0)
+    epoch  4  loss 7.907/19.753  val AUPRC 0.2346 (w=8.0)
+    epoch  5  loss 7.755/19.972  val AUPRC 0.2865 (w=8.0)
+    epoch  6  loss 7.619/20.169  val AUPRC 0.2494 (w=16.0)
+    epoch  7  loss 7.506/20.334  val AUPRC 0.2506 (w=16.0)
+    epoch  8  loss 7.418/20.446  val AUPRC 0.2687 (w=32.0)
+    epoch  9  loss 7.342/20.511  val AUPRC 0.2682 (w=32.0)
+    epoch 10  loss 7.280/20.547  val AUPRC 0.2856 (w=32.0)
+  lambda_0.01: 64.7s
+
+== fold3 seed 1 variant lambda_1 ==
+    epoch  1  loss 9.428/20.445  val AUPRC 0.3581 (w=4.0)
+    epoch  2  loss 9.217/22.498  val AUPRC 0.2183 (w=4.0)
+    epoch  3  loss 9.126/23.414  val AUPRC 0.2068 (w=4.0)
+    epoch  4  loss 9.011/24.068  val AUPRC 0.2958 (w=4.0)
+    epoch  5  loss 8.899/24.549  val AUPRC 0.3227 (w=8.0)
+    epoch  6  loss 8.815/24.916  val AUPRC 0.2390 (w=8.0)
+  lambda_1: 44.4s
+
+== fold3 seed 1 variant lambda_10 ==
+    epoch  1  loss 16.604/14.027  val AUPRC 0.7338 (w=32.0)
+    epoch  2  loss 14.761/20.865  val AUPRC 0.7881 (w=8.0)
+    epoch  3  loss 13.422/24.354  val AUPRC 0.8060 (w=4.0)
+    epoch  4  loss 12.353/26.970  val AUPRC 0.7959 (w=4.0)
+    epoch  5  loss 11.630/28.733  val AUPRC 0.7833 (w=2.0)
+    epoch  6  loss 11.213/29.815  val AUPRC 0.7771 (w=2.0)
+    epoch  7  loss 10.930/30.484  val AUPRC 0.7456 (w=2.0)
+    epoch  8  loss 10.599/31.019  val AUPRC 0.7948 (w=2.0)
+  lambda_10: 54.4s
+
+== fold3 seed 1 variant transformer ==
+    epoch  1  loss 8.974/18.368  val AUPRC 0.5501 (w=4.0)
+    epoch  2  loss 8.724/19.069  val AUPRC 0.6371 (w=16.0)
+    epoch  3  loss 8.462/19.626  val AUPRC 0.5790 (w=16.0)
+    epoch  4  loss 8.195/20.118  val AUPRC 0.6502 (w=16.0)
+    epoch  5  loss 7.973/20.520  val AUPRC 0.5769 (w=32.0)
+    epoch  6  loss 7.788/20.803  val AUPRC 0.6291 (w=8.0)
+    epoch  7  loss 7.593/21.097  val AUPRC 0.7547 (w=32.0)
+    epoch  8  loss 7.415/21.326  val AUPRC 0.7078 (w=8.0)
+    epoch  9  loss 7.248/21.520  val AUPRC 0.6954 (w=32.0)
+    epoch 10  loss 7.099/21.764  val AUPRC 0.6854 (w=32.0)
+    epoch 11  loss 6.990/21.896  val AUPRC 0.7190 (w=32.0)
+    epoch 12  loss 6.887/22.014  val AUPRC 0.7353 (w=8.0)
+  transformer: 145.0s
+
+== fold3 seed 2 variant full ==
+    epoch  1  loss 8.162/19.688  val AUPRC 0.5947 (w=32.0)
+    epoch  2  loss 7.887/20.508  val AUPRC 0.5768 (w=32.0)
+    epoch  3  loss 7.648/20.987  val AUPRC 0.5865 (w=32.0)
+    epoch  4  loss 7.403/21.332  val AUPRC 0.5710 (w=32.0)
+    epoch  5  loss 7.147/21.598  val AUPRC 0.5729 (w=32.0)
+    epoch  6  loss 6.967/21.806  val AUPRC 0.6047 (w=32.0)
+    epoch  7  loss 6.811/22.004  val AUPRC 0.6466 (w=32.0)
+    epoch  8  loss 6.705/22.159  val AUPRC 0.6178 (w=32.0)
+    epoch  9  loss 6.628/22.313  val AUPRC 0.6086 (w=32.0)
+    epoch 10  loss 6.578/22.382  val AUPRC 0.7108 (w=16.0)
+    epoch 11  loss 6.525/22.464  val AUPRC 0.6628 (w=32.0)
+    epoch 12  loss 6.487/22.526  val AUPRC 0.7169 (w=32.0)
+    epoch 13  loss 6.444/22.590  val AUPRC 0.6905 (w=32.0)
+    epoch 14  loss 6.393/22.640  val AUPRC 0.7107 (w=32.0)
+    epoch 15  loss 6.341/22.689  val AUPRC 0.6655 (w=16.0)
+    epoch 16  loss 6.284/22.757  val AUPRC 0.7317 (w=32.0)
+    epoch 17  loss 6.251/22.759  val AUPRC 0.6863 (w=16.0)
+    epoch 18  loss 6.213/22.812  val AUPRC 0.6725 (w=32.0)
+    epoch 19  loss 6.172/22.866  val AUPRC 0.6749 (w=16.0)
+    epoch 20  loss 6.138/22.913  val AUPRC 0.6493 (w=32.0)
+    epoch 21  loss 6.110/22.943  val AUPRC 0.6552 (w=32.0)
+  full: 114.5s
+
+== fold3 seed 2 variant no_contrast ==
+    epoch  1  loss 8.093/19.545  val AUPRC 0.0425 (w=0.0)
+    epoch  2  loss 7.803/20.041  val AUPRC 0.0448 (w=0.0)
+    epoch  3  loss 7.509/20.483  val AUPRC 0.0463 (w=0.0)
+    epoch  4  loss 7.218/20.842  val AUPRC 0.0491 (w=0.0)
+    epoch  5  loss 6.940/21.046  val AUPRC 0.0514 (w=0.0)
+    epoch  6  loss 6.745/21.211  val AUPRC 0.0528 (w=0.0)
+    epoch  7  loss 6.616/21.321  val AUPRC 0.0547 (w=0.0)
+    epoch  8  loss 6.509/21.430  val AUPRC 0.0555 (w=0.0)
+    epoch  9  loss 6.418/21.567  val AUPRC 0.0561 (w=0.0)
+    epoch 10  loss 6.351/21.631  val AUPRC 0.0563 (w=0.0)
+    epoch 11  loss 6.300/21.676  val AUPRC 0.0562 (w=0.0)
+    epoch 12  loss 6.259/21.711  val AUPRC 0.0569 (w=0.0)
+    epoch 13  loss 6.220/21.744  val AUPRC 0.0567 (w=0.0)
+    epoch 14  loss 6.185/21.772  val AUPRC 0.0582 (w=0.0)
+    epoch 15  loss 6.152/21.769  val AUPRC 0.0576 (w=0.0)
+    epoch 16  loss 6.124/21.790  val AUPRC 0.0586 (w=0.0)
+    epoch 17  loss 6.091/21.835  val AUPRC 0.0588 (w=0.0)
+    epoch 18  loss 6.058/21.868  val AUPRC 0.0592 (w=0.0)
+    epoch 19  loss 6.033/21.890  val AUPRC 0.0596 (w=0.0)
+    epoch 20  loss 6.006/21.921  val AUPRC 0.0596 (w=0.0)
+    epoch 21  loss 5.974/21.955  val AUPRC 0.0602 (w=0.0)
+    epoch 22  loss 5.945/21.994  val AUPRC 0.0609 (w=0.0)
+    epoch 23  loss 5.930/21.996  val AUPRC 0.0603 (w=0.0)
+    epoch 24  loss 5.905/22.046  val AUPRC 0.0604 (w=0.0)
+    epoch 25  loss 5.886/22.080  val AUPRC 0.0616 (w=0.0)
+    epoch 26  loss 5.872/22.078  val AUPRC 0.0611 (w=0.0)
+    epoch 27  loss 5.860/22.092  val AUPRC 0.0610 (w=0.0)
+    epoch 28  loss 5.839/22.099  val AUPRC 0.0609 (w=0.0)
+    epoch 29  loss 5.830/22.114  val AUPRC 0.0601 (w=0.0)
+    epoch 30  loss 5.822/22.116  val AUPRC 0.0611 (w=0.0)
+  no_contrast: 123.1s
+
+== fold3 seed 2 variant margin_x0.5 ==
+    epoch  1  loss 8.146/19.758  val AUPRC 0.2010 (w=8.0)
+    epoch  2  loss 7.867/20.708  val AUPRC 0.2059 (w=8.0)
+    epoch  3  loss 7.615/21.259  val AUPRC 0.2297 (w=8.0)
+    epoch  4  loss 7.380/21.625  val AUPRC 0.2288 (w=16.0)
+    epoch  5  loss 7.164/21.859  val AUPRC 0.1909 (w=16.0)
+    epoch  6  loss 6.947/22.062  val AUPRC 0.2576 (w=32.0)
+    epoch  7  loss 6.771/22.244  val AUPRC 0.2069 (w=8.0)
+    epoch  8  loss 6.631/22.388  val AUPRC 0.2027 (w=8.0)
+    epoch  9  loss 6.522/22.561  val AUPRC 0.2355 (w=8.0)
+    epoch 10  loss 6.435/22.686  val AUPRC 0.2244 (w=8.0)
+    epoch 11  loss 6.368/22.782  val AUPRC 0.2713 (w=16.0)
+    epoch 12  loss 6.307/22.884  val AUPRC 0.2984 (w=32.0)
+    epoch 13  loss 6.260/22.935  val AUPRC 0.2905 (w=32.0)
+    epoch 14  loss 6.206/23.015  val AUPRC 0.2950 (w=16.0)
+    epoch 15  loss 6.169/23.049  val AUPRC 0.2737 (w=32.0)
+    epoch 16  loss 6.124/23.120  val AUPRC 0.2322 (w=8.0)
+    epoch 17  loss 6.098/23.143  val AUPRC 0.2352 (w=16.0)
+  margin_x0.5: 95.2s
+
+== fold3 seed 2 variant margin_x2 ==
+    epoch  1  loss 8.323/20.261  val AUPRC 0.7481 (w=16.0)
+    epoch  2  loss 8.090/20.786  val AUPRC 0.7136 (w=32.0)
+    epoch  3  loss 7.897/21.108  val AUPRC 0.7961 (w=32.0)
+    epoch  4  loss 7.666/21.375  val AUPRC 0.8108 (w=32.0)
+    epoch  5  loss 7.450/21.556  val AUPRC 0.8130 (w=8.0)
+    epoch  6  loss 7.225/21.683  val AUPRC 0.8011 (w=8.0)
+    epoch  7  loss 7.057/21.832  val AUPRC 0.8127 (w=4.0)
+    epoch  8  loss 6.919/21.975  val AUPRC 0.7942 (w=4.0)
+    epoch  9  loss 6.817/22.125  val AUPRC 0.8162 (w=16.0)
+    epoch 10  loss 6.743/22.238  val AUPRC 0.8180 (w=32.0)
+    epoch 11  loss 6.682/22.312  val AUPRC 0.7991 (w=4.0)
+    epoch 12  loss 6.640/22.365  val AUPRC 0.8198 (w=16.0)
+    epoch 13  loss 6.601/22.408  val AUPRC 0.7556 (w=4.0)
+    epoch 14  loss 6.561/22.426  val AUPRC 0.7156 (w=16.0)
+    epoch 15  loss 6.516/22.475  val AUPRC 0.8204 (w=16.0)
+    epoch 16  loss 6.467/22.505  val AUPRC 0.8076 (w=32.0)
+    epoch 17  loss 6.437/22.539  val AUPRC 0.7837 (w=16.0)
+    epoch 18  loss 6.407/22.542  val AUPRC 0.7306 (w=8.0)
+    epoch 19  loss 6.386/22.580  val AUPRC 0.7742 (w=8.0)
+    epoch 20  loss 6.359/22.585  val AUPRC 0.7966 (w=4.0)
+  margin_x2: 108.7s
+
+== fold3 seed 2 variant lambda_0.01 ==
+    epoch  1  loss 8.102/19.542  val AUPRC 0.3345 (w=32.0)
+    epoch  2  loss 7.808/20.047  val AUPRC 0.3450 (w=32.0)
+    epoch  3  loss 7.519/20.485  val AUPRC 0.3665 (w=16.0)
+    epoch  4  loss 7.240/20.815  val AUPRC 0.3497 (w=32.0)
+    epoch  5  loss 6.954/21.028  val AUPRC 0.3114 (w=32.0)
+    epoch  6  loss 6.751/21.220  val AUPRC 0.3630 (w=32.0)
+    epoch  7  loss 6.607/21.352  val AUPRC 0.3428 (w=32.0)
+    epoch  8  loss 6.490/21.487  val AUPRC 0.3279 (w=32.0)
+  lambda_0.01: 53.9s
+
+== fold3 seed 2 variant lambda_1 ==
+    epoch  1  loss 9.033/20.744  val AUPRC 0.8144 (w=32.0)
+    epoch  2  loss 8.711/22.844  val AUPRC 0.8109 (w=32.0)
+    epoch  3  loss 8.472/23.850  val AUPRC 0.8131 (w=8.0)
+    epoch  4  loss 8.288/24.576  val AUPRC 0.7888 (w=16.0)
+    epoch  5  loss 8.121/25.092  val AUPRC 0.8127 (w=32.0)
+    epoch  6  loss 7.970/25.488  val AUPRC 0.8173 (w=8.0)
+    epoch  7  loss 7.805/25.835  val AUPRC 0.7992 (w=16.0)
+    epoch  8  loss 7.646/26.101  val AUPRC 0.8039 (w=16.0)
+    epoch  9  loss 7.465/26.363  val AUPRC 0.7837 (w=8.0)
+    epoch 10  loss 7.342/26.582  val AUPRC 0.8075 (w=32.0)
+    epoch 11  loss 7.236/26.805  val AUPRC 0.7851 (w=8.0)
+  lambda_1: 67.5s
+
+== fold3 seed 2 variant lambda_10 ==
+    epoch  1  loss 17.355/11.483  val AUPRC 0.7953 (w=32.0)
+    epoch  2  loss 15.859/16.152  val AUPRC 0.8197 (w=32.0)
+    epoch  3  loss 14.619/18.590  val AUPRC 0.8182 (w=16.0)
+    epoch  4  loss 13.430/20.853  val AUPRC 0.7919 (w=4.0)
+    epoch  5  loss 12.504/22.542  val AUPRC 0.8028 (w=16.0)
+    epoch  6  loss 12.075/24.280  val AUPRC 0.7560 (w=8.0)
+    epoch  7  loss 11.762/24.173  val AUPRC 0.7816 (w=8.0)
+  lambda_10: 48.3s
+
+== fold3 seed 2 variant transformer ==
+    epoch  1  loss 9.316/17.643  val AUPRC 0.5928 (w=32.0)
+    epoch  2  loss 9.089/18.216  val AUPRC 0.6837 (w=32.0)
+    epoch  3  loss 8.831/18.652  val AUPRC 0.5964 (w=32.0)
+    epoch  4  loss 8.622/19.001  val AUPRC 0.5422 (w=32.0)
+    epoch  5  loss 8.442/19.262  val AUPRC 0.5946 (w=32.0)
+    epoch  6  loss 8.238/19.583  val AUPRC 0.5310 (w=32.0)
+    epoch  7  loss 8.063/19.883  val AUPRC 0.7139 (w=32.0)
+    epoch  8  loss 7.941/20.076  val AUPRC 0.6046 (w=32.0)
+    epoch  9  loss 7.848/20.236  val AUPRC 0.5484 (w=32.0)
+    epoch 10  loss 7.745/20.398  val AUPRC 0.6157 (w=32.0)
+    epoch 11  loss 7.455/20.757  val AUPRC 0.6813 (w=32.0)
+    epoch 12  loss 7.240/21.071  val AUPRC 0.7653 (w=8.0)
+    epoch 13  loss 7.154/21.231  val AUPRC 0.7332 (w=16.0)
+    epoch 14  loss 7.097/21.318  val AUPRC 0.7337 (w=4.0)
+    epoch 15  loss 7.014/21.415  val AUPRC 0.6996 (w=32.0)
+    epoch 16  loss 6.945/21.548  val AUPRC 0.7546 (w=32.0)
+    epoch 17  loss 6.911/21.580  val AUPRC 0.8107 (w=16.0)
+    epoch 18  loss 6.867/21.643  val AUPRC 0.7673 (w=32.0)
+    epoch 19  loss 6.831/21.716  val AUPRC 0.7937 (w=16.0)
+    epoch 20  loss 6.813/21.749  val AUPRC 0.7473 (w=4.0)
+    epoch 21  loss 6.772/21.797  val AUPRC 0.7818 (w=16.0)
+    epoch 22  loss 6.742/21.858  val AUPRC 0.7824 (w=32.0)
+  transformer: 233.5s
+# E3 - ablation (H3)
+
+Mean over folds x seeds [bootstrap 95% CI over runs]. familiar / novel = similarity split nn1_x1h, P75.
+
+| variant | score | all AUPRC | all R@10 | familiar AUPRC | familiar R@10 | novel AUPRC | novel R@10 | latent trace |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| full | recon | 0.246 [0.122, 0.388] | 0.194 [0.082, 0.320] | 0.175 [0.096, 0.266] | 0.138 [0.058, 0.221] | 0.243 [0.084, 0.451] | 0.406 [0.154, 0.662] | 4.35 |
+| full | dist | 0.631 [0.526, 0.731] | 0.563 [0.534, 0.592] | 0.610 [0.518, 0.702] | 0.566 [0.525, 0.599] | 0.401 [0.199, 0.611] | 0.434 [0.259, 0.586] | 4.35 |
+| full | hybrid | 0.625 [0.517, 0.731] | 0.557 [0.531, 0.586] | 0.604 [0.507, 0.701] | 0.558 [0.515, 0.592] | 0.402 [0.197, 0.618] | 0.443 [0.250, 0.599] | 4.35 |
+| no_contrast | recon | 0.210 [0.098, 0.356] | 0.147 [0.051, 0.271] | 0.144 [0.075, 0.233] | 0.102 [0.036, 0.182] | 0.219 [0.075, 0.419] | 0.285 [0.088, 0.551] | 8.18 |
+| no_contrast | dist | 0.095 [0.028, 0.178] | 0.089 [0.027, 0.155] | 0.051 [0.019, 0.090] | 0.043 [0.009, 0.084] | 0.133 [0.035, 0.272] | 0.218 [0.065, 0.444] | 8.18 |
+| no_contrast | hybrid | 0.219 [0.102, 0.368] | 0.154 [0.053, 0.276] | 0.152 [0.078, 0.245] | 0.108 [0.041, 0.186] | 0.227 [0.077, 0.436] | 0.298 [0.093, 0.559] | 8.18 |
+| margin_x0.5 | recon | 0.204 [0.095, 0.343] | 0.146 [0.048, 0.270] | 0.137 [0.072, 0.220] | 0.100 [0.033, 0.176] | 0.218 [0.075, 0.416] | 0.290 [0.093, 0.556] | 3.47 |
+| margin_x0.5 | dist | 0.371 [0.252, 0.503] | 0.383 [0.340, 0.422] | 0.335 [0.231, 0.450] | 0.373 [0.341, 0.405] | 0.247 [0.093, 0.420] | 0.352 [0.173, 0.512] | 3.47 |
+| margin_x0.5 | hybrid | 0.378 [0.252, 0.515] | 0.378 [0.315, 0.428] | 0.339 [0.235, 0.457] | 0.360 [0.308, 0.399] | 0.258 [0.100, 0.437] | 0.384 [0.187, 0.557] | 3.47 |
+| margin_x2 | recon | 0.216 [0.105, 0.356] | 0.167 [0.067, 0.289] | 0.145 [0.078, 0.224] | 0.111 [0.046, 0.186] | 0.230 [0.078, 0.435] | 0.369 [0.136, 0.634] | 5.66 |
+| margin_x2 | dist | 0.711 [0.656, 0.768] | 0.604 [0.549, 0.657] | 0.699 [0.648, 0.754] | 0.614 [0.559, 0.666] | 0.459 [0.250, 0.660] | 0.505 [0.478, 0.526] | 5.66 |
+| margin_x2 | hybrid | 0.709 [0.648, 0.769] | 0.591 [0.542, 0.640] | 0.696 [0.639, 0.755] | 0.603 [0.552, 0.653] | 0.469 [0.250, 0.678] | 0.449 [0.327, 0.523] | 5.66 |
+| lambda_0.01 | recon | 0.208 [0.097, 0.357] | 0.148 [0.049, 0.279] | 0.140 [0.072, 0.231] | 0.099 [0.034, 0.180] | 0.224 [0.078, 0.431] | 0.299 [0.093, 0.582] | 7.65 |
+| lambda_0.01 | dist | 0.451 [0.332, 0.582] | 0.451 [0.420, 0.476] | 0.424 [0.318, 0.538] | 0.445 [0.421, 0.469] | 0.277 [0.110, 0.472] | 0.366 [0.185, 0.526] | 7.65 |
+| lambda_0.01 | hybrid | 0.457 [0.328, 0.594] | 0.453 [0.396, 0.489] | 0.426 [0.312, 0.545] | 0.435 [0.383, 0.474] | 0.301 [0.120, 0.511] | 0.412 [0.208, 0.603] | 7.65 |
+| lambda_1 | recon | 0.218 [0.106, 0.361] | 0.163 [0.060, 0.282] | 0.148 [0.078, 0.230] | 0.112 [0.045, 0.187] | 0.232 [0.080, 0.442] | 0.332 [0.093, 0.605] | 1.25 |
+| lambda_1 | dist | 0.688 [0.618, 0.751] | 0.582 [0.515, 0.649] | 0.660 [0.570, 0.748] | 0.592 [0.510, 0.670] | 0.396 [0.217, 0.562] | 0.347 [0.159, 0.506] | 1.25 |
+| lambda_1 | hybrid | 0.689 [0.616, 0.753] | 0.584 [0.521, 0.647] | 0.659 [0.569, 0.746] | 0.595 [0.515, 0.670] | 0.397 [0.219, 0.568] | 0.347 [0.159, 0.506] | 1.25 |
+| lambda_10 | recon | 0.188 [0.090, 0.319] | 0.145 [0.056, 0.249] | 0.122 [0.065, 0.196] | 0.095 [0.041, 0.155] | 0.211 [0.073, 0.401] | 0.313 [0.100, 0.556] | 0.615 |
+| lambda_10 | dist | 0.733 [0.699, 0.767] | 0.608 [0.556, 0.652] | 0.717 [0.660, 0.756] | 0.609 [0.536, 0.671] | 0.457 [0.235, 0.654] | 0.394 [0.196, 0.576] | 0.615 |
+| lambda_10 | hybrid | 0.729 [0.694, 0.765] | 0.604 [0.555, 0.648] | 0.711 [0.659, 0.751] | 0.603 [0.533, 0.666] | 0.460 [0.237, 0.660] | 0.398 [0.198, 0.580] | 0.615 |
+| transformer | recon | 0.251 [0.161, 0.353] | 0.254 [0.160, 0.337] | 0.184 [0.131, 0.235] | 0.208 [0.133, 0.287] | 0.211 [0.074, 0.395] | 0.330 [0.100, 0.583] | 3.8 |
+| transformer | dist | 0.649 [0.575, 0.712] | 0.604 [0.533, 0.678] | 0.637 [0.554, 0.704] | 0.622 [0.561, 0.684] | 0.354 [0.230, 0.492] | 0.577 [0.415, 0.752] | 3.8 |
+| transformer | hybrid | 0.661 [0.597, 0.713] | 0.605 [0.538, 0.676] | 0.645 [0.569, 0.705] | 0.620 [0.561, 0.680] | 0.373 [0.261, 0.501] | 0.591 [0.435, 0.755] | 3.8 |
+
+## H3: hybrid vs single scores (full model, paired by run)
+
+| comparison | diff [95% CI] | runs hybrid better |
+| --- | --- | --- |
+| hybrid - recon (AUPRC, all) | +0.379 [+0.305, +0.444] | 9/9 |
+| hybrid - dist (AUPRC, all) | -0.006 [-0.015, +0.001] | 4/9 |
+
+Figure: fig_collapse_monitor.png
+[e1_recon_leak] device=cuda  output=/content/drive/MyDrive/anomaly_results/e1_recon_leak/20261217-173024
+ fold split      n  n_fraud  fraud_rate  start_hour  end_hour
+fold1 train 113923      241    0.002115    0.000000 20.350278
+fold1   val  28481       28    0.000983   20.350556 23.525556
+fold1  test  42722       99    0.002317   23.525833 35.146667
+fold2 train 156644      350    0.002234    0.000000 30.159444
+fold2   val  28482       18    0.000632   30.159722 35.146667
+fold2  test  42720       49    0.001147   35.146944 40.346667
+fold3 train 199368      384    0.001926    0.000000 36.924722
+fold3   val  28478       33    0.001159   36.925000 40.346667
+fold3  test  56961       75    0.001317   40.346944 47.997778
+fold                   fold1  fold2  fold3
+definition percentile                     
+knn5       75           87.0   33.0   32.0
+           90           63.0    6.0   12.0
+           95           39.0    3.0    6.0
+knn5_x1h   75           23.0    3.0   10.0
+           90           12.0    0.0    1.0
+           95           11.0    0.0    0.0
+nn1        75           92.0   36.0   37.0
+           90           62.0   16.0   13.0
+           95           54.0    2.0    9.0
+nn1_x1h    75           24.0    2.0    9.0
+           90           11.0    0.0    0.0
+           95            9.0    0.0    0.0
+  fold1: novel test frauds (nn1_x1h, P75) = 24
+  fold2: novel test frauds (nn1_x1h, P75) = 2  <-- below eval.min_novel_frauds, use pooled results
+  fold3: novel test frauds (nn1_x1h, P75) = 9  <-- below eval.min_novel_frauds, use pooled results
+  fold1 seed 0 hidden [64, 32] latent 4: 40.1s
+  fold1 seed 0 hidden [64, 32] latent 8: 38.3s
+  fold1 seed 0 hidden [64, 32] latent 16: 38.7s
+  fold1 seed 0 hidden [64, 32] latent 32: 38.2s
+  fold1 seed 0 hidden [256, 128] latent 4: 38.2s
+  fold1 seed 0 hidden [256, 128] latent 8: 38.9s
+  fold1 seed 0 hidden [256, 128] latent 16: 38.8s
+  fold1 seed 0 hidden [256, 128] latent 32: 38.5s
+  fold1 seed 1 hidden [64, 32] latent 4: 38.3s
+  fold1 seed 1 hidden [64, 32] latent 8: 38.7s
+  fold1 seed 1 hidden [64, 32] latent 16: 38.9s
+  fold1 seed 1 hidden [64, 32] latent 32: 38.0s
+  fold1 seed 1 hidden [256, 128] latent 4: 38.5s
+  fold1 seed 1 hidden [256, 128] latent 8: 38.8s
+  fold1 seed 1 hidden [256, 128] latent 16: 38.9s
+  fold1 seed 1 hidden [256, 128] latent 32: 38.2s
+  fold1 seed 2 hidden [64, 32] latent 4: 38.6s
+  fold1 seed 2 hidden [64, 32] latent 8: 38.8s
+  fold1 seed 2 hidden [64, 32] latent 16: 38.9s
+  fold1 seed 2 hidden [64, 32] latent 32: 38.0s
+  fold1 seed 2 hidden [256, 128] latent 4: 38.8s
+  fold1 seed 2 hidden [256, 128] latent 8: 38.9s
+  fold1 seed 2 hidden [256, 128] latent 16: 38.7s
+  fold1 seed 2 hidden [256, 128] latent 32: 38.5s
+  fold2 seed 0 hidden [64, 32] latent 4: 53.2s
+  fold2 seed 0 hidden [64, 32] latent 8: 53.6s
+  fold2 seed 0 hidden [64, 32] latent 16: 53.5s
+  fold2 seed 0 hidden [64, 32] latent 32: 52.7s
+  fold2 seed 0 hidden [256, 128] latent 4: 53.3s
+  fold2 seed 0 hidden [256, 128] latent 8: 53.9s
+  fold2 seed 0 hidden [256, 128] latent 16: 53.7s
+  fold2 seed 0 hidden [256, 128] latent 32: 53.9s
+  fold2 seed 1 hidden [64, 32] latent 4: 53.0s
+  fold2 seed 1 hidden [64, 32] latent 8: 53.4s
+  fold2 seed 1 hidden [64, 32] latent 16: 53.5s
+  fold2 seed 1 hidden [64, 32] latent 32: 53.7s
+  fold2 seed 1 hidden [256, 128] latent 4: 53.2s
+  fold2 seed 1 hidden [256, 128] latent 8: 53.3s
+  fold2 seed 1 hidden [256, 128] latent 16: 53.6s
+  fold2 seed 1 hidden [256, 128] latent 32: 53.4s
+  fold2 seed 2 hidden [64, 32] latent 4: 53.2s
+  fold2 seed 2 hidden [64, 32] latent 8: 52.6s
+  fold2 seed 2 hidden [64, 32] latent 16: 53.3s
+  fold2 seed 2 hidden [64, 32] latent 32: 53.1s
+  fold2 seed 2 hidden [256, 128] latent 4: 53.0s
+  fold2 seed 2 hidden [256, 128] latent 8: 52.2s
+  fold2 seed 2 hidden [256, 128] latent 16: 53.3s
+  fold2 seed 2 hidden [256, 128] latent 32: 53.4s
+  fold3 seed 0 hidden [64, 32] latent 4: 67.7s
+  fold3 seed 0 hidden [64, 32] latent 8: 66.7s
+  fold3 seed 0 hidden [64, 32] latent 16: 67.3s
+  fold3 seed 0 hidden [64, 32] latent 32: 67.6s
+  fold3 seed 0 hidden [256, 128] latent 4: 67.5s
+  fold3 seed 0 hidden [256, 128] latent 8: 67.5s
+  fold3 seed 0 hidden [256, 128] latent 16: 67.4s
+  fold3 seed 0 hidden [256, 128] latent 32: 67.9s
+  fold3 seed 1 hidden [64, 32] latent 4: 67.4s
+  fold3 seed 1 hidden [64, 32] latent 8: 68.6s
+  fold3 seed 1 hidden [64, 32] latent 16: 69.4s
+  fold3 seed 1 hidden [64, 32] latent 32: 68.4s
+  fold3 seed 1 hidden [256, 128] latent 4: 68.5s
+  fold3 seed 1 hidden [256, 128] latent 8: 68.8s
+  fold3 seed 1 hidden [256, 128] latent 16: 69.0s
+  fold3 seed 1 hidden [256, 128] latent 32: 68.9s
+  fold3 seed 2 hidden [64, 32] latent 4: 67.9s
+  fold3 seed 2 hidden [64, 32] latent 8: 67.8s
+  fold3 seed 2 hidden [64, 32] latent 16: 68.6s
+  fold3 seed 2 hidden [64, 32] latent 32: 68.0s
+  fold3 seed 2 hidden [256, 128] latent 4: 69.1s
+  fold3 seed 2 hidden [256, 128] latent 8: 69.4s
+  fold3 seed 2 hidden [256, 128] latent 16: 68.5s
+  fold3 seed 2 hidden [256, 128] latent 32: 69.5s
+# E1 - reconstruction leak (H1)
+
+Leak = share of test frauds whose reconstruction error is below P95 of val normals.
+Mean over folds x seeds [bootstrap 95% CI].
+
+| hidden | latent_dim | epoch | leak_all | leak_familiar | leak_novel | auprc_all | auprc_novel |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 256x128 | 4 | 5 | 0.125 [0.077, 0.165] | 0.140 [0.087, 0.184] | 0.000 [0.000, 0.000] | 0.185 [0.083, 0.317] | 0.204 [0.071, 0.390] |
+| 256x128 | 4 | 10 | 0.118 [0.074, 0.156] | 0.132 [0.083, 0.174] | 0.000 [0.000, 0.000] | 0.197 [0.089, 0.338] | 0.219 [0.075, 0.420] |
+| 256x128 | 4 | 20 | 0.120 [0.070, 0.162] | 0.133 [0.079, 0.179] | 0.000 [0.000, 0.000] | 0.218 [0.094, 0.382] | 0.234 [0.073, 0.460] |
+| 256x128 | 8 | 5 | 0.134 [0.093, 0.169] | 0.151 [0.109, 0.187] | 0.000 [0.000, 0.000] | 0.216 [0.098, 0.370] | 0.229 [0.076, 0.437] |
+| 256x128 | 8 | 10 | 0.132 [0.083, 0.173] | 0.147 [0.096, 0.190] | 0.000 [0.000, 0.000] | 0.258 [0.116, 0.433] | 0.257 [0.087, 0.484] |
+| 256x128 | 8 | 20 | 0.127 [0.078, 0.165] | 0.141 [0.090, 0.181] | 0.000 [0.000, 0.000] | 0.283 [0.145, 0.461] | 0.264 [0.088, 0.496] |
+| 256x128 | 16 | 5 | 0.117 [0.065, 0.159] | 0.129 [0.074, 0.175] | 0.000 [0.000, 0.000] | 0.373 [0.219, 0.546] | 0.322 [0.118, 0.579] |
+| 256x128 | 16 | 10 | 0.116 [0.063, 0.161] | 0.128 [0.069, 0.178] | 0.000 [0.000, 0.000] | 0.434 [0.281, 0.606] | 0.359 [0.136, 0.606] |
+| 256x128 | 16 | 20 | 0.117 [0.064, 0.160] | 0.129 [0.073, 0.176] | 0.000 [0.000, 0.000] | 0.486 [0.347, 0.636] | 0.384 [0.162, 0.627] |
+| 256x128 | 32 | 5 | 0.123 [0.067, 0.169] | 0.134 [0.076, 0.186] | 0.012 [0.000, 0.037] | 0.425 [0.267, 0.599] | 0.324 [0.119, 0.582] |
+| 256x128 | 32 | 10 | 0.119 [0.065, 0.164] | 0.130 [0.072, 0.177] | 0.012 [0.000, 0.037] | 0.490 [0.345, 0.652] | 0.363 [0.137, 0.621] |
+| 256x128 | 32 | 20 | 0.124 [0.067, 0.170] | 0.128 [0.071, 0.174] | 0.062 [0.000, 0.123] | 0.480 [0.333, 0.644] | 0.385 [0.157, 0.627] |
+| 64x32 | 4 | 5 | 0.136 [0.097, 0.172] | 0.154 [0.113, 0.190] | 0.000 [0.000, 0.000] | 0.187 [0.086, 0.322] | 0.207 [0.071, 0.396] |
+| 64x32 | 4 | 10 | 0.131 [0.088, 0.173] | 0.146 [0.099, 0.189] | 0.012 [0.000, 0.037] | 0.189 [0.088, 0.320] | 0.206 [0.071, 0.394] |
+| 64x32 | 4 | 20 | 0.130 [0.081, 0.173] | 0.144 [0.093, 0.189] | 0.012 [0.000, 0.037] | 0.193 [0.089, 0.329] | 0.211 [0.072, 0.404] |
+| 64x32 | 8 | 5 | 0.122 [0.070, 0.166] | 0.136 [0.081, 0.184] | 0.000 [0.000, 0.000] | 0.191 [0.088, 0.329] | 0.207 [0.071, 0.396] |
+| 64x32 | 8 | 10 | 0.122 [0.075, 0.163] | 0.137 [0.086, 0.182] | 0.000 [0.000, 0.000] | 0.202 [0.094, 0.343] | 0.215 [0.072, 0.411] |
+| 64x32 | 8 | 20 | 0.116 [0.070, 0.157] | 0.130 [0.080, 0.174] | 0.000 [0.000, 0.000] | 0.209 [0.098, 0.354] | 0.218 [0.075, 0.416] |
+| 64x32 | 16 | 5 | 0.142 [0.100, 0.182] | 0.160 [0.117, 0.200] | 0.000 [0.000, 0.000] | 0.204 [0.091, 0.354] | 0.220 [0.075, 0.423] |
+| 64x32 | 16 | 10 | 0.145 [0.096, 0.185] | 0.162 [0.113, 0.204] | 0.000 [0.000, 0.000] | 0.208 [0.092, 0.362] | 0.226 [0.075, 0.435] |
+| 64x32 | 16 | 20 | 0.145 [0.094, 0.188] | 0.161 [0.110, 0.207] | 0.000 [0.000, 0.000] | 0.217 [0.098, 0.373] | 0.229 [0.074, 0.443] |
+| 64x32 | 32 | 5 | 0.154 [0.116, 0.188] | 0.174 [0.136, 0.207] | 0.000 [0.000, 0.000] | 0.200 [0.091, 0.342] | 0.214 [0.074, 0.411] |
+| 64x32 | 32 | 10 | 0.141 [0.098, 0.180] | 0.159 [0.114, 0.198] | 0.000 [0.000, 0.000] | 0.210 [0.097, 0.356] | 0.219 [0.075, 0.419] |
+| 64x32 | 32 | 20 | 0.142 [0.097, 0.180] | 0.159 [0.113, 0.199] | 0.000 [0.000, 0.000] | 0.219 [0.103, 0.371] | 0.227 [0.077, 0.434] |
+
+Capacity trend: spearman(leak_all, latent_dim) = 0.043, spearman(leak_all, epoch) = -0.033
+
+Figure: fig_recon_leak.png
